@@ -1,9 +1,6 @@
 import { Metadata } from "next";
 import { getAllBlogPosts } from "@/lib/sanity";
 
-import PageBox from "@/Components/core/PageBox";
-import ResponsiveBox from "@/Components/core/ResponsiveBox";
-import ConstrainedBox from "@/Components/core/constrained-box";
 
 import { getBlogListingSchema, getBreadcrumbSchema, getCompleteBlogSchema } from "@/utils/structuredData";
 import { baseURL } from "@/utils/api";
@@ -54,7 +51,7 @@ export default async function BlogsPage() {
   ]);
 
   return (
-    <PageBox>
+    <div className="relative overflow-x-clip">
       {/* SEO STRUCTURED DATA */}
       <script
         type="application/ld+json"
@@ -69,24 +66,12 @@ export default async function BlogsPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(completeBlogSchema) }}
       />
 
-      <ResponsiveBox
-        classNames="min-h-screen bg-[var(--bgColor)] bg-grid-white/[0.1] lg:px-12 xl:px-40"
-      >
-        <ConstrainedBox classNames="px-4 pb-16">
-          <div className="pt-24">
-            {/* Breadcrumbs + Search + Header now handled inside BlogsPageClient */}
-            <BlogsPageClient
-              posts={posts}
-              breadcrumbs={[{ name: "Blogs", url: `${baseURL}/blogs` }]}
-            />
-
-            {/* Header Section */}
-            <div>
-              <h1 className="sr-only">Utkarsh Sorathia Blog - Web Development & Technology Insights</h1>
-            </div>
-          </div>
-        </ConstrainedBox>
-      </ResponsiveBox>
-    </PageBox>
+      <section className="mx-auto max-w-[84rem] px-4 pb-16 pt-28 sm:px-6 sm:pt-32 lg:px-10">
+        <BlogsPageClient
+          posts={posts}
+          breadcrumbs={[{ name: "Blogs", url: `${baseURL}/blogs` }]}
+        />
+      </section>
+    </div>
   );
 }

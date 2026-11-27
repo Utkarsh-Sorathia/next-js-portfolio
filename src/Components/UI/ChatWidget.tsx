@@ -4,7 +4,6 @@ import { useState, useEffect } from 'react';
 import dynamic from 'next/dynamic';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X } from 'lucide-react';
-import styles from '@/app/chat.module.css';
 import Image from 'next/image';
 
 // The chat window (AI SDK + markdown renderer) is the heaviest client code on the
@@ -59,7 +58,7 @@ export default function ChatWidget() {
 
   return (
     <div
-      className="fixed right-4 z-9999 flex flex-col items-end gap-3 transition-all duration-300"
+      className="fixed right-4 z-9999 flex flex-col items-end gap-3 transition-[bottom] duration-300"
       style={{
         bottom: showScrollTop ? SCROLL_TOP_BUTTON_OFFSET : DEFAULT_BOTTOM
       }}
@@ -76,10 +75,10 @@ export default function ChatWidget() {
               animate={{ opacity: 1, y: 0, x: 0, scale: 1 }}
               exit={{ opacity: 0, y: 10, x: 20, scale: 0.9 }}
               role="status"
-              className="group bg-zinc-800 px-3.5 py-2.5 rounded-2xl shadow-[0_10px_40px_rgba(0,0,0,0.15)] border border-zinc-700 absolute whitespace-nowrap right-full sm:right-0 bottom-0 sm:bottom-full mr-3 sm:mr-0 mb-0 sm:mb-3"
+              className="glass group absolute bottom-0 right-full mb-0 mr-3 whitespace-nowrap rounded-2xl bg-canvas/90 px-3.5 py-2.5 sm:bottom-full sm:right-0 sm:mb-3 sm:mr-0"
             >
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-xl bg-zinc-900 border border-zinc-700 overflow-hidden shrink-0">
+                <div className="h-8 w-8 shrink-0 overflow-hidden rounded-full bg-white">
                   <Image
                     src="/android-chrome-192x192.png"
                     alt="AI Assistant Icon"
@@ -89,13 +88,10 @@ export default function ChatWidget() {
                   />
                 </div>
                 <div className="flex flex-col">
-                  <span className="text-[10px] uppercase font-bold text-(--primaryColor) tracking-widest leading-none mb-1">AI Assistant</span>
-                  <span className="text-xs font-semibold text-zinc-100 leading-tight">Ask me about Utkarsh! 🚀</span>
+                  <span className="mb-1 font-mono text-[10px] uppercase leading-none tracking-widest text-highlight">AI assistant</span>
+                  <span className="text-xs font-semibold leading-tight text-ink">Ask me about Utkarsh</span>
                 </div>
               </div>
-              {/* Arrow - Desktop (Bottom) / Mobile (Right) */}
-              <div className="hidden sm:block absolute -bottom-1.5 right-4 w-3 h-3 bg-zinc-800 border-r border-b border-zinc-700 rotate-45"></div>
-              <div className="sm:hidden absolute top-1/2 -translate-y-1/2 -right-1.5 w-3 h-3 bg-zinc-800 border-t border-r border-zinc-700 rotate-45"></div>
             </motion.div>
           )}
         </AnimatePresence>
@@ -108,12 +104,12 @@ export default function ChatWidget() {
           onMouseLeave={() => !isOpen && setIsNudgeVisible(false)}
           whileTap={{ scale: 0.95 }}
           onClick={() => { setHasOpened(true); setIsOpen(!isOpen); }}
-          className={`${styles.chatToggle} h-12 w-12 bg-(--primaryColor) rounded-full flex items-center justify-center text-white z-50 border-none outline-none focus:outline-none focus-visible:outline-none focus:ring-0`}
+          className="z-50 grid h-12 w-12 place-items-center overflow-hidden rounded-full bg-ink text-canvas shadow-[0_12px_30px_-10px_rgb(0_0_0/0.45)] transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-highlight"
           aria-label={isOpen ? "Close AI Assistant" : "Open AI Assistant"}
           aria-expanded={isOpen}
           aria-haspopup="true"
         >
-          {isOpen ? <X className="w-5 h-5" /> : <Image src="/chatbot-icon.webp" alt="Chat with AI" width={50} height={50} />}
+          {isOpen ? <X className="h-5 w-5" /> : <Image src="/chatbot-icon.webp" alt="" width={48} height={48} className="h-full w-full object-cover" />}
         </motion.button>
       </div>
     </div>

@@ -2,7 +2,7 @@
 
 import { useEffect } from 'react'
 import Link from 'next/link'
-import { motion } from 'framer-motion'
+import { ArrowLeft, RefreshCw } from 'lucide-react'
 
 export default function Error({
   error,
@@ -16,44 +16,36 @@ export default function Error({
   }, [error])
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center px-6 text-center">
-      <motion.h1
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.5 }}
-        className="text-6xl font-bold text-white mb-4"
+    <section className="mx-auto flex min-h-[85vh] max-w-[84rem] flex-col items-center justify-center px-4 pb-16 pt-28 text-center sm:px-6 lg:px-10">
+      <p
+        aria-hidden="true"
+        className="text-outline pop-in pointer-events-none select-none font-display text-[6.5rem] font-extrabold leading-none tracking-tighter opacity-60 sm:text-[12rem] lg:text-[18rem]"
       >
         500
-      </motion.h1>
-
-      <motion.p
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.1, duration: 0.5 }}
-        className="text-lg text-gray-300 mb-8 max-w-md"
-      >
-        Something went wrong on our end. Try refreshing or head back home.
-      </motion.p>
-
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.2, duration: 0.5 }}
-        className="flex flex-col sm:flex-row gap-4 justify-center items-center"
-      >
+      </p>
+      <p className="rise mt-2 font-mono text-xs uppercase tracking-[0.2em] text-muted">Error 500 · Something broke</p>
+      <h1 className="rise mt-4 font-display text-4xl font-extrabold uppercase leading-[0.95] tracking-tight text-ink sm:text-6xl">
+        My <em className="font-serif font-normal normal-case italic text-highlight">bad.</em>
+      </h1>
+      <p className="rise mt-5 max-w-md text-lg text-muted">
+        Something went wrong on my end. Try again, or head back home.
+      </p>
+      <div className="rise mt-9 flex flex-wrap items-center justify-center gap-3">
         <button
           onClick={reset}
-          className="inline-block bg-[var(--primaryColor)] text-white px-6 py-3 rounded-full font-medium shadow-md hover:opacity-90 transition-colors"
+          className="inline-flex items-center gap-2 rounded-full bg-accent px-7 py-4 font-bold text-on-accent shadow-[0_0_40px_-8px_var(--fx-glow)] transition-transform hover:-translate-y-0.5"
         >
-          Try Again
+          <RefreshCw className="h-4 w-4" />
+          Try again
         </button>
         <Link
           href="/"
-          className="inline-block border border-[var(--primaryColor)] text-[var(--primaryColor)] hover:text-white px-6 py-3 rounded-full font-medium hover:bg-[var(--primaryColor)] transition-all duration-300"
+          className="glass glass-lite inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold text-ink transition-colors hover:text-highlight"
         >
-          Back to Home
+          <ArrowLeft className="h-4 w-4" />
+          Back to home
         </Link>
-      </motion.div>
-    </div>
+      </div>
+    </section>
   )
 }

@@ -98,6 +98,7 @@ const getBlogPostBySlugQuery = `
       _createdAt,
       _updatedAt,
       title,
+      excerpt,
       publishedAt,
       slug {
         current

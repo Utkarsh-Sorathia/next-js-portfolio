@@ -5,7 +5,6 @@ import { Search, X } from "lucide-react";
 import { IBlogPost } from "@/interfaces";
 import BlogCard from "@/Components/UI/BlogCard";
 import Breadcrumbs from "@/Components/common/Breadcrumbs";
-import SectionTitle from "@/Components/common/SectionTitle";
 import { useDebounce } from "@/hooks/useDebounce";
 
 interface BreadcrumbItem {
@@ -56,46 +55,51 @@ export default function BlogsPageClient({ posts, breadcrumbs }: BlogsPageClientP
 
   return (
     <>
-      {/* Breadcrumbs + Search Bar Row */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-        <Breadcrumbs items={breadcrumbs} />
-        <div className="relative w-full sm:w-72 sm:mb-6">
-          <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500 pointer-events-none" />
+      <Breadcrumbs items={breadcrumbs} />
+
+      {/* Header */}
+      <div className="mt-6 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+        <div>
+          <p className="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-muted">
+            <span className="text-highlight">{String(posts.length).padStart(2, "0")}</span>
+            <span className="h-px w-10 bg-line" />
+            Posts
+          </p>
+          <h1 className="mt-5 font-display text-5xl font-extrabold uppercase leading-[0.95] tracking-tight text-ink sm:text-7xl">
+            Writing <em className="font-serif font-normal normal-case italic text-highlight">from the work.</em>
+          </h1>
+          <p className="mt-5 max-w-xl text-lg text-muted">
+            Practical notes on Next.js, React and full-stack development, drawn from real production work.
+          </p>
+        </div>
+
+        <div className="relative w-full lg:w-80">
+          <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
           <input
-            type="text"
+            type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search posts..."
+            placeholder="Search posts"
             aria-label="Search blog posts"
-            className="w-full bg-zinc-900/60 border border-zinc-800 rounded-xl pl-11 pr-11 py-2.5 text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-[var(--primaryColor)]/50 focus:ring-2 focus:ring-[var(--primaryColor)]/20 transition-all"
+            className="glass glass-lite w-full rounded-full py-3 pl-11 pr-11 text-sm text-ink placeholder:text-muted focus:border-highlight focus:outline-none"
           />
           {query && (
             <button
               onClick={handleClear}
               aria-label="Clear search"
-              className="absolute right-3 top-1/2 -translate-y-1/2 p-1 rounded-full hover:bg-zinc-800 text-zinc-400 hover:text-white transition-colors"
+              className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-1 text-muted transition-colors hover:text-ink"
             >
-              <X className="w-4 h-4" />
+              <X className="h-4 w-4" />
             </button>
           )}
         </div>
-      </div>
-
-      {/* Header Section */}
-      <div className="mt-4">
-        <SectionTitle>
-          My <span className="text-(--primaryColor)">Blogs</span>
-        </SectionTitle>
-        <p className="text-center text-base sm:text-lg text-(--textColorLight) max-w-2xl mx-auto mt-4 sm:mt-6">
-          Practical tutorials and insights on Next.js, React, and full-stack development — drawn from real production work.
-        </p>
       </div>
 
       {/* Blog Posts Grid */}
       {/* Every card stays in the HTML (hidden past the "Load more" cutoff) so
           crawlers can follow a link to every post from this page. */}
       {filteredPosts.length > 0 && (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-10">
+        <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {filteredPosts.map((post, index) => (
             <div key={post._id} className={isSearching || index < visibleCount ? "h-full" : "hidden"}>
               <BlogCard post={post} />
@@ -106,39 +110,29 @@ export default function BlogsPageClient({ posts, breadcrumbs }: BlogsPageClientP
 
       {/* Load More Button */}
       {showLoadMore && (
-        <div className="flex justify-center mt-10">
+        <div className="mt-10 flex justify-center">
           <button
             onClick={handleLoadMore}
-            className="px-6 py-3 bg-[var(--primaryColor)] text-white rounded-lg hover:opacity-90 transition-all duration-200 active:scale-95 shadow-lg shadow-[var(--primaryColor)]/20"
+            className="glass glass-lite rounded-full px-6 py-3 font-mono text-xs uppercase tracking-widest text-ink transition-colors hover:text-highlight"
           >
-            Load More
+            Load more posts
           </button>
         </div>
       )}
 
       {/* No Results (Searching) */}
       {isSearching && filteredPosts.length === 0 && (
-        <div className="text-center py-12 sm:py-16 lg:py-20">
-          <div className="text-4xl sm:text-6xl mb-4">🔍</div>
-          <h3 className="text-xl sm:text-2xl font-semibold text-[var(--textColor)] mb-2">
-            No posts found
-          </h3>
-          <p className="text-[var(--textColorLight)]">
-            Try a different keyword or clear the search.
-          </p>
+        <div className="py-16 text-center">
+          <h2 className="font-display text-2xl font-bold uppercase text-ink">No posts found</h2>
+          <p className="mt-2 text-muted">Try a different keyword or clear the search.</p>
         </div>
       )}
 
       {/* No Posts At All */}
       {!isSearching && posts.length === 0 && (
-        <div className="text-center py-12 sm:py-16 lg:py-20">
-          <div className="text-4xl sm:text-6xl mb-4">📝</div>
-          <h3 className="text-xl sm:text-2xl font-semibold text-[var(--textColor)] mb-2">
-            No blog posts yet
-          </h3>
-          <p className="text-[var(--textColorLight)]">
-            Check back soon for new content!
-          </p>
+        <div className="py-16 text-center">
+          <h2 className="font-display text-2xl font-bold uppercase text-ink">No posts yet</h2>
+          <p className="mt-2 text-muted">Check back soon for new writing.</p>
         </div>
       )}
     </>

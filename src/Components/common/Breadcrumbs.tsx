@@ -16,12 +16,12 @@ interface BreadcrumbsProps {
 const Breadcrumbs = ({ items }: BreadcrumbsProps) => {
   return (
     <nav aria-label="Breadcrumb" className="mb-6 py-2">
-      <ol className="flex flex-wrap items-center gap-2 text-sm text-[var(--textColorLight)]">
+      <ol className="flex flex-wrap items-center gap-2 font-mono text-xs uppercase tracking-widest text-muted">
         {/* Home Icon */}
         <li className="flex items-center">
           <Link
             href="/"
-            className="hover:text-[var(--primaryColor)] transition-colors duration-200 flex items-center"
+            className="flex items-center transition-colors duration-200 hover:text-ink"
             title="Home"
           >
             <Home className="w-4 h-4" />
@@ -40,15 +40,15 @@ const Breadcrumbs = ({ items }: BreadcrumbsProps) => {
               transition={{ delay: index * 0.1 }}
               className="flex items-center gap-2"
             >
-              <ChevronRight className="w-4 h-4 text-zinc-600 flex-shrink-0" />
+              <ChevronRight className="h-3.5 w-3.5 flex-shrink-0 opacity-50" />
               {isLast ? (
-                <span className="text-[var(--textColor)] font-medium" aria-current="page">
+                <span className="line-clamp-1 max-w-[60vw] text-ink" aria-current="page">
                   {item.name}
                 </span>
               ) : (
                 <Link
                   href={item.url}
-                  className="hover:text-[var(--primaryColor)] transition-colors duration-200"
+                  className="transition-colors duration-200 hover:text-ink"
                 >
                   {item.name}
                 </Link>

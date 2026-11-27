@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import Head from "next/head";
+import { KeyRound, Lock } from "lucide-react";
+import GlassCard from "@/Components/v2/fx/GlassCard";
 
 export default function AdminLogin() {
     const [secretKey, setSecretKey] = useState("");
@@ -35,58 +36,52 @@ export default function AdminLogin() {
     };
 
     return (
-        <div className="min-h-screen p-4 md:p-8 flex flex-col items-center justify-center bg-zinc-950">
-            <Head>
-                <title>Admin Login</title>
-                <meta name="robots" content="noindex" />
-            </Head>
+        <section className="mx-auto flex min-h-[85vh] max-w-[84rem] items-center justify-center px-4 pb-16 pt-28 sm:px-6 lg:px-10">
+            <GlassCard frost className="w-full max-w-md p-7 sm:p-10">
+                <span className="grid h-14 w-14 place-items-center rounded-full bg-ink text-canvas">
+                    <Lock className="h-6 w-6" aria-hidden="true" />
+                </span>
+                <p className="mt-7 font-mono text-xs uppercase tracking-[0.2em] text-muted">Admin</p>
+                <h1 className="mt-3 font-display text-4xl font-extrabold uppercase leading-[0.95] tracking-tight text-ink">
+                    Access <em className="font-serif font-normal normal-case italic text-highlight">required.</em>
+                </h1>
 
-            <h1 className="text-3xl font-bold text-center mb-8 text-[var(--primaryColor)]">
-                Admin Portal
-            </h1>
-
-            <form
-                onSubmit={handleLogin}
-                className="w-full max-w-md bg-zinc-900 border border-zinc-800 p-8 rounded-2xl shadow-2xl"
-            >
-                <h2 className="text-xl font-semibold mb-6 text-center text-white">
-                    Access Required
-                </h2>
-
-                <div className="mb-6">
-                    <label htmlFor="secretKey" className="block text-xs font-bold uppercase tracking-widest text-zinc-500 mb-2 px-1">
-                        Secret Key
+                <form onSubmit={handleLogin} className="mt-8 space-y-5">
+                    <label htmlFor="secretKey" className="block">
+                        <span className="mb-2 block font-mono text-[11px] uppercase tracking-[0.2em] text-muted">Secret key</span>
+                        <span className="relative block">
+                            <KeyRound className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" aria-hidden="true" />
+                            <input
+                                id="secretKey"
+                                type="password"
+                                value={secretKey}
+                                onChange={(e) => setSecretKey(e.target.value)}
+                                className="w-full rounded-2xl border border-glass-line bg-glass py-3.5 pl-11 pr-4 text-ink placeholder:text-muted/70 transition-colors focus:border-highlight focus:outline-none"
+                                required
+                                autoFocus
+                                autoComplete="current-password"
+                                placeholder="••••••••"
+                            />
+                        </span>
                     </label>
-                    <input
-                        id="secretKey"
-                        type="password"
-                        value={secretKey}
-                        onChange={(e) => setSecretKey(e.target.value)}
-                        className="w-full p-4 bg-zinc-950 border border-zinc-800 rounded-xl text-white focus:outline-none focus:border-[var(--primaryColor)] focus:ring-1 focus:ring-[var(--primaryColor)] transition-all"
-                        required
-                        autoFocus
-                        placeholder="••••••••"
-                    />
-                </div>
 
-                {error && (
-                    <p className="text-red-500 mb-6 text-sm text-center bg-red-500/10 p-3 rounded-lg border border-red-500/20 animate-pulse">
-                        {error}
-                    </p>
-                )}
+                    {error && (
+                        <p role="alert" className="rounded-2xl border border-red-700/20 bg-red-700/10 px-4 py-3 text-sm font-medium text-red-800">
+                            {error}
+                        </p>
+                    )}
 
-                <button
-                    type="submit"
-                    disabled={loading}
-                    className="w-full bg-[var(--primaryColor)] hover:opacity-90 text-white font-bold py-4 rounded-xl transition-all active:scale-[0.98] disabled:opacity-50"
-                >
-                    {loading ? "Verifying..." : "Access Portal"}
-                </button>
+                    <button
+                        type="submit"
+                        disabled={loading}
+                        className="w-full rounded-full bg-accent py-4 font-bold text-on-accent shadow-[0_0_40px_-8px_var(--fx-glow)] transition-transform hover:-translate-y-0.5 disabled:opacity-60"
+                    >
+                        {loading ? "Verifying…" : "Enter dashboard"}
+                    </button>
+                </form>
 
-                <p className="mt-8 text-center text-[10px] uppercase tracking-[0.2em] text-zinc-600 font-bold">
-                    Authorized Personnel Only
-                </p>
-            </form>
-        </div>
+                <p className="mt-8 text-center font-mono text-[10px] uppercase tracking-[0.2em] text-muted">Authorized access only</p>
+            </GlassCard>
+        </section>
     );
 }

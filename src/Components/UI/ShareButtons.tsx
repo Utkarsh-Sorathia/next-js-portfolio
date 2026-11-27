@@ -16,19 +16,16 @@ const ShareButtons = ({ url, title }: ShareButtonsProps) => {
     {
       name: 'Twitter',
       icon: Twitter,
-      color: 'hover:bg-[#1DA1F2]',
       href: `https://twitter.com/intent/tweet?text=${encodeURIComponent(title)}&url=${encodeURIComponent(url)}`,
     },
     {
       name: 'LinkedIn',
       icon: Linkedin,
-      color: 'hover:bg-[#0077b5]',
       href: `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`,
     },
     {
       name: 'WhatsApp',
       icon: MessageCircle,
-      color: 'hover:bg-[#25D366]',
       href: `https://api.whatsapp.com/send?text=${encodeURIComponent(title)}%20${encodeURIComponent(url)}`,
     },
   ]
@@ -45,7 +42,7 @@ const ShareButtons = ({ url, title }: ShareButtonsProps) => {
 
   return (
     <div className="flex flex-wrap items-center gap-3 mt-8">
-      <span className="text-sm font-semibold text-[var(--textColorLight)] uppercase tracking-wider mr-2">Share This Post:</span>
+      <span className="mr-2 font-mono text-xs uppercase tracking-widest text-muted">Share this post</span>
       
       <div className="flex items-center gap-2">
         {shareLinks.map((link) => (
@@ -54,7 +51,7 @@ const ShareButtons = ({ url, title }: ShareButtonsProps) => {
             href={link.href}
             target="_blank"
             rel="noopener noreferrer"
-            className={`p-2.5 bg-white/5 border border-white/10 rounded-full text-zinc-400 ${link.color} hover:text-white transition-all duration-300 transform active:scale-90`}
+            className="rounded-full border border-glass-line bg-glass p-2.5 text-ink transition-colors duration-300 hover:border-highlight hover:text-highlight active:scale-90"
             aria-label={`Share on ${link.name}`}
             title={`Share on ${link.name}`}
           >
@@ -64,7 +61,7 @@ const ShareButtons = ({ url, title }: ShareButtonsProps) => {
         
         <button
           onClick={copyToClipboard}
-          className={`p-2.5 bg-white/5 border border-white/10 rounded-full text-zinc-400 hover:bg-[var(--primaryColor)] hover:text-white transition-all duration-300 transform active:scale-90 relative`}
+          className="relative rounded-full border border-glass-line bg-glass p-2.5 text-ink transition-colors duration-300 hover:border-highlight hover:text-highlight active:scale-90"
           aria-label="Copy link to clipboard"
           title="Copy link"
         >
@@ -77,7 +74,7 @@ const ShareButtons = ({ url, title }: ShareButtonsProps) => {
                 exit={{ opacity: 0, scale: 0.5 }}
                 transition={{ duration: 0.2 }}
               >
-                <Check className="w-5 h-5 text-green-400" />
+                <Check className="w-5 h-5 text-highlight" />
               </motion.div>
             ) : (
               <motion.div

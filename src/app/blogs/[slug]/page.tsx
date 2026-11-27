@@ -1,10 +1,7 @@
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import { Calendar, Clock, User } from 'lucide-react';
-import PageBox from '@/Components/core/PageBox';
-import ResponsiveBox from '@/Components/core/ResponsiveBox';
-import ConstrainedBox from '@/Components/core/constrained-box';
+import Image from 'next/image';
 import Breadcrumbs from '@/Components/common/Breadcrumbs';
 import MarkdownRenderer from '@/Components/UI/MarkdownRenderer';
 import { getTimeSincePublished, getBlogPostBySlug, getAllBlogPostSlugs } from '@/lib/sanity';
@@ -17,7 +14,7 @@ import ReadingProgressBar from '@/Components/UI/ReadingProgressBar';
 import ShareButtons from '@/Components/UI/ShareButtons';
 import { getBlogExcerpt, formatDate, getReadingTime, getPostMarkdown } from '@/utils/blog';
 import { parseMarkdownToHtml } from '@/utils/markdown';
-import 'github-markdown-css/github-markdown.css';
+import { PALETTE, PALETTE_THEME_COLOR } from '@/config/palette';
 
 export const revalidate = 2592000; // Revalidate every 30 days (ISR with webhook support)
 export const dynamicParams = true; // Allow new blogs without rebuild
@@ -37,7 +34,7 @@ export async function generateStaticParams() {
 }
 
 export const viewport = {
-  themeColor: '#000000',
+  themeColor: PALETTE_THEME_COLOR[PALETTE],
   width: 'device-width',
   initialScale: 1,
 };
@@ -160,7 +157,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   ]);
 
   return (
-    <PageBox>
+    <div className="relative overflow-x-clip">
       <ReadingProgressBar />
       <script
         type="application/ld+json"
@@ -174,103 +171,105 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           __html: JSON.stringify(breadcrumbSchema),
         }}
       />
-      <ResponsiveBox
-        classNames="min-h-screen bg-[var(--bgColor)] bg-grid-white/[0.1] lg:px-12 xl:px-40"
-        id="blog-post"
-      >
-        <ConstrainedBox classNames="px-4 pb-16">
-          <div className="pt-24">
-            <Breadcrumbs 
-              items={[
-                { name: 'Blogs', url: `${baseURL}/blogs` },
-                { name: post.title, url: `${baseURL}/blogs/${post.slug.current}` }
-              ]} 
-            />
-          </div>
-          <article className="max-w-4xl mx-auto mt-4 sm:mt-8">
-            {/* Article Header */}
-            <header className="mb-8 p-1 sm:mb-12">
-              <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-(--textColor) mb-4 sm:mb-6 leading-tight">
-                {post.title}
-              </h1>
+      <section id="blog-post" className="mx-auto max-w-[84rem] px-4 pb-16 pt-28 sm:px-6 sm:pt-32 lg:px-10">
+        <Breadcrumbs
+          items={[
+            { name: 'Blogs', url: `${baseURL}/blogs` },
+            { name: post.title, url: `${baseURL}/blogs/${post.slug.current}` }
+          ]}
+        />
 
-              {/* Meta Information */}
-              <div className="flex flex-wrap items-center gap-4 sm:gap-6 text-sm sm:text-base text-(--textColorLight) mb-6 sm:mb-8">
-                <div className="flex items-center">
-                  <User className="w-4 h-4 mr-2" />
-                  <span>Utkarsh Sorathia</span>
-                </div>
-                <div className="flex items-center">
-                  <Calendar className="w-4 h-4 mr-2" />
-                  <span>{publishedDate}</span>
-                </div>
-                <div className="flex items-center">
-                  <Clock className="w-4 h-4 mr-2" />
-                  <span>{timeSincePublished} • {readingTime}</span>
-                </div>
+        <article className="mt-6">
+          {/* Article Header */}
+          <header className="mx-auto max-w-4xl">
+            <p className="font-mono text-xs uppercase tracking-widest text-muted">
+              <time dateTime={post.publishedAt}>{publishedDate}</time>
+              <span aria-hidden="true"> · </span>
+              {readingTime}
+              <span aria-hidden="true"> · </span>
+              {timeSincePublished}
+            </p>
+            <h1 className="mt-5 font-display text-3xl font-bold leading-[1.12] tracking-tight text-ink sm:text-4xl lg:text-5xl">
+              {post.title}
+            </h1>
+            <div className="mt-6 flex items-center gap-3">
+              <Image
+                src="/android-chrome-192x192.png"
+                alt=""
+                width={36}
+                height={36}
+                className="rounded-full bg-white"
+              />
+              <div className="text-sm">
+                <p className="font-semibold text-ink">Utkarsh Sorathia</p>
+                <p className="text-muted">Full Stack &amp; Mobile App Developer</p>
               </div>
+            </div>
+          </header>
 
-              {/* Featured Image */}
-              {post.image?.asset?.url ? (
-                <div className="relative w-full aspect-video mb-6 sm:mb-8 rounded-(--borderRadius) overflow-hidden bg-gray-900">
-                  <BlogImageWithLoader
-                    src={post.image.asset.url}
-                    alt={post.image.asset.altText || getBlogAltText(post.title)}
-                    className="w-full h-full"
-                    priority
-                    blurDataURL={post.image.asset.lqip}
-                  />
-                </div>
-              ) : (
-                <div className="relative w-full aspect-video mb-6 sm:mb-8 rounded-(--borderRadius) overflow-hidden bg-gray-800 flex items-center justify-center">
-                  <div className="text-gray-400 text-6xl">📝</div>
-                </div>
-              )}
-            </header>
+          {/* Featured Image */}
+          {post.image?.asset?.url && (
+            <div className="relative mx-auto mt-10 aspect-video w-full max-w-5xl overflow-hidden rounded-3xl bg-raised">
+              <BlogImageWithLoader
+                src={post.image.asset.url}
+                alt={post.image.asset.altText || getBlogAltText(post.title)}
+                className="h-full w-full"
+                roundedClass="rounded-3xl"
+                priority
+                blurDataURL={post.image.asset.lqip}
+              />
+            </div>
+          )}
 
-            {/* Article Content */}
-            {bodyHtml && (
-              <MarkdownRenderer html={bodyHtml} />
-            )}
+          {/* Article Content */}
+          <div className="mx-auto mt-12 max-w-3xl">
+            {bodyHtml && <MarkdownRenderer html={bodyHtml} />}
 
-            {/* Share Buttons */}
-            <ShareButtons url={`${baseURL}/blogs/${post.slug.current}`} title={post.title} />
-
-            {/* Recommended Posts */}
-            {recommendedPosts.length > 0 && (
-              <div className="mt-16 sm:mt-16">
-                <h2 className="text-2xl sm:text-3xl font-bold text-(--textColor) mb-8">
-                  Recommended <span className="text-(--primaryColor)">Posts</span>
-                </h2>
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                  {recommendedPosts.map((recommendedPost: any) => (
-                    <BlogCard key={recommendedPost._id} post={recommendedPost} />
-                  ))}
-                </div>
-              </div>
-            )}
+            <div className="mt-12 border-t border-line pt-8">
+              <ShareButtons url={`${baseURL}/blogs/${post.slug.current}`} title={post.title} />
+            </div>
 
             {/* Article Footer */}
-            <footer className="mt-12 sm:mt-16 pt-6 sm:pt-8 border-t border-(--textColor50)">
-              <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 sm:gap-6">
-                <div className="flex-1">
-                  <h3 className="text-lg sm:text-xl font-semibold text-(--textColor) mb-2">About Me</h3>
-                  <p className="text-sm sm:text-base text-(--textColorLight)">
-                    I&apos;m Utkarsh Sorathia, a Full Stack Developer passionate about React, Next.js, and modern JavaScript.
-                    I love building scalable web applications and sharing programming insights on my blog.
-                  </p>
-                </div>
+            <footer className="glass glass-lite mt-10 flex flex-col gap-6 rounded-3xl p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+              <div className="flex-1">
+                <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted">About the author</p>
+                <p className="mt-3 text-ink">
+                  I&apos;m Utkarsh Sorathia, a full stack and mobile app developer working with Next.js, the MERN stack
+                  and React Native. I write about what I learn shipping real products.
+                </p>
+              </div>
+              <div className="flex shrink-0 flex-wrap gap-2">
+                <Link
+                  href="/#contact"
+                  className="rounded-full bg-accent px-5 py-3 text-sm font-bold text-on-accent transition-opacity hover:opacity-90"
+                >
+                  Work with me
+                </Link>
                 <Link
                   href="/blogs"
-                  className="inline-flex items-center px-4 sm:px-6 py-2 sm:py-3 bg-(--primaryColor) hover:opacity-90 text-white rounded-(--borderRadius) transition-all duration-300 text-sm sm:text-base whitespace-nowrap shadow-lg shadow-(--primaryColor)/20 active:scale-95"
+                  className="rounded-full border border-glass-line px-5 py-3 text-sm font-semibold text-ink transition-colors hover:border-highlight hover:text-highlight"
                 >
-                  Read More Blogs
+                  More posts
                 </Link>
               </div>
             </footer>
-          </article>
-        </ConstrainedBox>
-      </ResponsiveBox>
-    </PageBox>
+          </div>
+        </article>
+
+        {/* Recommended Posts */}
+        {recommendedPosts.length > 0 && (
+          <aside aria-labelledby="recommended-heading" className="mt-20">
+            <h2 id="recommended-heading" className="font-display text-3xl font-extrabold uppercase tracking-tight text-ink sm:text-4xl">
+              Keep <em className="font-serif font-normal normal-case italic text-highlight">reading.</em>
+            </h2>
+            <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {recommendedPosts.map((recommendedPost: any) => (
+                <BlogCard key={recommendedPost._id} post={recommendedPost} headingLevel="h3" />
+              ))}
+            </div>
+          </aside>
+        )}
+      </section>
+    </div>
   );
 }

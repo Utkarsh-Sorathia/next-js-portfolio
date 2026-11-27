@@ -28,7 +28,7 @@ const ReadingProgressBar = () => {
 
   return (
     <motion.div
-      className="fixed top-0 left-0 right-0 h-1 bg-[var(--primaryColor)] origin-left z-[9999]"
+      className="fixed top-0 left-0 right-0 h-1 bg-highlight origin-left z-[9999]"
       style={{ scaleX }}
     />
   )

@@ -51,42 +51,38 @@ class ErrorBoundary extends Component<Props, State> {
       }
 
       return (
-        <div className="min-h-screen flex items-center justify-center p-4 bg-[var(--bgColor)]">
-          <div className="max-w-md w-full text-center">
-            <div className="mb-6 flex justify-center">
-              <AlertTriangle className="w-16 h-16 text-yellow-500" />
-            </div>
-            
-            <h1 className="text-2xl font-bold text-[var(--textColor)] mb-4">
-              Oops! Something went wrong
+        <div role="alert" className="flex min-h-screen items-center justify-center bg-canvas p-4">
+          <div className="glass w-full max-w-md rounded-3xl p-8 text-center">
+            <span className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-ink text-canvas">
+              <AlertTriangle className="h-6 w-6" aria-hidden="true" />
+            </span>
+
+            <h1 className="mt-6 font-display text-3xl font-extrabold uppercase leading-tight text-ink">
+              Something <em className="font-serif font-normal normal-case italic text-highlight">broke.</em>
             </h1>
-            
-            <p className="text-[var(--textColorLight)] mb-6">
-              We're sorry, but something unexpected happened. Please try refreshing the page.
+            <p className="mt-3 text-muted">
+              Something unexpected happened. Please try again or refresh the page.
             </p>
 
             {process.env.NODE_ENV === 'development' && this.state.error && (
-              <div className="mb-6 p-4 bg-red-900/20 border border-red-500/50 rounded text-left">
-                <p className="text-sm font-mono text-red-400 break-all">
-                  {this.state.error.toString()}
-                </p>
-              </div>
+              <pre className="mt-6 overflow-x-auto whitespace-pre-wrap break-all rounded-2xl bg-[#14201A] p-4 text-left font-mono text-xs text-[#E9E5DA]">
+                {this.state.error.toString()}
+              </pre>
             )}
 
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <div className="mt-8 flex flex-wrap justify-center gap-3">
               <button
                 onClick={this.handleReset}
-                className="inline-flex items-center justify-center px-6 py-3 bg-[var(--primaryColor)] text-white rounded-[var(--borderRadius)] hover:bg-[var(--primaryColor)]/80 transition-colors"
+                className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3.5 font-bold text-on-accent transition-transform hover:-translate-y-0.5"
               >
-                <RefreshCw className="w-4 h-4 mr-2" />
-                Try Again
+                <RefreshCw className="h-4 w-4" />
+                Try again
               </button>
-              
               <Link
                 href="/"
-                className="inline-flex items-center justify-center px-6 py-3 border border-[var(--textColor50)] text-[var(--textColor)] rounded-[var(--borderRadius)] hover:bg-[var(--textColor50)] transition-colors"
+                className="glass glass-lite inline-flex items-center rounded-full px-6 py-3.5 text-sm font-semibold text-ink transition-colors hover:text-highlight"
               >
-                Go Home
+                Go home
               </Link>
             </div>
           </div>

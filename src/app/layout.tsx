@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Instrument_Serif, Syne } from "next/font/google";
 import "./globals.css";
-import Header from "@/Components/UI/Header";
+import SiteHeader from "@/Components/v2/SiteHeader";
 import ScrollToTop from "@/Components/common/ScrollToTop";
-import { navMenus } from "../data/navItems";
-import Footer from "@/Components/UI/Footer";
+import SiteFooter from "@/Components/v2/SiteFooter";
+import Backdrop from "@/Components/v2/fx/Backdrop";
+import { PALETTE, PALETTE_THEME_COLOR } from "@/config/palette";
 import Strings from "@/constants/strings";
 import GoogleAnalytics from "@/Components/core/GoogleAnalytics";
-import BlogButton from "@/Components/UI/BlogButton";
 import ErrorBoundary from "@/Components/common/ErrorBoundary";
 import { Suspense } from "react";
 
@@ -19,7 +19,6 @@ import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from "@vercel/speed-insights/next"
 import VisitorTracker from "@/Components/core/VisitorTracker";
 import Script from "next/script";
-import CustomCursor from "@/Components/core/CustomCursor";
 
 const baseUrl = baseURL;
 
@@ -30,15 +29,33 @@ const geistSans = Geist({
   preload: true,
 });
 
+// Mono labels and the serif accent are small and below the main text, so they
+// aren't preloaded; that leaves bandwidth for the two faces the hero needs.
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
   display: "swap",
-  preload: true,
+  preload: false,
+});
+
+// Display faces: Syne for headlines, Instrument Serif italic for accents
+const syne = Syne({
+  variable: "--font-syne",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const instrumentSerif = Instrument_Serif({
+  variable: "--font-instrument-serif",
+  subsets: ["latin"],
+  weight: "400",
+  style: "italic", // only used for italic accents
+  display: "swap",
+  preload: false,
 });
 
 export const viewport = {
-  themeColor: '#000000',
+  themeColor: PALETTE_THEME_COLOR[PALETTE],
   width: 'device-width',
   initialScale: 1,
 };
@@ -152,7 +169,7 @@ export default function RootLayout({
   return (
     // suppressHydrationWarning: browser extensions (e.g. password managers, dark-mode) can inject
     // attributes onto <html> and <body>, causing false hydration mismatches. This suppresses those.
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`} suppressHydrationWarning>
+    <html lang="en" data-palette={PALETTE} className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable} ${syne.variable}`} suppressHydrationWarning>
       <head>
 
         <link rel="preconnect" href="https://cdn.sanity.io" />
@@ -168,14 +185,8 @@ export default function RootLayout({
       </head>
       <body className="flex flex-col min-h-screen antialiased" suppressHydrationWarning>
         <KBarWrapper>
-          <CustomCursor />
           <VisitorTracker />
-          {process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY && (
-            <Script
-              src={`https://www.google.com/recaptcha/api.js?render=${process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY}`}
-              strategy="lazyOnload"
-            />
-          )}
+          {/* reCAPTCHA loads on demand from the forms (see useGoogleReCaptcha) */}
           {process.env.NEXT_PUBLIC_NAVIGATIONPULSE_PID && (
             <Script
               src="https://app.navigationpulse.com/navigationpulse.min.js"
@@ -184,17 +195,18 @@ export default function RootLayout({
               strategy="afterInteractive"
             />
           )}
-          <Header className="app_nav" navItems={navMenus} />
-          <main id="main-content" className="flex-grow">{children}</main>
-          <Analytics />
-          <SpeedInsights />
-          <Footer />
+          <Backdrop>
+            <SiteHeader />
+            <main id="main-content" className="flex-grow">{children}</main>
+            <Analytics />
+            <SpeedInsights />
+            <SiteFooter />
+          </Backdrop>
           <ScrollToTop />
           <ErrorBoundary>
             <Suspense fallback={null}>
               <GoogleAnalytics />
             </Suspense>
-            <BlogButton />
             <ChatWidget />
           </ErrorBoundary>
         </KBarWrapper>

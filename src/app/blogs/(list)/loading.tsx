@@ -1,34 +1,36 @@
-import PageBox from '@/Components/core/PageBox';
-import ResponsiveBox from '@/Components/core/ResponsiveBox';
-import ConstrainedBox from '@/Components/core/constrained-box';
-import SectionTitle from '@/Components/common/SectionTitle';
-
+// Skeleton for /blogs: same header and grid as the real page, so nothing jumps when it loads.
 export default function Loading() {
   return (
-    <PageBox>
-      <ResponsiveBox
-        classNames="min-h-screen items-center justify-center lg:px-12 xl:px-40"
-        id="blogs"
-      >
-        <ConstrainedBox classNames="px-4 py-16">
-          {/* Header Section */}
-          <div className="mb-8 sm:mb-12 lg:mb-16">
-            <SectionTitle>My <span className="text-[var(--primaryColor)]">Blogs</span></SectionTitle>
-            <p className="text-center text-base sm:text-lg text-[var(--textColorLight)] max-w-2xl mx-auto mt-4 sm:mt-6">
-              Thoughts, tutorials, and insights about web development, technology, and programming.
-            </p>
-          </div>
+    <section
+      className="mx-auto max-w-[84rem] px-4 pb-16 pt-28 sm:px-6 sm:pt-32 lg:px-10"
+      aria-busy="true"
+      aria-label="Loading posts"
+    >
+      <div className="h-3 w-32 rounded-full bg-raised" />
+      <div className="mt-12 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+        <div className="w-full max-w-xl">
+          <div className="h-3 w-24 rounded-full bg-raised" />
+          <div className="mt-5 h-12 w-4/5 rounded-2xl bg-raised sm:h-16" />
+          <div className="mt-5 h-4 w-full rounded-full bg-raised" />
+          <div className="mt-2 h-4 w-2/3 rounded-full bg-raised" />
+        </div>
+        <div className="h-12 w-full rounded-full bg-raised lg:w-80" />
+      </div>
 
-          {/* Processing Animation */}
-          <div className="flex items-center justify-center min-h-[400px]">
-            <div className="relative w-16 h-16">
-              <div className="absolute top-0 left-0 w-full h-full border-4 border-[var(--primaryColor)]/20 rounded-full animate-ping"></div>
-              <div className="absolute top-0 left-0 w-full h-full border-4 border-t-[var(--primaryColor)] rounded-full animate-spin"></div>
+      <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {Array.from({ length: 6 }, (_, i) => (
+          <div key={i} className="glass glass-lite animate-pulse rounded-3xl p-2.5">
+            <div className="aspect-video rounded-2xl bg-raised" />
+            <div className="px-3.5 pb-3.5 pt-5">
+              <div className="h-3 w-28 rounded-full bg-raised" />
+              <div className="mt-4 h-5 w-11/12 rounded-full bg-raised" />
+              <div className="mt-2 h-5 w-2/3 rounded-full bg-raised" />
+              <div className="mt-5 h-3 w-full rounded-full bg-raised" />
+              <div className="mt-2 h-3 w-4/5 rounded-full bg-raised" />
             </div>
           </div>
-        </ConstrainedBox>
-      </ResponsiveBox>
-    </PageBox>
+        ))}
+      </div>
+    </section>
   );
 }
-

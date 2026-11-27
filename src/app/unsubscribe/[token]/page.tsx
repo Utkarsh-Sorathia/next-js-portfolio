@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import UnsubscribePageClient from "./UnsubscribePageClient";
 
 export const metadata: Metadata = {
+  title: "Unsubscribe | Utkarsh Sorathia",
   robots: { index: false, follow: false },
 };
 

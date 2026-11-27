@@ -1,9 +1,6 @@
 import { Metadata } from "next";
 import Link from "next/link";
-import PageBox from "@/Components/core/PageBox";
-import ResponsiveBox from "@/Components/core/ResponsiveBox";
-import ConstrainedBox from "@/Components/core/constrained-box";
-import SectionTitle from "@/Components/common/SectionTitle";
+import Strings from "@/constants/strings";
 import { baseURL } from "@/utils/api";
 
 export const metadata: Metadata = {
@@ -13,6 +10,8 @@ export const metadata: Metadata = {
 };
 
 const LAST_UPDATED = "30 September 2026";
+
+const linkClass = "font-medium text-ink underline decoration-highlight/50 underline-offset-4 transition-colors hover:text-highlight";
 
 const sections: { heading: string; body: React.ReactNode }[] = [
   {
@@ -62,11 +61,11 @@ const sections: { heading: string; body: React.ReactNode }[] = [
       <>
         The contact form, newsletter sign-up and chat are protected by Google reCAPTCHA, which is
         subject to Google&apos;s{" "}
-        <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="underline text-(--primaryColor)">
+        <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className={linkClass}>
           Privacy Policy
         </a>{" "}
         and{" "}
-        <a href="https://policies.google.com/terms" target="_blank" rel="noopener noreferrer" className="underline text-(--primaryColor)">
+        <a href="https://policies.google.com/terms" target="_blank" rel="noopener noreferrer" className={linkClass}>
           Terms of Service
         </a>
         .
@@ -82,8 +81,8 @@ const sections: { heading: string; body: React.ReactNode }[] = [
     body: (
       <>
         To ask what data I hold about you, or to have it deleted, email{" "}
-        <a href="mailto:utkarshsor03@gmail.com" className="underline text-(--primaryColor)">
-          utkarshsor03@gmail.com
+        <a href={`mailto:${Strings.email}`} className={linkClass}>
+          {Strings.email}
         </a>
         .
       </>
@@ -93,32 +92,36 @@ const sections: { heading: string; body: React.ReactNode }[] = [
 
 export default function PrivacyPage() {
   return (
-    <PageBox>
-      <ResponsiveBox classNames="min-h-screen bg-[var(--bgColor)] lg:px-12 xl:px-40">
-        <ConstrainedBox classNames="px-4 pt-24 pb-16">
-          <h1 className="sr-only">Privacy Policy</h1>
-          <SectionTitle>
-            Privacy <span className="text-(--primaryColor)">Policy</span>
-          </SectionTitle>
-          <p className="text-center text-sm text-(--textColorLight) mt-4">
-            Last updated: {LAST_UPDATED}
-          </p>
+    <section className="mx-auto max-w-[84rem] px-4 pb-16 pt-28 sm:px-6 sm:pt-32 lg:px-10">
+      <div className="mx-auto max-w-3xl">
+        <p className="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-muted">
+          <span className="text-highlight">Legal</span>
+          <span className="h-px w-10 bg-line" />
+          Updated {LAST_UPDATED}
+        </p>
+        <h1 className="mt-5 font-display text-5xl font-extrabold uppercase leading-[0.95] tracking-tight text-ink sm:text-6xl">
+          Privacy <em className="font-serif font-normal normal-case italic text-highlight">policy.</em>
+        </h1>
+        <p className="mt-5 text-lg leading-relaxed text-muted">
+          This page explains what data{" "}
+          <Link href="/" className={linkClass}>utkarshsorathia.in</Link>{" "}
+          collects and why.
+        </p>
 
-          <div className="max-w-3xl mx-auto mt-10 space-y-8">
-            <p className="text-(--textColorLight) leading-relaxed">
-              This page explains what data{" "}
-              <Link href="/" className="underline text-(--primaryColor)">utkarshsorathia.in</Link>{" "}
-              collects and why.
-            </p>
-            {sections.map(({ heading, body }) => (
-              <section key={heading}>
-                <h2 className="text-xl font-semibold text-(--textColor) mb-2">{heading}</h2>
-                <p className="text-(--textColorLight) leading-relaxed">{body}</p>
+        <ol className="mt-12 divide-y divide-line border-y border-line">
+          {sections.map(({ heading, body }, i) => (
+            <li key={heading} className="grid gap-2 py-7 sm:grid-cols-[3.5rem_1fr] sm:gap-6">
+              <span aria-hidden="true" className="font-mono text-xs text-muted sm:pt-1.5">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <section>
+                <h2 className="font-display text-xl font-bold text-ink">{heading}</h2>
+                <p className="mt-2 leading-relaxed text-muted">{body}</p>
               </section>
-            ))}
-          </div>
-        </ConstrainedBox>
-      </ResponsiveBox>
-    </PageBox>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
   );
 }

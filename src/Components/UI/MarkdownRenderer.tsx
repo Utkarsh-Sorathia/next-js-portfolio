@@ -55,10 +55,10 @@ const MarkdownRenderer = ({ html }: MarkdownRendererProps) => {
         return (
           <button
             onClick={handleCopy}
-            className="p-2 bg-zinc-800/80 hover:bg-zinc-700 text-zinc-400 hover:text-white rounded-md border border-white/10 backdrop-blur-sm transition-all active:scale-90"
+            className="rounded-md border border-white/15 bg-white/10 p-2 text-white/70 transition-colors hover:bg-white/20 hover:text-white active:scale-90"
             title="Copy code"
           >
-            {copied ? <Check className="w-4 h-4 text-green-400" /> : <Copy className="w-4 h-4 text-zinc-400" />}
+            {copied ? <Check className="w-4 h-4 text-[#7CD69B]" /> : <Copy className="w-4 h-4" />}
           </button>
         );
       };

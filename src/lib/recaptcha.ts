@@ -29,6 +29,12 @@ export async function verifyRecaptcha(token: unknown): Promise<RecaptchaResult> 
     const data = await res.json();
 
     if (!data.success || (data.score ?? 0) < MIN_SCORE) {
+      // e.g. "browser-error" when the page's host (a LAN IP in dev) isn't on the site key's domain list
+      console.warn("reCAPTCHA rejected:", {
+        errors: data["error-codes"],
+        score: data.score,
+        hostname: data.hostname,
+      });
       return { ok: false, status: 400, error: "Security check failed. Please try again." };
     }
     return { ok: true };

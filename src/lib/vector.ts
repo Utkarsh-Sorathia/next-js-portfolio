@@ -10,7 +10,7 @@ const token = process.env.UPSTASH_VECTOR_REST_TOKEN;
 // Optional enhancement, not critical infra: if it isn't configured we skip blog
 // retrieval rather than crash the chat. (Rate limiting, by contrast, throws on
 // missing creds because a missing limiter is a real hole.)
-const vectorIndex = url && token ? new Index({ url, token }) : null;
+export const vectorIndex = url && token ? new Index({ url, token }) : null;
 
 export interface RetrievedChunk {
   text: string;

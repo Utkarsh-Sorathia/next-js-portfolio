@@ -1,38 +1,41 @@
 'use client';
 
-import { KBarProvider, KBarPortal, KBarPositioner, KBarSearch, KBarAnimator, useKBar } from 'kbar';
+import { KBarProvider, KBarPortal, KBarPositioner, KBarSearch, KBarAnimator } from 'kbar';
+import { Search } from 'lucide-react';
+import Strings from '@/constants/strings';
 import { useRouter } from 'next/navigation';
 import RenderResults from '@/Components/core/RenderResults';
 
 function KBarContent({ children }: { children: React.ReactNode }) {
-  // We use this inner component to access useKBar state
   return (
     <>
       <KBarPortal>
-        <KBarPositioner className="fixed inset-0 bg-black/80 backdrop-blur-[2px] z-[99999] flex items-start justify-center pt-[15vh] px-4">
-          <KBarAnimator className="w-full max-w-[600px] bg-[#0c0c0e] border border-white/10 rounded-2xl shadow-[0_0_50px_-12px_rgba(0,0,0,0.5)] overflow-hidden scale-in">
+        {/* Same look as the chat panel: frosted beige body under a forest header */}
+        <KBarPositioner className="fixed inset-0 z-[99999] flex items-start justify-center bg-ink/35 px-4 pt-[14vh] backdrop-blur-[3px]">
+          <KBarAnimator className="glass w-full max-w-[600px] overflow-hidden rounded-3xl bg-canvas/95">
             <div className="flex flex-col">
-              <KBarSearch
-                className="w-full py-5 px-6 bg-transparent outline-none text-lg text-white placeholder:text-zinc-500 border-b border-white/5"
-                placeholder="Type a command or search..."
-                autoFocus={typeof window !== 'undefined' && window.innerWidth > 768}
-              />
+              <div className="flex items-center gap-3 bg-ink px-5 py-4 text-canvas">
+                <Search className="h-5 w-5 shrink-0 opacity-70" aria-hidden="true" />
+                <KBarSearch
+                  className="w-full bg-transparent text-base text-canvas outline-none placeholder:text-canvas/55 sm:text-lg"
+                  defaultPlaceholder="Where to? Type a page or action…"
+                  autoFocus={typeof window !== 'undefined' && window.innerWidth > 768}
+                />
+                <kbd className="hidden shrink-0 rounded-md border border-canvas/25 px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-widest text-canvas/70 sm:inline-block">
+                  Esc
+                </kbd>
+              </div>
               <RenderResults />
-              <div className="px-6 py-4 bg-zinc-900/30 flex items-center justify-between border-t border-white/5">
-                <div className="flex items-center gap-4">
-                  <div className="flex items-center gap-1.5 text-[10px] text-zinc-500 font-bold uppercase tracking-widest">
-                    <kbd className="bg-zinc-800 px-1.5 py-0.5 rounded border border-white/10 text-white">Enter</kbd>
-                    <span>Select</span>
-                  </div>
-                  <div className="flex items-center gap-1.5 text-[10px] text-zinc-500 font-bold uppercase tracking-widest">
-                    <kbd className="bg-zinc-800 px-1.5 py-0.5 rounded border border-white/10 text-white">↑↓</kbd>
-                    <span>Navigate</span>
-                  </div>
-                </div>
-                <div className="flex items-center gap-1.5 text-[10px] text-zinc-500 font-bold uppercase tracking-widest leading-none">
-                  <kbd className="bg-zinc-800 px-1.5 py-0.5 rounded border border-white/10 text-white">Esc</kbd>
-                  <span>Close</span>
-                </div>
+              <div className="flex items-center gap-5 border-t border-line px-5 py-3 font-mono text-[10px] uppercase tracking-widest text-muted">
+                <span className="flex items-center gap-1.5">
+                  <kbd className={kbdClass}>↵</kbd> Select
+                </span>
+                <span className="flex items-center gap-1.5">
+                  <kbd className={kbdClass}>↑↓</kbd> Navigate
+                </span>
+                <span className="ml-auto flex items-center gap-1.5">
+                  <kbd className={kbdClass}>⌘K</kbd> Toggle
+                </span>
               </div>
             </div>
           </KBarAnimator>
@@ -42,6 +45,8 @@ function KBarContent({ children }: { children: React.ReactNode }) {
     </>
   );
 }
+
+const kbdClass = 'rounded-md border border-line bg-white/60 px-1.5 py-0.5 text-ink';
 
 export default function KBarWrapper({ children }: { children: React.ReactNode }) {
   const router = useRouter();
@@ -167,7 +172,7 @@ export default function KBarWrapper({ children }: { children: React.ReactNode })
       name: 'LinkedIn',
       shortcut: ['s', 'l'],
       keywords: 'linkedin social connect professional',
-      perform: () => window.open('https://www.linkedin.com/in/utkarsh-sorathia-a9292b22a', '_blank'),
+      perform: () => window.open(Strings.linkedInLink, '_blank', 'noopener'),
       section: 'Socials',
       subtitle: 'Connect professionally',
     },
@@ -176,9 +181,18 @@ export default function KBarWrapper({ children }: { children: React.ReactNode })
       name: 'GitHub',
       shortcut: ['s', 'g'],
       keywords: 'github social code repo',
-      perform: () => window.open('https://github.com/Utkarsh-Sorathia', '_blank'),
+      perform: () => window.open(Strings.githubLink, '_blank', 'noopener'),
       section: 'Socials',
       subtitle: 'View my repositories',
+    },
+    {
+      id: 'upwork',
+      name: 'Upwork',
+      shortcut: ['s', 'u'],
+      keywords: 'upwork freelance hire contract',
+      perform: () => window.open(Strings.upworkLink, '_blank', 'noopener'),
+      section: 'Socials',
+      subtitle: 'Hire me for freelance work',
     },
 
     // Utilities

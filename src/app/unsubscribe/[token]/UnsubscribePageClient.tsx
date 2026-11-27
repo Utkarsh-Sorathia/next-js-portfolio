@@ -1,35 +1,31 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
+import Link from "next/link";
+import { ArrowLeft, Check, Loader2, MailX, TriangleAlert } from "lucide-react";
+import GlassCard from "@/Components/v2/fx/GlassCard";
+
+type Status = "loading" | "valid" | "invalid" | "submitting" | "done" | "error";
 
 export default function UnsubscribePageClient({ token }: { token: string }) {
-  const [status, setStatus] = useState<
-    "loading" | "valid" | "invalid" | "done" | "error"
-  >("loading");
-
+  const [status, setStatus] = useState<Status>("loading");
   const [email, setEmail] = useState<string | null>(null);
-  const router = useRouter();
 
   // Verify token on load
   useEffect(() => {
     const verify = async () => {
       try {
-        const res = await fetch(
-          `/api/unsubscribe/verify?token=${encodeURIComponent(token)}`
-        );
-
+        const res = await fetch(`/api/unsubscribe/verify?token=${encodeURIComponent(token)}`);
         if (!res.ok) throw new Error("Invalid token");
 
         const data = await res.json();
-
         if (data.email) {
           setEmail(data.email);
           setStatus("valid");
         } else {
           setStatus("invalid");
         }
-      } catch (err) {
+      } catch {
         setStatus("invalid");
       }
     };
@@ -38,89 +34,109 @@ export default function UnsubscribePageClient({ token }: { token: string }) {
   }, [token]);
 
   const handleUnsubscribe = async () => {
+    setStatus("submitting");
     try {
       const res = await fetch("/api/unsubscribe", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ token }),
       });
-
       const data = await res.json();
-
-      if (res.ok && data.success) {
-        setStatus("done");
-      } else {
-        setStatus("error");
-      }
+      setStatus(res.ok && data.success ? "done" : "error");
     } catch {
       setStatus("error");
     }
   };
 
+  const view = {
+    loading: { icon: Loader2, spin: true, kicker: "Newsletter", title: "Checking", accent: "your link…", body: null },
+    valid: {
+      icon: MailX,
+      kicker: "Newsletter",
+      title: "Leaving",
+      accent: "so soon?",
+      body: (
+        <>
+          This will remove <span className="break-all font-semibold text-ink">{email}</span> from the newsletter. You
+          won&apos;t get any more emails about new posts.
+        </>
+      ),
+    },
+    submitting: { icon: Loader2, spin: true, kicker: "Newsletter", title: "Removing", accent: "you…", body: null },
+    done: {
+      icon: Check,
+      kicker: "Unsubscribed",
+      title: "You're",
+      accent: "off the list.",
+      body: <>Your address has been deleted. Thanks for reading. You&apos;re welcome back any time.</>,
+    },
+    invalid: {
+      icon: TriangleAlert,
+      kicker: "Link problem",
+      title: "Invalid",
+      accent: "link.",
+      body: <>This unsubscribe link is invalid or has expired.</>,
+    },
+    error: {
+      icon: TriangleAlert,
+      kicker: "Something broke",
+      title: "Not",
+      accent: "this time.",
+      body: <>Something went wrong. Please try again later.</>,
+    },
+  }[status];
+
+  const Icon = view.icon;
+  const busy = status === "loading" || status === "submitting";
+
   return (
-    <div className="min-h-screen flex items-center justify-center px-4">
-      <div className="max-w-md w-full border border-white/10 p-6 rounded-xl shadow-xl text-gray-200">
+    <section className="mx-auto flex min-h-[85vh] max-w-[84rem] items-center justify-center px-4 pb-16 pt-28 sm:px-6 lg:px-10">
+      <GlassCard frost className="w-full max-w-lg p-7 sm:p-10">
+        <div aria-live="polite" className="rise">
+          <span
+            className={`grid h-14 w-14 place-items-center rounded-full ${
+              status === "done" ? "bg-highlight text-on-highlight" : "bg-ink text-canvas"
+            }`}
+          >
+            <Icon className={`h-6 w-6 ${"spin" in view && view.spin ? "animate-spin" : ""}`} aria-hidden="true" />
+          </span>
 
-        {/* Loading */}
-        {status === "loading" && (
-          <p className="text-gray-400">Verifying link...</p>
-        )}
+          <p className="mt-7 font-mono text-xs uppercase tracking-[0.2em] text-muted">{view.kicker}</p>
+          <h1 className="mt-3 font-display text-4xl font-extrabold uppercase leading-[0.95] tracking-tight text-ink sm:text-5xl">
+            {view.title} <em className="font-serif font-normal normal-case italic text-highlight">{view.accent}</em>
+          </h1>
+          {view.body && <p className="mt-5 leading-relaxed text-muted">{view.body}</p>}
+        </div>
 
-        {/* Invalid */}
-        {status === "invalid" && (
-          <div className="space-y-2">
-            <h2 className="text-xl font-semibold text-white">Invalid Link</h2>
-            <p className="text-gray-400">
-              This unsubscribe link is invalid or has expired.
-            </p>
-          </div>
-        )}
-
-        {/* Valid */}
-        {status === "valid" && email && (
-          <div className="space-y-4">
-            <h2 className="text-xl font-semibold text-white">Unsubscribe</h2>
-            <p className="text-gray-400">
-              Do you really want to unsubscribe{" "}
-              <span className="font-medium text-white">{email}</span>?
-            </p>
-
+        <div className="mt-8 flex flex-wrap items-center gap-3">
+          {(status === "valid" || status === "submitting") && (
             <button
               onClick={handleUnsubscribe}
-              className="w-full py-2 rounded-lg bg-red-600 hover:bg-red-700 transition text-white font-medium"
+              disabled={busy}
+              className="inline-flex items-center gap-2 rounded-full bg-accent px-7 py-4 font-bold text-on-accent shadow-[0_0_40px_-8px_var(--fx-glow)] transition-transform hover:-translate-y-0.5 disabled:opacity-60"
             >
-              Yes, Unsubscribe
+              {status === "submitting" ? "Unsubscribing…" : "Yes, unsubscribe"}
             </button>
-          </div>
-        )}
-
-        {/* Done */}
-        {status === "done" && (
-          <div className="space-y-4 text-center">
-            <h2 className="text-xl font-semibold text-white">Unsubscribed</h2>
-            <p className="text-gray-400">
-              You have been removed from the newsletter.
-            </p>
+          )}
+          {status === "error" && (
             <button
-              onClick={() => router.push("/")}
-              className="w-full py-2 rounded-lg bg-[var(--primaryColor)] hover:opacity-90 transition text-white font-medium shadow-lg shadow-[var(--primaryColor)]/20 active:scale-95"
+              onClick={handleUnsubscribe}
+              className="inline-flex items-center gap-2 rounded-full bg-accent px-7 py-4 font-bold text-on-accent transition-transform hover:-translate-y-0.5"
             >
-              Go to Home
+              Try again
             </button>
-          </div>
-        )}
-
-        {/* Error */}
-        {status === "error" && (
-          <div className="space-y-2">
-            <h2 className="text-xl font-semibold text-white">Error</h2>
-            <p className="text-gray-400">
-              Something went wrong. Please try again later.
-            </p>
-          </div>
-        )}
-
-      </div>
-    </div>
+          )}
+          {!busy && (
+            <Link
+              href={status === "done" ? "/blogs" : "/"}
+              className="glass glass-lite inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold text-ink transition-colors hover:text-highlight"
+            >
+              <ArrowLeft className="h-4 w-4" />
+              {status === "valid" ? "Keep me subscribed" : status === "done" ? "Read the blog" : "Back to home"}
+            </Link>
+          )}
+        </div>
+      </GlassCard>
+    </section>
   );
 }

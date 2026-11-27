@@ -1,12 +1,11 @@
 
-import PageBox from "@/Components/core/PageBox";
-import HomeSection from "@/Components/Home/HomeSection";
-import AboutSection from "@/Components/Home/AboutSection";
-import ServiceSection from "@/Components/Home/ServiceSection";
-import ExperienceSection from "@/Components/Home/ExperienceSection";
-import SkillSection from "@/Components/Home/SkillSection";
-import ProjectSection from "@/Components/Home/ProjectSection";
-import ContactSection from "@/Components/Home/ContactSection";
+import Hero from "@/Components/v2/home/Hero";
+import Work from "@/Components/v2/home/Work";
+import About from "@/Components/v2/home/About";
+import Experience from "@/Components/v2/home/Experience";
+import Services from "@/Components/v2/home/Services";
+import Stack from "@/Components/v2/home/Stack";
+import Contact from "@/Components/v2/home/Contact";
 
 import {
   getPersonSchema,
@@ -87,15 +86,13 @@ const Home = async () => {
         }}
       />
 
-      <PageBox>
-        <HomeSection id="/" isOpenToWork={settings.openToWork} />
-        <AboutSection id="about" isOpenToWork={settings.openToWork} />
-        <SkillSection id="skills" />
-        <ProjectSection id="projects" />
-        <ExperienceSection id="experience" />
-        <ServiceSection id="services" />
-        <ContactSection id="contact" />
-      </PageBox>
+      <Hero isOpenToWork={settings.openToWork} />
+      <Work />
+      <About />
+      <Experience />
+      <Services />
+      <Stack />
+      <Contact />
     </>
   )
 }

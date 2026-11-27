@@ -21,7 +21,7 @@ export default function BlogImageWithLoader({
   priority = false,
   quality = 85,
   sizes = '(max-width: 768px) 100vw, (max-width: 1200px) 80vw, 70vw',
-  roundedClass = 'rounded-[var(--borderRadius)]',
+  roundedClass = 'rounded-2xl',
   blurDataURL,
 }: BlogImageWithLoaderProps) {
   const [imageLoading, setImageLoading] = useState(true);
@@ -35,7 +35,7 @@ export default function BlogImageWithLoader({
     <div className={`relative ${className}`}>
       {/* Loading Shimmer (only if no blur data URL) */}
       {imageLoading && !imageError && !blurDataURL && (
-        <div className={`absolute inset-0 image-shimmer bg-gray-700 ${roundedClass}`} />
+        <div className={`absolute inset-0 image-shimmer bg-raised ${roundedClass}`} />
       )}
 
       {/* Image */}
@@ -60,8 +60,8 @@ export default function BlogImageWithLoader({
 
       {/* Error Fallback */}
       {imageError && (
-        <div className={`absolute inset-0 bg-gray-800 flex items-center justify-center ${roundedClass}`}>
-          <div className="text-gray-400 text-6xl">📝</div>
+        <div className={`absolute inset-0 bg-raised flex items-center justify-center ${roundedClass}`}>
+          <div className="text-muted text-6xl">📝</div>
         </div>
       )}
     </div>

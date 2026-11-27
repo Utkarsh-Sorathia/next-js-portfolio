@@ -18,7 +18,7 @@ interface ChatPanelProps {
 }
 
 export default function ChatPanel({ isOpen, onClose }: ChatPanelProps) {
-  const { executeRecaptcha } = useGoogleReCaptcha();
+  const { executeRecaptcha, preloadRecaptcha } = useGoogleReCaptcha();
   const [error, setError] = useState<string | null>(null);
   const { messages, sendMessage, status } = useChat({
     // Surface server-side rejections (rate limit, blocked prompt, etc.) in the
@@ -78,6 +78,11 @@ export default function ChatPanel({ isOpen, onClose }: ChatPanelProps) {
     if (await sendWithToken(input)) setInput('');
   };
 
+  // The panel mounts on first open, so fetch reCAPTCHA now rather than on send
+  useEffect(() => {
+    preloadRecaptcha().catch(() => {});
+  }, [preloadRecaptcha]);
+
   // Auto-scroll to bottom
   useEffect(() => {
     if (messagesEndRef.current) {
@@ -96,25 +101,25 @@ export default function ChatPanel({ isOpen, onClose }: ChatPanelProps) {
           : { opacity: 0, scale: 0.9, y: 20, transitionEnd: { display: 'none' } }
       }
       aria-hidden={!isOpen}
-      className="w-[90vw] sm:w-[450px] h-[600px] max-h-[85vh] bg-zinc-900 rounded-2xl shadow-2xl border border-zinc-700 flex flex-col overflow-hidden"
+      className="glass flex h-[600px] max-h-[80vh] w-[90vw] flex-col overflow-hidden rounded-3xl bg-canvas/95 sm:w-[420px]"
     >
       {/* Header */}
-      <div className="bg-(--primaryColor) p-4 flex items-center justify-between text-white shrink-0">
+      <div className="flex shrink-0 items-center justify-between bg-ink px-5 py-4 text-canvas">
         <div className="flex items-center gap-3">
-          <Image src="/favicon.ico" alt="Logo" width={24} height={24} aria-hidden="true" />
+          <Image src="/android-chrome-192x192.png" alt="" width={32} height={32} className="rounded-full bg-white" aria-hidden="true" />
           <div className="flex flex-col">
-            <h3 id="chat-window-title" className="font-semibold text-sm leading-none flex items-center gap-2">
-              AI Assistant
-              <span className="flex h-1.5 w-1.5 rounded-full bg-green-400 animate-pulse" title="System Online"></span>
+            <h3 id="chat-window-title" className="flex items-center gap-2 font-display text-sm font-bold uppercase leading-none tracking-wide">
+              Ask Utkarsh&apos;s AI
+              <span className="flex h-1.5 w-1.5 rounded-full bg-[#7CD69B]" title="Online"></span>
             </h3>
             <div className="flex items-center gap-1 mt-1">
-              <p className="text-[10px] opacity-80 uppercase tracking-wider font-bold">Powered by Groq</p>
+              <p className="font-mono text-[10px] uppercase tracking-widest opacity-70">Powered by Groq</p>
             </div>
           </div>
         </div>
         <button
           onClick={onClose}
-          className="p-1 hover:bg-white/20 rounded-full transition-colors focus:outline-none"
+          className="rounded-full p-1.5 transition-colors hover:bg-canvas/15 focus-visible:outline-2 focus-visible:outline-canvas"
           aria-label="Close Chat"
         >
           <X className="w-5 h-5" />
@@ -126,31 +131,31 @@ export default function ChatPanel({ isOpen, onClose }: ChatPanelProps) {
         role="log"
         aria-live="polite"
         aria-labelledby="chat-window-title"
-        className="flex-1 overflow-y-auto p-4 space-y-4 bg-zinc-950/50"
+        className="thin-scroll flex-1 space-y-4 overflow-y-auto overscroll-contain p-4"
       >
         {messages.length === 0 && (
-          <div className="text-center text-zinc-500 text-sm mt-10 px-4">
-            <p className="mb-2">👋 Hi there!</p>
-            <p>Hi! I'm your virtual assistant. Ask me about Utkarsh's projects, skills, or experience!</p>
+          <div className="mt-10 px-4 text-center text-sm text-muted">
+            <p className="mb-2 font-display text-lg font-bold uppercase text-ink">Hi there</p>
+            <p>I&apos;m Utkarsh&apos;s virtual assistant. Ask me about his projects, skills or experience.</p>
             <div className="mt-4 flex flex-wrap gap-2 justify-center">
               <button
                 onClick={() => sendWithToken("What are Utkarsh's top skills?")}
                 aria-label="Ask about skills"
-                className="text-xs bg-zinc-800 border border-zinc-700 px-3 py-1.5 rounded-full hover:bg-(--primaryColor) hover:text-white transition-colors"
+                className="rounded-full border border-glass-line bg-glass px-3 py-1.5 text-xs text-ink transition-colors hover:border-highlight hover:text-highlight"
               >
                 Skills?
               </button>
               <button
                 onClick={() => sendWithToken("Show me his latest projects")}
                 aria-label="Ask about projects"
-                className="text-xs bg-zinc-800 border border-zinc-700 px-3 py-1.5 rounded-full hover:bg-(--primaryColor) hover:text-white transition-colors"
+                className="rounded-full border border-glass-line bg-glass px-3 py-1.5 text-xs text-ink transition-colors hover:border-highlight hover:text-highlight"
               >
                 Projects?
               </button>
               <button
                 onClick={() => sendWithToken("How can I contact him?")}
                 aria-label="Ask about contact information"
-                className="text-xs bg-zinc-800 border border-zinc-700 px-3 py-1.5 rounded-full hover:bg-(--primaryColor) hover:text-white transition-colors"
+                className="rounded-full border border-glass-line bg-glass px-3 py-1.5 text-xs text-ink transition-colors hover:border-highlight hover:text-highlight"
               >
                 Contact?
               </button>
@@ -171,17 +176,25 @@ export default function ChatPanel({ isOpen, onClose }: ChatPanelProps) {
               className={`flex ${m.role === 'user' ? 'justify-end' : 'justify-start'} mb-2`}
             >
               <div
-                className={`max-w-[90%] rounded-2xl px-4 py-3 text-sm shadow-sm leading-relaxed wrap-break-word overflow-hidden ${m.role === 'user'
-                  ? 'bg-(--primaryColor) text-white rounded-tr-none'
-                  : 'bg-zinc-800 text-zinc-200 border border-zinc-700 rounded-tl-none'
+                className={`min-w-0 max-w-[90%] overflow-hidden wrap-break-word rounded-2xl px-4 py-3 text-sm leading-relaxed ${m.role === 'user'
+                  ? 'rounded-tr-sm bg-ink text-canvas'
+                  : 'rounded-tl-sm border border-glass-line bg-white/60 text-ink'
                   }`}
               >
                 <div className="sr-only">{m.role === 'user' ? 'You said:' : 'AI said:'}</div>
-                <div className="prose prose-invert prose-sm max-w-none prose-p:leading-relaxed prose-p:mb-4 last:prose-p:mb-0 prose-pre:bg-zinc-900 prose-ul:my-2 prose-li:my-1 wrap-break-word">
+                <div className="wrap-break-word [&_li]:my-1 [&_ol]:my-2 [&_ol]:list-decimal [&_ol]:pl-5 [&_p:last-child]:mb-0 [&_p]:mb-3 [&_strong]:font-semibold [&_ul]:my-2 [&_ul]:list-disc [&_ul]:pl-5">
                   <ReactMarkdown
                     remarkPlugins={[remarkGfm]}
                     components={{
-                      a: (props: any) => <a {...props} target="_blank" rel="noopener noreferrer" className="underline font-bold text-(--primaryColor)" />
+                      a: (props: any) => <a {...props} target="_blank" rel="noopener noreferrer" className="font-semibold underline decoration-2 underline-offset-2" />,
+                      // Wide tables scroll sideways inside the bubble instead of being clipped
+                      table: ({ node, ...props }: any) => (
+                        <div className="thin-scroll -mx-1 my-3 overflow-x-auto rounded-xl border border-line">
+                          <table {...props} className="w-max min-w-full border-collapse text-left text-xs" />
+                        </div>
+                      ),
+                      th: ({ node, ...props }: any) => <th {...props} className="border-b border-line bg-ink/5 px-3 py-2 font-semibold" />,
+                      td: ({ node, ...props }: any) => <td {...props} className="max-w-[14rem] border-b border-line px-3 py-2 align-top" />,
                     }}
                   >
                     {textContent}
@@ -194,11 +207,11 @@ export default function ChatPanel({ isOpen, onClose }: ChatPanelProps) {
 
         {isLoading && (
           <div className="flex justify-start" aria-label="AI is thinking">
-            <div className="bg-zinc-800 rounded-2xl rounded-tl-none px-4 py-3 border border-zinc-700">
+            <div className="rounded-2xl rounded-tl-sm border border-glass-line bg-white/60 px-4 py-3">
               <div className="flex gap-1.5">
-                <span className="w-1.5 h-1.5 bg-zinc-400 rounded-full animate-bounce [animation-delay:-0.3s]"></span>
-                <span className="w-1.5 h-1.5 bg-zinc-400 rounded-full animate-bounce [animation-delay:-0.15s]"></span>
-                <span className="w-1.5 h-1.5 bg-zinc-400 rounded-full animate-bounce"></span>
+                <span className="w-1.5 h-1.5 bg-muted rounded-full animate-bounce [animation-delay:-0.3s]"></span>
+                <span className="w-1.5 h-1.5 bg-muted rounded-full animate-bounce [animation-delay:-0.15s]"></span>
+                <span className="w-1.5 h-1.5 bg-muted rounded-full animate-bounce"></span>
               </div>
             </div>
           </div>
@@ -207,9 +220,9 @@ export default function ChatPanel({ isOpen, onClose }: ChatPanelProps) {
       </div>
 
       {/* Input Area */}
-      <form onSubmit={handleSubmit} className="p-3 bg-zinc-900 border-t border-zinc-700">
+      <form onSubmit={handleSubmit} className="border-t border-line p-3">
         {error && (
-          <div role="alert" className="mb-2 px-3 py-2 bg-red-500/10 border border-red-500/20 rounded-lg flex items-center gap-2 text-[10px] text-red-500">
+          <div role="alert" className="mb-2 flex items-center gap-2 rounded-xl border border-red-700/20 bg-red-700/10 px-3 py-2 text-xs text-red-800">
             <AlertCircle className="w-3 h-3" aria-hidden="true" />
             {error}
           </div>
@@ -217,7 +230,7 @@ export default function ChatPanel({ isOpen, onClose }: ChatPanelProps) {
         <div className="flex gap-2">
           <input
             ref={inputRef}
-            className="flex-1 bg-zinc-800 text-zinc-100 text-sm rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-(--primaryColor)/50 transition-all placeholder:text-zinc-400"
+            className="flex-1 rounded-full border border-glass-line bg-white/60 px-4 py-2.5 text-sm text-ink transition-colors placeholder:text-muted focus:border-highlight focus:outline-none"
             value={input}
             onChange={handleInputChange}
             placeholder="Ask something..."
@@ -227,7 +240,7 @@ export default function ChatPanel({ isOpen, onClose }: ChatPanelProps) {
           <button
             type="submit"
             disabled={isLoading || !input.trim()}
-            className="bg-(--primaryColor) text-white p-2.5 rounded-xl hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+            className="grid h-10 w-10 place-items-center rounded-full bg-accent text-on-accent transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
             aria-label="Send message"
           >
             <Send className="w-4 h-4" aria-hidden="true" />

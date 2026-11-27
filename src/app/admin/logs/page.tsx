@@ -1,8 +1,8 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
-import Head from "next/head";
-import { RefreshCw, LogOut } from "lucide-react";
+import { RefreshCw, LogOut, X, Braces } from "lucide-react";
+import GlassCard from "@/Components/v2/fx/GlassCard";
 import SessionHeartbeat from "@/Components/admin/SessionHeartbeat";
 import { useRouter } from "next/navigation";
 
@@ -129,290 +129,261 @@ export default function AdminLogs() {
     fetchLogs(1, sort, dateFrom, dateTo);
   };
 
-  return (
-    <div className="min-h-screen p-4 md:p-8 text-gray-900 bg-zinc-950">
-      <SessionHeartbeat />
-      <Head>
-        <title>Admin Logs</title>
-        <meta name="robots" content="noindex" />
-      </Head>
+  const field =
+    "rounded-full border border-glass-line bg-glass px-4 py-2.5 text-sm text-ink focus:border-highlight focus:outline-none";
+  const label = "mb-1.5 block font-mono text-[10px] uppercase tracking-[0.2em] text-muted";
+  const rowNumber = (i: number) => (currentPage - 1) * 10 + i + 1;
 
-      <div className="max-w-7xl mx-auto">
-        <div className="flex justify-between items-center py-6 md:py-12">
-          <div className="w-10 md:w-20"></div> {/* Spacer for symmetry */}
-          <h1 className="text-2xl md:text-3xl font-bold text-center text-[var(--primaryColor)]">
-            Visitor Logs
+  return (
+    <section className="mx-auto max-w-[84rem] px-4 pb-16 pt-28 sm:px-6 sm:pt-32 lg:px-10">
+      <SessionHeartbeat />
+
+      {/* Header */}
+      <div className="flex flex-wrap items-end justify-between gap-6">
+        <div>
+          <p className="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-muted">
+            <span className="text-highlight">Admin</span>
+            <span className="h-px w-10 bg-line" />
+            {totalLogs.toLocaleString()} records
+          </p>
+          <h1 className="mt-5 font-display text-5xl font-extrabold uppercase leading-[0.95] tracking-tight text-ink sm:text-6xl">
+            Visitor <em className="font-serif font-normal normal-case italic text-highlight">logs.</em>
           </h1>
+        </div>
+        <button
+          onClick={logout}
+          className="glass glass-lite inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold text-ink transition-colors hover:text-red-700"
+        >
+          <LogOut className="h-4 w-4" />
+          Log out
+        </button>
+      </div>
+
+      {/* Settings */}
+      <GlassCard className="mt-10 p-6" contentClassName="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted">Site setting</p>
+          <p className="mt-1.5 font-display text-lg font-bold text-ink">Open to work badge</p>
+          <p className="mt-1 text-sm text-muted">Show or hide the &ldquo;Open to work&rdquo; pill in the hero.</p>
+        </div>
+        <button
+          role="switch"
+          aria-checked={isOpenToWork}
+          aria-label="Open to work badge"
+          onClick={toggleOpenToWork}
+          disabled={isUpdatingSettings}
+          className={`relative inline-flex h-8 w-14 shrink-0 items-center rounded-full transition-colors disabled:opacity-60 ${
+            isOpenToWork ? "bg-highlight" : "bg-ink/20"
+          }`}
+        >
+          <span
+            className={`inline-block h-6 w-6 rounded-full bg-white shadow transition-transform ${
+              isOpenToWork ? "translate-x-7" : "translate-x-1"
+            }`}
+          />
+        </button>
+      </GlassCard>
+
+      {/* Filters */}
+      <form onSubmit={handleFilter} className="mt-4 flex flex-wrap items-end gap-3">
+        <label>
+          <span className={label}>Sort</span>
+          <select value={sort} onChange={(e) => setSort(e.target.value as "asc" | "desc")} className={field}>
+            <option value="desc">Newest first</option>
+            <option value="asc">Oldest first</option>
+          </select>
+        </label>
+        <label>
+          <span className={label}>From</span>
+          <input type="date" value={dateFrom} onChange={(e) => setDateFrom(e.target.value)} className={field} />
+        </label>
+        <label>
+          <span className={label}>To</span>
+          <input type="date" value={dateTo} onChange={(e) => setDateTo(e.target.value)} className={field} />
+        </label>
+        <div className="flex gap-2">
+          <button type="submit" className="rounded-full bg-accent px-6 py-2.5 text-sm font-bold text-on-accent">
+            Apply
+          </button>
           <button
-            onClick={logout}
-            className="flex items-center gap-2 bg-red-600/10 hover:bg-red-600/20 text-red-500 font-bold py-2 px-4 rounded-xl border border-red-500/30 transition-all active:scale-95"
+            type="button"
+            onClick={() => fetchLogs(currentPage)}
+            disabled={loading}
+            title="Refresh logs"
+            className="glass glass-lite inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold text-ink disabled:opacity-60"
           >
-            <LogOut className="w-4 h-4" />
-            <span className="hidden md:inline">Logout</span>
+            <RefreshCw className={`h-4 w-4 ${loading ? "animate-spin" : ""}`} />
+            Refresh
           </button>
         </div>
+      </form>
 
-        {/* Settings Section */}
-        <div className="mb-8 p-6 bg-zinc-900/50 rounded-2xl border border-[var(--primaryColor)]/30 backdrop-blur-sm">
-          <h2 className="text-xl font-bold text-white mb-4 flex items-center gap-2">
-            <span className="w-2 h-2 bg-[var(--primaryColor)] rounded-full animate-pulse"></span>
-            Global Settings
-          </h2>
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-white font-semibold">Open to Work Badge</p>
-              <p className="text-sm text-zinc-400">Show or hide the "Open to Work" banner on your profile picture.</p>
-            </div>
+      {loading && ipapiLogs.length === 0 ? (
+        <div className="flex justify-center py-20">
+          <RefreshCw className="h-8 w-8 animate-spin text-muted" aria-label="Loading" />
+        </div>
+      ) : error ? (
+        <p role="alert" className="py-20 text-center font-medium text-red-800">{error}</p>
+      ) : (
+        <>
+          {/* Desktop table */}
+          <div className="glass glass-lite thin-scroll mt-6 hidden overflow-x-auto rounded-3xl md:block">
+            <table className="min-w-full text-left text-sm">
+              <thead>
+                <tr className="border-b border-line font-mono text-[10px] uppercase tracking-[0.2em] text-muted">
+                  <th className="px-6 py-4 font-normal">#</th>
+                  <th className="px-6 py-4 font-normal">IP &amp; time</th>
+                  <th className="px-6 py-4 font-normal">Location</th>
+                  <th className="px-6 py-4 font-normal">Extra</th>
+                  <th className="px-6 py-4 font-normal"><span className="sr-only">Raw data</span></th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-line">
+                {ipapiLogs.map((log, i) => (
+                  <tr key={i} className="transition-colors hover:bg-white/40">
+                    <td className="px-6 py-4 font-mono text-xs text-muted">{rowNumber(i)}</td>
+                    <td className="px-6 py-4">
+                      <div className="font-mono text-ink">{log.ip}</div>
+                      <div className="text-xs text-muted">{new Date(log.timestamp).toLocaleString()}</div>
+                    </td>
+                    <td className="px-6 py-4">
+                      <div className="text-ink">{log.fullResponse.city}, {log.fullResponse.region_name}</div>
+                      <div className="flex items-center gap-2 text-xs text-muted">
+                        <span>{log.fullResponse.location?.country_flag_emoji}</span>
+                        {log.fullResponse.country_name}
+                      </div>
+                    </td>
+                    <td className="px-6 py-4 text-xs text-muted">
+                      <div>Zip: {log.fullResponse.zip}</div>
+                      <div>{log.fullResponse.continent_name}</div>
+                    </td>
+                    <td className="px-6 py-4 text-right">
+                      <button
+                        onClick={() => setSelectedRawLog(log)}
+                        className="inline-flex items-center gap-1.5 rounded-full border border-glass-line px-3 py-1.5 text-xs font-semibold text-ink transition-colors hover:border-highlight hover:text-highlight"
+                      >
+                        <Braces className="h-3.5 w-3.5" />
+                        JSON
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          {/* Mobile cards */}
+          <ul className="mt-6 space-y-3 md:hidden">
+            {ipapiLogs.map((log, i) => (
+              <li key={i} className="glass glass-lite rounded-3xl p-5">
+                <div className="flex items-center justify-between border-b border-line pb-3">
+                  <span className="rounded-full bg-ink px-2.5 py-0.5 font-mono text-[10px] text-canvas">#{rowNumber(i)}</span>
+                  <span className="text-[11px] text-muted">{new Date(log.timestamp).toLocaleString()}</span>
+                </div>
+                <dl className="mt-3 grid grid-cols-2 gap-x-3 gap-y-3 text-xs">
+                  <div>
+                    <dt className={label}>IP</dt>
+                    <dd className="font-mono text-ink">{log.ip}</dd>
+                  </div>
+                  <div>
+                    <dt className={label}>Location</dt>
+                    <dd className="text-ink">
+                      {log.fullResponse.location?.country_flag_emoji} {log.fullResponse.city}, {log.fullResponse.country_name}
+                    </dd>
+                  </div>
+                  <div className="col-span-2">
+                    <dt className={label}>Extra</dt>
+                    <dd className="text-ink">Zip: {log.fullResponse.zip} · {log.fullResponse.continent_name}</dd>
+                  </div>
+                </dl>
+                <button
+                  onClick={() => setSelectedRawLog(log)}
+                  className="mt-4 inline-flex w-full items-center justify-center gap-1.5 rounded-full border border-glass-line py-2 text-xs font-semibold text-ink"
+                >
+                  <Braces className="h-3.5 w-3.5" />
+                  View raw JSON
+                </button>
+              </li>
+            ))}
+          </ul>
+
+          {/* Pagination */}
+          <nav aria-label="Pagination" className="mt-10 flex select-none items-center justify-center gap-2">
             <button
-              onClick={toggleOpenToWork}
-              disabled={isUpdatingSettings}
-              className={`relative inline-flex h-8 w-14 items-center rounded-full transition-colors focus:outline-none ${isOpenToWork ? 'bg-emerald-600' : 'bg-zinc-700'
-                }`}
+              onClick={() => goToPage(currentPage - 1)}
+              disabled={currentPage === 1}
+              className="glass glass-lite rounded-full px-4 py-2 text-sm font-semibold text-ink transition-colors hover:text-highlight disabled:pointer-events-none disabled:opacity-40"
             >
-              <span
-                className={`inline-block h-6 w-6 transform rounded-full bg-white transition-transform ${isOpenToWork ? 'translate-x-7' : 'translate-x-1'
-                  }`}
-              />
+              &larr; Prev
             </button>
+
+            <div className="no-scrollbar flex max-w-[150px] gap-1 overflow-x-auto md:max-w-none">
+              {[...Array(totalPages)].map((_, i) => {
+                const pageNum = i + 1;
+                if (totalPages > 5 && Math.abs(pageNum - currentPage) > 1 && pageNum !== 1 && pageNum !== totalPages) {
+                  if (pageNum === 2 || pageNum === totalPages - 1) return <span key={i} className="px-1 text-muted">…</span>;
+                  return null;
+                }
+                return (
+                  <button
+                    key={i}
+                    onClick={() => goToPage(pageNum)}
+                    aria-current={pageNum === currentPage ? "page" : undefined}
+                    className={`h-9 min-w-9 rounded-full px-2 font-mono text-xs transition-colors ${
+                      pageNum === currentPage ? "bg-ink text-canvas" : "text-muted hover:text-ink"
+                    }`}
+                  >
+                    {pageNum}
+                  </button>
+                );
+              })}
+            </div>
+
+            <button
+              onClick={() => goToPage(currentPage + 1)}
+              disabled={currentPage === totalPages}
+              className="glass glass-lite rounded-full px-4 py-2 text-sm font-semibold text-ink transition-colors hover:text-highlight disabled:pointer-events-none disabled:opacity-40"
+            >
+              Next &rarr;
+            </button>
+          </nav>
+
+          <p className="mt-5 text-center text-sm text-muted">
+            Showing <span className="font-semibold text-ink">{ipapiLogs.length}</span> of{" "}
+            <span className="font-semibold text-ink">{totalLogs.toLocaleString()}</span> records
+          </p>
+        </>
+      )}
+
+      {/* Raw JSON modal */}
+      {selectedRawLog && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="raw-log-title"
+          onClick={() => setSelectedRawLog(null)}
+          className="fixed inset-0 z-[10000] flex items-center justify-center bg-ink/35 p-4 backdrop-blur-[3px]"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="glass flex max-h-[80vh] w-full max-w-2xl flex-col overflow-hidden rounded-3xl bg-canvas/95"
+          >
+            <div className="flex items-center justify-between bg-ink px-5 py-4 text-canvas">
+              <h2 id="raw-log-title" className="font-display text-sm font-bold uppercase tracking-wide">Raw log data</h2>
+              <button
+                onClick={() => setSelectedRawLog(null)}
+                aria-label="Close"
+                className="rounded-full p-1.5 transition-colors hover:bg-canvas/15"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+            <pre className="thin-scroll flex-1 overflow-auto bg-[#14201A] p-5 font-mono text-xs leading-relaxed text-[#E9E5DA]">
+              {JSON.stringify(selectedRawLog, null, 2)}
+            </pre>
           </div>
         </div>
-
-        {/* Filter Controls */}
-        <form
-          onSubmit={handleFilter}
-          className="flex flex-wrap gap-4 items-end justify-center mb-6 bg-zinc-900/50 p-4 rounded-xl border border-zinc-800"
-        >
-          <div className="flex flex-col">
-            <label className="text-xs mb-1 text-zinc-500 font-semibold uppercase tracking-wider">
-              Sort
-            </label>
-            <select
-              value={sort}
-              onChange={(e) => setSort(e.target.value as "asc" | "desc")}
-              className="p-2 border rounded border-zinc-700 bg-zinc-950 text-white text-sm focus:border-[var(--primaryColor)] focus:outline-none"
-            >
-              <option value="desc">Newest First</option>
-              <option value="asc">Oldest First</option>
-            </select>
-          </div>
-          <div className="flex flex-col">
-            <label className="text-xs mb-1 text-zinc-500 font-semibold uppercase tracking-wider">
-              From
-            </label>
-            <input
-              type="date"
-              value={dateFrom}
-              onChange={(e) => setDateFrom(e.target.value)}
-              className="p-2 border rounded border-zinc-700 bg-zinc-950 text-white text-sm focus:border-[var(--primaryColor)] focus:outline-none"
-            />
-          </div>
-          <div className="flex flex-col">
-            <label className="text-xs mb-1 text-zinc-500 font-semibold uppercase tracking-wider">
-              To
-            </label>
-            <input
-              type="date"
-              value={dateTo}
-              onChange={(e) => setDateTo(e.target.value)}
-              className="p-2 border rounded border-zinc-700 bg-zinc-950 text-white text-sm focus:border-[var(--primaryColor)] focus:outline-none"
-            />
-          </div>
-          <div className="flex gap-2">
-            <button
-              type="submit"
-              className="bg-[var(--primaryColor)] hover:opacity-90 text-white font-semibold py-2 px-6 rounded-lg transition shrink-0"
-            >
-              Apply
-            </button>
-            <button
-              type="button"
-              onClick={() => fetchLogs(currentPage)}
-              disabled={loading}
-              className="bg-zinc-800 hover:bg-zinc-700 text-white font-semibold py-2 px-4 rounded-lg transition flex items-center justify-center gap-2 disabled:opacity-50"
-              title="Refresh logs"
-            >
-              <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
-              <span className="md:hidden lg:inline">Refresh</span>
-            </button>
-          </div>
-        </form>
-
-        {loading && ipapiLogs.length === 0 ? (
-          <div className="flex justify-center items-center py-20">
-            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[var(--primaryColor)]"></div>
-          </div>
-        ) : error ? (
-          <p className="text-center text-red-500 py-20">{error}</p>
-        ) : (
-          <>
-            {/* Desktop View */}
-            <div className="overflow-x-auto rounded-xl shadow-2xl border border-zinc-800 md:block hidden">
-              <table className="min-w-full bg-zinc-900/50 backdrop-blur-sm">
-                <thead>
-                  <tr className="bg-zinc-800/50">
-                    <th className="px-6 py-4 text-left font-bold text-[var(--primaryColor)] uppercase tracking-wider text-xs">#</th>
-                    <th className="px-6 py-4 text-left font-bold text-[var(--primaryColor)] uppercase tracking-wider text-xs">IP & Time</th>
-                    <th className="px-6 py-4 text-left font-bold text-[var(--primaryColor)] uppercase tracking-wider text-xs">Location</th>
-                    <th className="px-6 py-4 text-left font-bold text-[var(--primaryColor)] uppercase tracking-wider text-xs">Extra Info</th>
-                    <th className="px-6 py-4 text-left font-bold text-[var(--primaryColor)] uppercase tracking-wider text-xs">Raw</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-zinc-800">
-                  {ipapiLogs.map((log, i) => (
-                    <tr key={i} className="hover:bg-zinc-800/30 transition-colors">
-                      <td className="px-6 py-4 text-zinc-500">{(currentPage - 1) * 10 + i + 1}</td>
-                      <td className="px-6 py-4">
-                        <div className="text-white font-mono text-sm">{log.ip}</div>
-                        <div className="text-xs text-zinc-500">{new Date(log.timestamp).toLocaleString()}</div>
-                      </td>
-                      <td className="px-6 py-4">
-                        <div className="text-white">{log.fullResponse.city}, {log.fullResponse.region_name}</div>
-                        <div className="text-xs text-zinc-500 flex items-center gap-2">
-                          <span>{log.fullResponse.location?.country_flag_emoji}</span>
-                          {log.fullResponse.country_name}
-                        </div>
-                      </td>
-                      <td className="px-6 py-4">
-                        <div className="text-xs text-zinc-500">Zip: {log.fullResponse.zip}</div>
-                        <div className="text-xs text-zinc-500">Cont: {log.fullResponse.continent_name}</div>
-                      </td>
-                      <td className="px-6 py-4">
-                        <button
-                          onClick={() => setSelectedRawLog(log)}
-                          className="text-[var(--primaryColor)] hover:underline text-xs bg-[var(--primaryColor)]/10 px-2 py-1 rounded"
-                        >
-                          Full JSON
-                        </button>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-
-            {/* Mobile View */}
-            <div className="md:hidden space-y-4">
-              {ipapiLogs.map((log, i) => (
-                <div key={i} className="bg-zinc-900 border border-zinc-800 rounded-xl p-4 shadow-lg">
-                  <div className="flex justify-between items-start mb-3 border-b border-zinc-800 pb-2">
-                    <span className="bg-[var(--primaryColor)] text-white text-[10px] px-2 py-0.5 rounded-full">
-                      #{(currentPage - 1) * 10 + i + 1}
-                    </span>
-                    <span className="text-[10px] text-zinc-500">
-                      {new Date(log.timestamp).toLocaleString()}
-                    </span>
-                  </div>
-
-                  <div className="grid grid-cols-2 gap-y-3 gap-x-2">
-                    <div className="col-span-1">
-                      <p className="text-[10px] text-zinc-500 uppercase font-bold">IP Address</p>
-                      <p className="text-xs text-white font-mono">{log.ip}</p>
-                    </div>
-                    <div className="col-span-1">
-                      <p className="text-[10px] text-zinc-500 uppercase font-bold">Location</p>
-                      <p className="text-xs text-white flex items-center gap-1">
-                        <span>{log.fullResponse.location?.country_flag_emoji}</span>
-                        {log.fullResponse.city}, {log.fullResponse.country_name}
-                      </p>
-                    </div>
-                    <div className="col-span-2">
-                      <p className="text-[10px] text-zinc-500 uppercase font-bold">Extra</p>
-                      <p className="text-xs text-white">Zip: {log.fullResponse.zip} | Cont: {log.fullResponse.continent_name}</p>
-                    </div>
-                  </div>
-                  <button
-                    onClick={() => setSelectedRawLog(log)}
-                    className="w-full mt-4 bg-zinc-800/50 text-[var(--primaryColor)] text-[10px] py-1.5 rounded-lg border border-zinc-700 font-bold uppercase tracking-wider"
-                  >
-                    View Raw JSON Data
-                  </button>
-                </div>
-              ))}
-            </div>
-
-            {/* Pagination */}
-            <div className="flex justify-center items-center mt-10 space-x-2 select-none">
-              <button
-                onClick={() => goToPage(currentPage - 1)}
-                disabled={currentPage === 1}
-                className={`px-4 py-2 rounded-lg border text-sm transition-all ${currentPage === 1
-                  ? "opacity-30 cursor-not-allowed border-zinc-800 text-zinc-600"
-                  : "border-[var(--primaryColor)] text-[var(--primaryColor)] hover:bg-[var(--primaryColor)] hover:text-white"
-                  }`}
-              >
-                &larr; Prev
-              </button>
-
-              <div className="flex gap-1 overflow-x-auto max-w-[150px] md:max-w-none no-scrollbar">
-                {[...Array(totalPages)].map((_, i) => {
-                  const pageNum = i + 1;
-                  if (totalPages > 5 && Math.abs(pageNum - currentPage) > 1 && pageNum !== 1 && pageNum !== totalPages) {
-                    if (pageNum === 2 || pageNum === totalPages - 1) return <span key={i} className="px-1 text-zinc-700">.</span>;
-                    return null;
-                  }
-                  return (
-                    <button
-                      key={i}
-                      onClick={() => goToPage(pageNum)}
-                      className={`min-w-[32px] h-8 rounded-lg border text-xs transition-all ${pageNum === currentPage
-                        ? "bg-[var(--primaryColor)] border-[var(--primaryColor)] text-white shadow-lg"
-                        : "border-zinc-800 text-zinc-500 hover:border-zinc-600"
-                        }`}
-                    >
-                      {pageNum}
-                    </button>
-                  );
-                })}
-              </div>
-
-              <button
-                onClick={() => goToPage(currentPage + 1)}
-                disabled={currentPage === totalPages}
-                className={`px-4 py-2 rounded-lg border text-sm transition-all ${currentPage === totalPages
-                  ? "opacity-30 cursor-not-allowed border-zinc-800 text-zinc-600"
-                  : "border-[var(--primaryColor)] text-[var(--primaryColor)] hover:bg-[var(--primaryColor)] hover:text-white"
-                  }`}
-              >
-                Next &rarr;
-              </button>
-            </div>
-
-            <div className="text-zinc-500 text-sm mt-6 text-center">
-              Displaying <span className="text-white font-bold">{ipapiLogs.length}</span> results of <span className="text-white font-bold">{totalLogs}</span> total records
-            </div>
-          </>
-        )}
-
-        {/* Raw JSON Modal */}
-        {selectedRawLog && (
-          <div className="fixed inset-0 bg-black/80 flex items-center justify-center z-[10000] p-4 backdrop-blur-sm">
-            <div className="bg-zinc-900 border border-zinc-800 w-full max-w-2xl rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[80vh]">
-              <div className="p-4 border-b border-zinc-800 flex justify-between items-center bg-zinc-800/20">
-                <h3 className="text-white font-bold uppercase tracking-widest text-sm">Full Raw Log Data</h3>
-                <button
-                  onClick={() => setSelectedRawLog(null)}
-                  className="w-8 h-8 flex items-center justify-center rounded-full bg-zinc-800 text-white hover:bg-red-500 transition-colors"
-                >
-                  &times;
-                </button>
-              </div>
-              <div className="p-6 overflow-y-auto flex-grow bg-zinc-950">
-                <pre className="text-emerald-400 font-mono text-xs whitespace-pre-wrap">
-                  {JSON.stringify(selectedRawLog, null, 2)}
-                </pre>
-              </div>
-              <div className="p-4 border-t border-zinc-800 flex justify-end">
-                <button
-                  onClick={() => setSelectedRawLog(null)}
-                  className="px-6 py-2 bg-[var(--primaryColor)] text-white rounded-lg font-bold"
-                >
-                  Close
-                </button>
-              </div>
-            </div>
-          </div>
-        )}
-      </div>
-    </div>
+      )}
+    </section>
   );
 }

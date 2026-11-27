@@ -8,8 +8,34 @@ declare global {
   }
 }
 
+let scriptPromise: Promise<void> | null = null;
+
+/**
+ * Loads the reCAPTCHA v3 script on first use instead of on every page view
+ * (it's ~350 KB of third-party JS and sets cookies). Call it when a visitor
+ * starts using a form so the token is ready by the time they submit.
+ */
+export function preloadRecaptcha(): Promise<void> {
+  const siteKey = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY;
+  if (typeof window === 'undefined' || !siteKey) return Promise.resolve();
+  if (window.grecaptcha) return Promise.resolve();
+
+  scriptPromise ??= new Promise<void>((resolve, reject) => {
+    const script = document.createElement('script');
+    script.src = `https://www.google.com/recaptcha/api.js?render=${siteKey}`;
+    script.async = true;
+    script.onload = () => resolve();
+    script.onerror = () => {
+      scriptPromise = null; // allow a retry
+      reject(new Error('Failed to load reCAPTCHA'));
+    };
+    document.head.appendChild(script);
+  });
+  return scriptPromise;
+}
+
 export function useGoogleReCaptcha() {
-  const executeRecaptcha = useCallback(async (action: string) => {  
+  const executeRecaptcha = useCallback(async (action: string) => {
     const siteKey = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY;
 
     if (!siteKey || typeof window === 'undefined') {
@@ -17,12 +43,9 @@ export function useGoogleReCaptcha() {
       return '';
     }
 
-    // The script is loaded with strategy="lazyOnload", so a fast first action can
-    // arrive before it's ready. The APIs now reject missing tokens, so wait briefly.
-    for (let waited = 0; !window.grecaptcha && waited < 5000; waited += 100) {
-      await new Promise((r) => setTimeout(r, 100));
-    }
-    if (!window.grecaptcha) {
+    try {
+      await preloadRecaptcha();
+    } catch {
       console.warn('ReCAPTCHA is not loaded properly.');
       return '';
     }
@@ -39,5 +62,5 @@ export function useGoogleReCaptcha() {
     });
   }, []);
 
-  return { executeRecaptcha };
+  return { executeRecaptcha, preloadRecaptcha };
 }

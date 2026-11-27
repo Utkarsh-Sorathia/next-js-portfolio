@@ -1,5 +1,157 @@
 @import "tailwindcss";
 
+/* Site palette, three colours: a dominant base, the text colour, and one
+   accent kept for buttons. Decorative emphasis (numbers, tickers, hover
+   glows) uses --color-highlight, which a palette can point at the text hue. Components only use
+   these names, so a palette is swapped by setting data-palette on <html>
+   (see src/config/palette.ts). */
+@theme static {
+  --color-canvas: #0A0A0A;
+  --color-raised: #141414;
+  --color-ink: #F2F1EA;
+  --color-muted: #9C9C93;
+  --color-accent: #C8F031;
+  --color-accent-2: #4F6B0B;
+  --color-on-accent: #0A0A0A;
+  --color-highlight: #C8F031;
+  --color-on-highlight: #0A0A0A;
+  --color-line: rgb(242 241 234 / 0.1);
+  --color-glass: rgb(255 255 255 / 0.045);
+  --color-glass-line: rgb(255 255 255 / 0.12);
+
+  --fx-blob-a: 0.16;
+  --fx-blob-b: 0.35;
+  --fx-grain: 0.07;
+  --fx-glass-shadow: 0 24px 60px -28px rgb(0 0 0 / 0.55);
+  --fx-glow: var(--color-accent);
+
+  --font-display: var(--font-syne), var(--font-geist-sans), sans-serif;
+  --font-serif: var(--font-instrument-serif), Georgia, serif;
+  --font-sans: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+/* Forest green + beige + electric purple (light) */
+:root[data-palette="forest"] {
+  --color-canvas: #EDE6D6;
+  --color-raised: #E4DCC9;
+  --color-ink: #1F3B2D;
+  --color-muted: #56695C;
+  --color-accent: #B8482A; /* terracotta (tried: lighter #BE4F2F, brick #A63A2B, purple #7A2CF5) */
+  --color-accent-2: #2F6B4A;
+  --color-on-accent: #FFFFFF;
+  --color-highlight: #2F6B4A;
+  --color-on-highlight: #EDE6D6;
+  --color-line: rgb(31 59 45 / 0.14);
+  --color-glass: rgb(255 255 255 / 0.45);
+  --color-glass-line: rgb(31 59 45 / 0.14);
+
+  --fx-blob-a: 0.14;
+  --fx-blob-b: 0.16;
+  --fx-grain: 0.035;
+  --fx-glass-shadow: 0 18px 40px -24px rgb(31 59 45 / 0.25);
+  --fx-glow: rgb(184 72 42 / 0.4);
+}
+
+@layer components {
+  /* Frosted panel; reads the backdrop (aurora, grid) through the blur */
+  .glass {
+    background: var(--color-glass);
+    border: 1px solid var(--color-glass-line);
+    backdrop-filter: blur(14px) saturate(130%); /* -webkit- prefix is added by the build */
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.07),
+      var(--fx-glass-shadow);
+  }
+
+  /* Same look without the backdrop blur, for the many cards and pills that
+     sit on a flat background; backdrop-filter is costly to paint */
+  .glass-lite {
+    backdrop-filter: none;
+  }
+
+  /* Accent border that follows the pointer (--mx/--my set from JS) */
+  .glass-edge {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), var(--color-highlight), transparent 65%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  .text-outline {
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--color-ink);
+  }
+
+  /* Footer "Let's talk" ticker fills on hover; touch screens can't hover, so show it filled */
+  @media (hover: none) {
+    .footer-cta { color: var(--color-highlight); }
+  }
+
+  .bg-grid {
+    background-image:
+      linear-gradient(var(--color-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--color-line) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+}
+
+/* Soft colour fields behind everything. Plain radial gradients rather than
+   blur() filters, and only transform is animated, so this stays on the GPU
+   compositor and costs almost nothing per frame. */
+.aurora-blob {
+  position: absolute;
+  border-radius: 9999px;
+  will-change: transform;
+}
+.aurora-blob.a {
+  width: 70vw; height: 70vw; top: -30vw; left: -22vw;
+  background: radial-gradient(closest-side, var(--color-highlight), transparent);
+  opacity: var(--fx-blob-a);
+  animation: drift-a 40s ease-in-out infinite alternate;
+}
+.aurora-blob.b {
+  width: 60vw; height: 60vw; bottom: -26vw; right: -18vw;
+  background: radial-gradient(closest-side, var(--color-accent-2), transparent);
+  opacity: var(--fx-blob-b);
+  animation: drift-b 46s ease-in-out infinite alternate;
+}
+@keyframes drift-a { to { transform: translate3d(14vw, 10vh, 0); } }
+@keyframes drift-b { to { transform: translate3d(-12vw, -14vh, 0); } }
+
+/* Static film grain (animating a full-screen noise layer repaints every frame) */
+.grain {
+  position: absolute;
+  inset: 0;
+  opacity: var(--fx-grain);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Entrance animations in plain CSS so above-the-fold content animates as soon
+   as it paints, without waiting for JavaScript to hydrate */
+.rise { animation: rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes rise { from { opacity: 0; transform: translate3d(0, 16px, 0); } }
+
+.word-up { display: inline-block; animation: word-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes word-up { from { transform: translate3d(0, 110%, 0); } }
+
+.pop-in { animation: pop-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; transform: rotate(-4deg); }
+@keyframes pop-in { from { opacity: 0; transform: rotate(-8deg) scale(0.8); } }
+
+/* Infinite ticker; content is rendered twice so -50% loops seamlessly */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee var(--marquee-duration, 30s) linear infinite;
+}
+.marquee-track.reverse { animation-direction: reverse; }
+@keyframes marquee { to { transform: translate3d(-50%, 0, 0); } }
+
 @keyframes soft-pulse {
   0% {
     transform: scale(1);
@@ -21,19 +173,6 @@
   animation: soft-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite !important;
 }
 
-:root {
-  --background: url(/images/dark-mode.webp), #121212;
-  /* Permanent dark mode background */
-  --foreground: #ededed;
-  /* Light text for dark background */
-  --textColor: #ffffff;
-  --textColorLight: #a1a1aa;
-  --bgColor: #050505;
-  --primaryColor: #4361ee;
-  --borderRadius: 0.5rem;
-  --font-geist-sans: 'Geist Sans', sans-serif;
-  --font-geist-mono: 'Geist Mono', monospace;
-}
 
 /* No media query here, ensuring dark mode is permanent */
 html {
@@ -55,8 +194,8 @@ html {
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--color-canvas);
+  color: var(--color-ink);
   font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
 }
 
@@ -103,6 +242,26 @@ body {
   background: transparent;
 }
 
+/* Opt back in to a slim scrollbar where scrolling isn't obvious (chat, wide tables) */
+.thin-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(31 59 45 / 0.3) transparent;
+}
+.thin-scroll::-webkit-scrollbar {
+  display: block;
+  width: 6px;
+  height: 6px;
+}
+.thin-scroll::-webkit-scrollbar-thumb {
+  display: block;
+  background: rgb(31 59 45 / 0.3);
+  border-radius: 999px;
+}
+.thin-scroll::-webkit-scrollbar-thumb:hover {
+  display: block;
+  background: rgb(31 59 45 / 0.5);
+}
+
 /* Ensure html and body hide scrollbar */
 html,
 body {
@@ -111,12 +270,6 @@ body {
   overflow-x: hidden;
 }
 
-/* Hide default cursor on all elements for mouse users to support custom cursor consistency */
-@media (pointer: fine) {
-  * {
-    cursor: none !important;
-  }
-}
 
 html::-webkit-scrollbar,
 body::-webkit-scrollbar {
@@ -150,239 +303,107 @@ body::-webkit-scrollbar {
 
 .image-shimmer {
   background: linear-gradient(90deg,
-      rgba(255, 255, 255, 0.05) 0%,
-      rgba(255, 255, 255, 0.1) 20%,
-      rgba(255, 255, 255, 0.05) 40%,
-      rgba(255, 255, 255, 0.05) 100%);
+      var(--color-glass) 0%,
+      var(--color-glass-line) 20%,
+      var(--color-glass) 40%,
+      var(--color-glass) 100%);
   background-size: 1000px 100%;
   animation: shimmer 2s infinite;
   will-change: background-position;
 }
 
-/* Enhanced Spinner Animation */
-@keyframes spinner-rotate {
-  0% {
-    transform: rotate(0deg);
-  }
 
-  100% {
-    transform: rotate(360deg);
-  }
-}
-
-/* Enhanced smooth spinner with easing */
-.spinner-animated {
-  animation: spinner-rotate 0.75s cubic-bezier(0.68, -0.55, 0.265, 1.55) infinite;
-  will-change: transform;
-}
-
-@keyframes scale-in {
-  from {
-    opacity: 0;
-    transform: scale(0.95);
-  }
-
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-.scale-in {
-  animation: scale-in 0.15s ease-out forwards;
-}
-
-/* Loading Dots Animation */
-.loading-dots {
-  display: inline-block;
-  margin-left: 4px;
-}
-
-.loading-dots .dot {
-  opacity: 0.3;
-  animation: dot-blink 1.4s infinite;
-}
-
-.loading-dots .dot-1 {
-  animation-delay: 0s;
-}
-
-.loading-dots .dot-2 {
-  animation-delay: 0.2s;
-}
-
-.loading-dots .dot-3 {
-  animation-delay: 0.4s;
-}
-
-
-@keyframes dot-blink {
-
-  0%,
-  20% {
-    opacity: 0.3;
-  }
-
-  50% {
-    opacity: 1;
-  }
-
-  100% {
-    opacity: 0.3;
-  }
-}
-
-/* Custom Markdown Styles to override/enhance github-markdown-css */
+/* Blog article body (HTML from marked). Uses the palette tokens, so it follows
+   the site palette rather than the OS light/dark setting. */
 .markdown-body {
-  color: var(--foreground) !important;
-  font-family: inherit !important;
-  line-height: 1.6 !important;
-  font-size: 1rem !important;
-  /* Base text size */
+  color: var(--color-ink);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  overflow-wrap: break-word;
 }
+.markdown-body > * + * { margin-top: 1.25rem; }
+.markdown-body p { color: color-mix(in oklab, var(--color-ink) 88%, var(--color-muted)); }
 
-/* Headings */
-.markdown-body h1 {
-  font-size: 2.25rem !important;
-  /* text-3xl/4xl */
-  font-weight: 700 !important;
-  color: var(--foreground) !important;
-  margin-top: 2.5rem !important;
-  margin-bottom: 1.5rem !important;
-  padding-bottom: 1rem !important;
-  border-bottom: 1px solid rgba(237, 237, 237, 0.2) !important;
-}
-
-.markdown-body h2 {
-  font-size: 1.875rem !important;
-  /* text-2xl/3xl */
-  font-weight: 700 !important;
-  color: var(--primaryColor) !important;
-  margin-top: 2rem !important;
-  margin-bottom: 1rem !important;
-  display: flex !important;
-  align-items: center !important;
-  gap: 0.5rem !important;
-  border-bottom: none !important;
-}
-
-.markdown-body h2::before {
-  content: '';
-  display: block;
-  width: 0.25rem;
-  height: 2rem;
-  background-color: var(--primaryColor);
-  border-radius: 0.25rem;
-  flex-shrink: 0;
-}
-
-.markdown-body h3 {
-  font-size: 1.5rem !important;
-  /* text-xl/2xl */
-  font-weight: 600 !important;
-  color: var(--foreground) !important;
-  margin-top: 1.5rem !important;
-  margin-bottom: 0.75rem !important;
-}
-
+.markdown-body h1,
+.markdown-body h2,
+.markdown-body h3,
 .markdown-body h4 {
-  font-size: 1.25rem !important;
-  /* text-lg/xl */
-  font-weight: 600 !important;
-  color: var(--foreground) !important;
-  margin-top: 1.25rem !important;
-  margin-bottom: 0.5rem !important;
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--color-ink);
+  scroll-margin-top: 6rem;
 }
+.markdown-body h1 { font-size: 2rem; margin-top: 3rem; }
+.markdown-body h2 { font-size: 1.6rem; margin-top: 2.75rem; padding-top: 1.25rem; border-top: 1px solid var(--color-line); }
+.markdown-body h3 { font-size: 1.3rem; margin-top: 2rem; }
+.markdown-body h4 { font-size: 1.1rem; margin-top: 1.75rem; }
+/* Posts often put an <hr> before each section; don't double the divider */
+.markdown-body hr + h2 { border-top: 0; padding-top: 0; margin-top: 0; }
 
-/* Lists - Replicating the custom 'bullet with square' look */
-.markdown-body ul {
-  list-style: none !important;
-  padding-left: 0 !important;
-  margin-bottom: 1.5rem !important;
+.markdown-body ul,
+.markdown-body ol { padding-left: 1.4rem; }
+.markdown-body ul { list-style: none; padding-left: 0; }
+.markdown-body ul > li { position: relative; padding-left: 1.5rem; }
+.markdown-body ul > li::before {
+  content: '';
+  position: absolute;
+  left: 0.25rem;
+  top: 0.8em;
+  width: 0.55rem;
+  height: 0.2rem;
+  border-radius: 9999px;
+  background: var(--color-highlight);
 }
+.markdown-body ol { list-style: decimal; }
+.markdown-body ol > li::marker { color: var(--color-highlight); font-weight: 600; }
+.markdown-body li + li { margin-top: 0.5rem; }
 
-.markdown-body ul li {
-  position: relative !important;
-  padding-left: 1.5rem !important;
-  margin-bottom: 0.75rem !important;
-  display: flex !important;
-  align-items: flex-start !important;
-  gap: 0.75rem !important;
-}
-
-.markdown-body ul li::before {
-  content: '' !important;
-  display: inline-block !important;
-  width: 0.5rem !important;
-  height: 0.5rem !important;
-  background-color: var(--primaryColor) !important;
-  border-radius: 9999px !important;
-  /* rounded-full */
-  margin-top: 0.6rem !important;
-  /* Align with text */
-  flex-shrink: 0 !important;
-}
-
-/* Ordered Lists */
-.markdown-body ol {
-  list-style: decimal !important;
-  padding-left: 1.5rem !important;
-  margin-bottom: 1.5rem !important;
-}
-
-.markdown-body ol li {
-  margin-bottom: 0.5rem !important;
-  display: list-item !important;
-  /* Reset display for ordered lists */
-}
-
-.markdown-body ol li::before {
-  display: none !important;
-  /* No custom dot for ordered lists */
-}
-
-/* Blockquotes */
-.markdown-body blockquote {
-  border-left: 4px solid var(--primaryColor) !important;
-  background-color: rgba(67, 97, 238, 0.1) !important;
-  /* primaryColor with low opacity */
-  color: var(--foreground) !important;
-  padding: 1rem 1.5rem !important;
-  margin: 1.5rem 0 !important;
-  border-radius: 0 0.5rem 0.5rem 0 !important;
-  font-style: italic !important;
-}
-
-/* Links */
 .markdown-body a {
-  color: var(--primaryColor) !important;
-  text-decoration: underline !important;
-  text-decoration-color: rgba(67, 97, 238, 0.5) !important;
-  text-underline-offset: 2px !important;
+  color: var(--color-ink);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--color-highlight);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+.markdown-body a:hover { color: var(--color-highlight); }
+
+.markdown-body blockquote {
+  border-left: 3px solid var(--color-highlight);
+  background: var(--color-glass);
+  padding: 1rem 1.25rem;
+  border-radius: 0 1rem 1rem 0;
+  font-style: italic;
 }
 
-.markdown-body a:hover {
-  text-decoration-color: var(--primaryColor) !important;
+.markdown-body code {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  background: var(--color-glass);
+  border: 1px solid var(--color-glass-line);
+  border-radius: 0.375rem;
+  padding: 0.15em 0.4em;
 }
-
-/* Inline Code */
-.markdown-body code:not([class*="language-"]) {
-  color: var(--foreground) !important;
-  /* White text */
-  background-color: #1f2937 !important;
-  /* Gray-800 */
-  border: 1px solid rgba(67, 97, 238, 0.3) !important;
-  border-radius: 0.25rem !important;
-  padding: 0.2em 0.4em !important;
-}
-
-/* Code Blocks */
+/* Code blocks stay dark in every palette */
 .markdown-body pre {
-  background-color: #111827 !important;
-  /* Gray-900 */
-  border: 1px solid rgba(67, 97, 238, 0.3) !important;
-  border-radius: 0.5rem !important;
+  background: #14201A;
+  color: #E9E5DA;
+  border-radius: 1rem;
+  padding: 1.25rem 1.4rem;
+  overflow-x: auto;
+  line-height: 1.6;
 }
+.markdown-body pre code { background: none; border: 0; padding: 0; color: inherit; font-size: 0.875rem; }
+
+.markdown-body img { max-width: 100%; height: auto; border-radius: 1rem; }
+.markdown-body hr { border: 0; border-top: 1px solid var(--color-line); margin: 2.5rem 0; }
+
+.markdown-body table { width: 100%; border-collapse: collapse; display: block; overflow-x: auto; font-size: 0.95rem; }
+.markdown-body th,
+.markdown-body td { border: 1px solid var(--color-line); padding: 0.6rem 0.8rem; text-align: left; }
+.markdown-body th { background: var(--color-glass); font-weight: 600; }
 
 /* Hide reCAPTCHA badge */
 .grecaptcha-badge {

@@ -21,7 +21,7 @@ if (!url || !token) {
   );
 }
 
-const redis = new Redis({ url, token });
+export const redis = new Redis({ url, token });
 
 // Sliding-window limiter per route. `prefix` namespaces the keys so the four
 // routes each get their own independent bucket in Redis (never collide).
