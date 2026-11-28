@@ -13,6 +13,17 @@ interface BreadcrumbsProps {
   items: BreadcrumbItem[];
 }
 
+// Callers pass absolute URLs (shared with the JSON-LD). Link to the path only,
+// so navigation stays client-side and preview deploys don't jump to production.
+const toPath = (url: string) => {
+  try {
+    const u = new URL(url);
+    return u.pathname + u.search + u.hash;
+  } catch {
+    return url; // already relative
+  }
+};
+
 const Breadcrumbs = ({ items }: BreadcrumbsProps) => {
   return (
     <nav aria-label="Breadcrumb" className="mb-6 py-2">
@@ -47,7 +58,7 @@ const Breadcrumbs = ({ items }: BreadcrumbsProps) => {
                 </span>
               ) : (
                 <Link
-                  href={item.url}
+                  href={toPath(item.url)}
                   className="transition-colors duration-200 hover:text-ink"
                 >
                   {item.name}

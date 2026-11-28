@@ -12,6 +12,15 @@ import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import Image from 'next/image';
 
+// The model often uses <br> for line breaks inside table cells, where markdown
+// can't express them. Raw HTML isn't rendered, so turn just that tag into breaks.
+const withBreaks = (children: React.ReactNode): React.ReactNode =>
+  (Array.isArray(children) ? children : [children]).flatMap((c, i) =>
+    typeof c === 'string'
+      ? c.split(/<br\s*\/?>/i).flatMap((part, j) => (j ? [<br key={`${i}-${j}`} />, part] : [part]))
+      : [c]
+  );
+
 interface ChatPanelProps {
   isOpen: boolean;
   onClose: () => void;
@@ -45,7 +54,7 @@ export default function ChatPanel({ isOpen, onClose }: ChatPanelProps) {
   });
   const isLoading = status === 'submitted' || status === 'streaming';
   const [input, setInput] = useState('');
-  const messagesEndRef = useRef<HTMLDivElement>(null);
+  const logRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -83,12 +92,12 @@ export default function ChatPanel({ isOpen, onClose }: ChatPanelProps) {
     preloadRecaptcha().catch(() => {});
   }, [preloadRecaptcha]);
 
-  // Auto-scroll to bottom
+  // Auto-scroll to bottom. Scroll the log itself: scrollIntoView would also
+  // scroll the overflow-hidden panel and push the header out of view.
   useEffect(() => {
-    if (messagesEndRef.current) {
-      messagesEndRef.current.scrollIntoView({ behavior: 'smooth' });
-    }
-  }, [messages]);
+    const log = logRef.current;
+    if (log) log.scrollTo({ top: log.scrollHeight, behavior: 'smooth' });
+  }, [messages, isLoading]);
 
   // Stays mounted after the first open (so the conversation survives closing);
   // open/close is animated here and the panel is display:none while closed.
@@ -127,7 +136,8 @@ export default function ChatPanel({ isOpen, onClose }: ChatPanelProps) {
       </div>
 
       {/* Messages Area */}
-      <div 
+      <div
+        ref={logRef}
         role="log"
         aria-live="polite"
         aria-labelledby="chat-window-title"
@@ -194,7 +204,7 @@ export default function ChatPanel({ isOpen, onClose }: ChatPanelProps) {
                         </div>
                       ),
                       th: ({ node, ...props }: any) => <th {...props} className="border-b border-line bg-ink/5 px-3 py-2 font-semibold" />,
-                      td: ({ node, ...props }: any) => <td {...props} className="max-w-[14rem] border-b border-line px-3 py-2 align-top" />,
+                      td: ({ node, children, ...props }: any) => <td {...props} className="max-w-[14rem] border-b border-line px-3 py-2 align-top">{withBreaks(children)}</td>,
                     }}
                   >
                     {textContent}
@@ -216,7 +226,6 @@ export default function ChatPanel({ isOpen, onClose }: ChatPanelProps) {
             </div>
           </div>
         )}
-        <div ref={messagesEndRef} />
       </div>
 
       {/* Input Area */}

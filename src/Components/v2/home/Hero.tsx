@@ -194,13 +194,15 @@ const Hero = ({ isOpenToWork }: Readonly<{ isOpenToWork: boolean }>) => {
         </div>
       </div>
 
-      {/* Two crossing ticker bands */}
+      {/* Two crossing ticker bands. `duration` is per pass of the list, so it's set
+          in proportion to each list's width to keep both at the same speed (~68px/s):
+          "doing" is ~1220px per pass, "stack" ~2190px. Re-balance if the lists change. */}
       <div className="relative mt-10 h-36 overflow-x-clip sm:mt-12">
         <div className="glass absolute inset-x-[-5%] top-[30%] -translate-y-1/2 rotate-[3deg] sm:top-1/2 sm:rotate-[2.5deg] py-3 font-display text-lg font-bold uppercase text-muted">
-          <Marquee items={doing} reverse duration={40} />
+          <Marquee items={doing} reverse duration={18} repeat={3} />
         </div>
         <div className="absolute inset-x-[-5%] top-[70%] -translate-y-1/2 -rotate-[3deg] bg-highlight sm:top-1/2 sm:-rotate-[2.5deg] py-3 font-display text-lg font-extrabold uppercase text-on-highlight">
-          <Marquee items={stack} duration={32} />
+          <Marquee items={stack} duration={32} repeat={2} />
         </div>
       </div>
     </section>

@@ -169,7 +169,7 @@ const SiteFooter = () => {
             <Link href="/privacy" className="transition-colors hover:text-ink">
               Privacy
             </Link>
-            <a href="#top" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }) }} className="inline-flex items-center gap-1.5 transition-colors hover:text-ink">
+            <a href="#main-content" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }) }} className="inline-flex items-center gap-1.5 transition-colors hover:text-ink">
               Back to top <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
             </a>
           </span>

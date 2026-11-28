@@ -81,7 +81,7 @@ export default function BlogsPageClient({ posts, breadcrumbs }: BlogsPageClientP
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search posts"
             aria-label="Search blog posts"
-            className="glass glass-lite w-full rounded-full py-3 pl-11 pr-11 text-sm text-ink placeholder:text-muted focus:border-highlight focus:outline-none"
+            className="glass glass-lite w-full rounded-full py-3 pl-11 pr-11 text-sm text-ink placeholder:text-muted focus:border-highlight focus:outline-none [&::-webkit-search-cancel-button]:appearance-none [&::-webkit-search-decoration]:appearance-none"
           />
           {query && (
             <button
