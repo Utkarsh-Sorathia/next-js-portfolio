@@ -15,7 +15,7 @@ import { getArticleSchema, getBreadcrumbSchema } from '@/utils/structuredData';
 import { baseURL } from '@/utils/api';
 import ReadingProgressBar from '@/Components/UI/ReadingProgressBar';
 import ShareButtons from '@/Components/UI/ShareButtons';
-import { getBlogExcerpt, formatDate, getReadingTime, getPostMarkdown } from '@/utils/blog';
+import { getBlogExcerpt, formatDate, getReadingTime, getPostMarkdown, getPostSeoTitle } from '@/utils/blog';
 import { parseMarkdownToHtml } from '@/utils/markdown';
 import 'github-markdown-css/github-markdown.css';
 
@@ -57,7 +57,7 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
   const metaDescription = excerpt || `Explore insights on ${post.title}, web development, and modern technology by Utkarsh Sorathia.`;
 
   return {
-    title: `${post.title} | Utkarsh Sorathia`,
+    title: getPostSeoTitle(post.title),
     description: metaDescription,
     keywords: [
       'blog',

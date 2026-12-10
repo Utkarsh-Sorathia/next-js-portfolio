@@ -1,7 +1,6 @@
 "use client";
 
 import { IExperienceItem } from "../../interfaces";
-import Image from "next/image";
 import { motion } from "framer-motion";
 import Link from "next/link";
 
@@ -32,19 +31,9 @@ const ExperienceCard = ({ data }: ExperienceCardProps) => {
                 {/* Left vertical accent line — runs full height of the entry */}
                 <div className="absolute left-[21px] top-0 bottom-0 w-[2px] bg-[var(--primaryColor)]/40" />
 
-                {/* Logo sitting ON the line as a circular bullet */}
-                <div className="absolute left-0 top-0 z-10 w-11 h-11 overflow-hidden">
-                  {item.companyLogo && (
-                    <Image
-                      src={item.companyLogo}
-                      alt={`${item.company} logo`}
-                      width={44}
-                      height={44}
-                      className="object-contain rounded-full border-2 border-[var(--primaryColor)]/60 w-11 h-11"
-                      priority={index === 0}
-                    />
-                  )}
-                </div>
+                {/* Bullet on the line. Company logos are left out so Google doesn't pick one
+                    as the homepage's search thumbnail instead of the profile photo. */}
+                <div className="absolute left-[14px] top-2 z-10 h-4 w-4 rounded-full border-2 border-[var(--primaryColor)] bg-[var(--bgColor)]" />
 
                 {/* Text content */}
                 <div className="min-w-0">
@@ -107,29 +96,6 @@ const ExperienceCard = ({ data }: ExperienceCardProps) => {
                     <div className="absolute inset-0 bg-white/[0.12] opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none rounded-[var(--borderRadius)] z-0" />
                     
                     <div className="relative z-10 flex flex-col xl:flex-row items-start gap-4">
-                      {item.companyLink ? (
-                        <Link href={item.companyLink} target="_blank" rel="noopener noreferrer" className="shrink-0">
-                          {item.companyLogo && (
-                            <Image
-                              src={item.companyLogo}
-                              alt={`${item.company} logo`}
-                              width={64}
-                              height={64}
-                              className="w-16 h-16 object-contain rounded-lg"
-                            />
-                          )}
-                        </Link>
-                      ) : (
-                        item.companyLogo && (
-                          <Image
-                            src={item.companyLogo}
-                            alt={`${item.company} logo`}
-                            width={64}
-                            height={64}
-                            className="w-16 h-16 object-contain rounded-lg shrink-0"
-                          />
-                        )
-                      )}
                       <div className="flex-1 min-w-0">
                         <h3 className="text-lg xl:text-xl font-semibold text-[var(--primaryColor)] leading-tight">
                           {item.position}

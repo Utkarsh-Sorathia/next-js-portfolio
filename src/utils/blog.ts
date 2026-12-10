@@ -129,3 +129,31 @@ export function portableTextToMarkdown(body: any): string {
 export function getPostMarkdown(post: IBlogPost): string {
   return typeof post.body === "string" ? post.body : portableTextToMarkdown(post.body);
 }
+
+const TITLE_SUFFIX = " | Utkarsh Sorathia";
+const MAX_TITLE_LENGTH = 70; // Bing flags longer titles; Google truncates around 60
+
+/**
+ * Builds the <title> tag for a post: emoji stripped, name appended only when it
+ * fits, and over-long headlines cut at their " — " break or a word boundary.
+ * The full headline is still used for the H1 and social cards.
+ */
+export function getPostSeoTitle(title: string): string {
+  const clean = title
+    .replace(/[\p{Extended_Pictographic}\u{1F1E6}-\u{1F1FF}️‍]/gu, "")
+    .replace(/\s+/g, " ")
+    .trim();
+
+  if (clean.length + TITLE_SUFFIX.length <= MAX_TITLE_LENGTH) return clean + TITLE_SUFFIX;
+  if (clean.length <= MAX_TITLE_LENGTH) return clean;
+
+  const beforeDash = clean.split(" — ")[0];
+  if (beforeDash.length >= 40 && beforeDash.length <= MAX_TITLE_LENGTH) return beforeDash;
+
+  // Cut at a word boundary, then drop dangling words like "in" or "for"
+  return clean
+    .slice(0, MAX_TITLE_LENGTH + 1)
+    .replace(/\s+\S*$/, "")
+    .replace(/(\s+(a|an|and|the|in|for|of|to|with|by|on))+$/i, "")
+    .replace(/[\s:,—-]+$/, "");
+}
