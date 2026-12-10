@@ -3,9 +3,11 @@
 import { useState, useEffect } from "react";
 import { ArrowUp } from "lucide-react";
 import styles from "@/app/scroll.module.css";
+import { useChristmas } from "@/Components/seasonal/christmas/ChristmasContext";
 
 const ScrollToTop = () => {
   const [showTopBtn, setShowTopBtn] = useState<boolean>(false);
+  const { decor } = useChristmas();
 
   useEffect(() => {
     const handleShowBtn = () => {
@@ -33,7 +35,7 @@ const ScrollToTop = () => {
       {showTopBtn ? (
         <button 
           onClick={goToTop} 
-          className={styles.btnStyle}
+          className={decor ? `${styles.btnStyle} xmas-bauble xmas-bauble--red` : styles.btnStyle}
           aria-label="Scroll back to top"
           title="Scroll back to top"
         >

@@ -9,6 +9,11 @@ import { INavItem } from '@/interfaces'
 import Image from 'next/image'
 import { useKBar } from 'kbar'
 import { Command, BookOpen, Menu, X } from 'lucide-react'
+import SantaHat from '@/Components/seasonal/christmas/SantaHat'
+import ChristmasLights from '@/Components/seasonal/christmas/ChristmasLights'
+import SnowCap from '@/Components/seasonal/christmas/SnowCap'
+import HeadingDecor from '@/Components/seasonal/christmas/HeadingDecor'
+import ActiveLinkStar from '@/Components/seasonal/christmas/ActiveLinkStar'
 
 const Header = ({
   navItems,
@@ -80,19 +85,25 @@ const Header = ({
           onClick={(e) => handleNavClick(e, '/')}
           className="flex items-center gap-3 shrink-0 group cursor-pointer"
         >
-          <div className="relative w-10 h-10 rounded-full overflow-hidden border border-white/10 group-hover:border-[var(--primaryColor)] transition-all">
-            <Image
-              src="/android-chrome-192x192.png"
-              alt="Utkarsh Sorathia"
-              fill
-              sizes="40px"
-              priority
-              className="object-cover"
-            />
+          <div className="relative w-10 h-10 shrink-0">
+            <div className="relative w-10 h-10 rounded-full overflow-hidden border border-white/10 group-hover:border-[var(--primaryColor)] transition-all">
+              <Image
+                src="/android-chrome-192x192.png"
+                alt="Utkarsh Sorathia"
+                fill
+                sizes="40px"
+                priority
+                className="object-cover"
+              />
+            </div>
+            <SantaHat variant="nav" />
           </div>
           <div className="flex flex-col justify-center">
             <span className="text-base md:text-xl font-bold text-[var(--primaryColor)] leading-tight transition-colors">
-              Utkarsh Sorathia
+              <span className="xmas-heading">
+                Utkarsh Sorathia
+                <HeadingDecor line={false} />
+              </span>
             </span>
             <span className="text-[10px] md:text-[11px] uppercase font-semibold text-[var(--textColorLight)] tracking-[0.15em] mt-1 group-hover:text-zinc-400 transition-colors">
               Full Stack Developer
@@ -111,11 +122,12 @@ const Header = ({
                 onClick={(e) => handleNavClick(e, item.link)}
                 aria-current={isActive ? 'page' : undefined}
                 className={cn(
-                  "text-[13px] xl:text-sm font-medium transition-colors whitespace-nowrap",
+                  "relative text-[13px] xl:text-sm font-medium transition-colors whitespace-nowrap",
                   isActive ? "text-white" : "text-[var(--textColorLight)] hover:text-white"
                 )}
               >
                 {item.name}
+                {isActive && <ActiveLinkStar />}
               </Link>
             );
           })}
@@ -126,10 +138,11 @@ const Header = ({
           {/* Blogs Button (Desktop) */}
           <Link
             href="/blogs"
-            className="hidden sm:flex items-center gap-2 px-3 xl:px-4 py-2 rounded-lg bg-zinc-900 border border-white/10 text-white text-sm font-semibold hover:bg-zinc-800 transition-all"
+            className="relative overflow-hidden hidden sm:flex items-center gap-2 px-3 xl:px-4 py-2 rounded-lg bg-zinc-900 border border-white/10 text-white text-sm font-semibold hover:bg-zinc-800 transition-all"
             title="Blogs"
             aria-label="Read my blogs"
           >
+            <SnowCap size="sm" />
             <BookOpen className="w-4 h-4" />
             <span className="hidden xl:inline">Blogs</span>
           </Link>
@@ -140,9 +153,10 @@ const Header = ({
               setIsOpen(false);
               query.toggle();
             }}
-            className="flex items-center gap-2 px-2.5 xl:px-3 py-1.5 rounded-lg bg-zinc-900 border border-white/20 text-zinc-300 hover:text-white transition-all group shadow-[0_0_15px_rgba(0,0,0,0.5)] active:scale-95"
+            className="relative overflow-hidden flex items-center gap-2 px-2.5 xl:px-3 py-1.5 rounded-lg bg-zinc-900 border border-white/20 text-zinc-300 hover:text-white transition-all group shadow-[0_0_15px_rgba(0,0,0,0.5)] active:scale-95"
             aria-label="Open search command palette"
           >
+            <SnowCap size="sm" />
             <div className="flex items-center gap-2">
               <Command className="w-4 h-4 text-[var(--primaryColor)]" />
               <span className="hidden sm:inline xl:hidden text-xs font-semibold">Search</span>
@@ -214,6 +228,7 @@ const Header = ({
           </motion.div>
         )}
       </AnimatePresence>
+      <ChristmasLights />
     </header>
     </>
   )

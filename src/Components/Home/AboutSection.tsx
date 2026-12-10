@@ -7,6 +7,7 @@ import SectionTitle from '../common/SectionTitle'
 import education from '../../data/education'
 import Education from '../UI/Education'
 import Image from 'next/image'
+import SantaHat from '@/Components/seasonal/christmas/SantaHat'
 import CardBox from '../core/CardBox'
 
 const techStack = [
@@ -46,6 +47,7 @@ const AboutSection = ({ id, isOpenToWork }: { id: string, isOpenToWork: boolean 
                   sizes="160px"
                   className="object-cover"
                 />
+                <SantaHat variant="about" />
               </div>
               <div>
                 <h3 className="text-2xl font-bold text-[var(--primaryColor)] mb-1">

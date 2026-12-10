@@ -1,0 +1,922 @@
+/*
+ * Christmas 2026 — all seasonal styles live here, prefixed `xmas-`.
+ * Nothing in this file restyles existing components; it only styles the
+ * seasonal elements (plus a snow layer inside the hero, see below).
+ */
+
+:root {
+  --xmas-green: #16a34a;
+  --xmas-gold: #f5c76b;
+  --xmas-red: #dc5252;
+  --xmas-snow: #ffffff;
+
+  /* Two tiled flake layers. Tile sizes must match the fall distance in the keyframes. */
+  --xmas-snow-far:
+    radial-gradient(circle at 38px 62px, rgba(255, 255, 255, 0.6) 0 1.2px, transparent 2.1px),
+    radial-gradient(circle at 176px 248px, rgba(255, 255, 255, 0.5) 0 1px, transparent 1.9px),
+    radial-gradient(circle at 297px 118px, rgba(255, 255, 255, 0.66) 0 1.4px, transparent 2.3px),
+    radial-gradient(circle at 382px 331px, rgba(255, 255, 255, 0.52) 0 1.1px, transparent 2px),
+    radial-gradient(circle at 92px 384px, rgba(255, 255, 255, 0.58) 0 1.3px, transparent 2.2px),
+    radial-gradient(circle at 251px 19px, rgba(255, 255, 255, 0.46) 0 0.9px, transparent 1.8px);
+  --xmas-snow-near:
+    radial-gradient(circle at 155px 140px, rgba(255, 255, 255, 0.62) 0 2px, transparent 2.9px),
+    radial-gradient(circle at 406px 381px, rgba(255, 255, 255, 0.55) 0 1.9px, transparent 2.8px),
+    radial-gradient(circle at 39px 508px, rgba(255, 255, 255, 0.6) 0 2.4px, transparent 3.3px),
+    radial-gradient(circle at 529px 52px, rgba(255, 255, 255, 0.58) 0 2.2px, transparent 3.1px),
+    radial-gradient(circle at 590px 300px, rgba(255, 255, 255, 0.66) 0 2.4px, transparent 3.3px);
+}
+
+/* ───────────── Snowfall ───────────── */
+
+@keyframes xmas-fall-far {
+  0% { transform: translate3d(0, 0, 0); }
+  25% { transform: translate3d(10px, 105px, 0); }
+  50% { transform: translate3d(0, 210px, 0); }
+  75% { transform: translate3d(-10px, 315px, 0); }
+  100% { transform: translate3d(0, 420px, 0); }
+}
+
+@keyframes xmas-fall-near {
+  0% { transform: translate3d(0, 0, 0); }
+  25% { transform: translate3d(-16px, 160px, 0); }
+  50% { transform: translate3d(0, 320px, 0); }
+  75% { transform: translate3d(16px, 480px, 0); }
+  100% { transform: translate3d(0, 640px, 0); }
+}
+
+/* Page-wide layer: fixed, behind all content (z-index -1), never interactive. */
+.xmas-snow {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  contain: strict;
+}
+
+.xmas-snow__layer,
+body:has(.xmas-snow) section[id="/"]::before,
+body:has(.xmas-snow) section[id="/"]::after {
+  position: absolute;
+  left: -32px;
+  right: -32px;
+  background-repeat: repeat;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.xmas-snow__layer--far,
+body:has(.xmas-snow) section[id="/"]::before {
+  top: -420px;
+  height: calc(100% + 420px);
+  background-image: var(--xmas-snow-far);
+  background-size: 420px 420px;
+  animation: xmas-fall-far 42s linear infinite;
+}
+
+.xmas-snow__layer--near,
+body:has(.xmas-snow) section[id="/"]::after {
+  top: -640px;
+  height: calc(100% + 640px);
+  background-image: var(--xmas-snow-near);
+  background-size: 640px 640px;
+  animation: xmas-fall-near 30s linear infinite;
+}
+
+/*
+ * The hero has a solid background that hides the page-wide layer, so it gets its own
+ * flakes: painted above its background but below its particles and text (isolation
+ * keeps the -1 inside the hero). Only active while the snow layer is on the page.
+ */
+body:has(.xmas-snow) section[id="/"] {
+  isolation: isolate;
+}
+
+body:has(.xmas-snow) section[id="/"]::before,
+body:has(.xmas-snow) section[id="/"]::after {
+  content: "";
+  z-index: -1;
+}
+
+/* ───────────── Santa hat ───────────── */
+
+.xmas-hat {
+  position: absolute;
+  height: auto;
+  pointer-events: none;
+  overflow: visible;
+  z-index: 2;
+  filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.4));
+  transform-origin: 50% 85%;
+}
+
+/* Navbar cartoon avatar: sits over the cap and pokes out of the circle. */
+.xmas-hat--nav {
+  width: 74%;
+  left: 13%;
+  top: -16%;
+  transform: rotate(-10deg);
+}
+
+/* About photo: on the head (photo is object-cover, so % positions track the image). */
+.xmas-hat--about {
+  width: 20%;
+  left: 44.5%;
+  top: 17%;
+  transform: rotate(-6deg);
+}
+
+/* ───────────── Navbar lights ───────────── */
+
+@keyframes xmas-twinkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.xmas-lights {
+  position: absolute;
+  left: 0;
+  right: 0;
+  /* Inside the navbar's bottom padding, so the bulbs never sit over page content. */
+  bottom: -1px;
+  height: 16px;
+  display: flex;
+  padding: 0 12px;
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+.xmas-lights__seg {
+  position: relative;
+  flex: 1 1 0;
+}
+
+.xmas-lights__wire {
+  position: absolute;
+  inset: 0 0 auto 0;
+  width: 100%;
+  height: 8px;
+  overflow: visible;
+}
+
+.xmas-lights__wire path {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.16);
+  stroke-width: 1;
+}
+
+.xmas-lights__bulb {
+  position: absolute;
+  left: 50%;
+  top: 5px;
+  width: 5px;
+  height: 8px;
+  margin-left: -2.5px;
+  border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+  background: var(--bulb);
+  box-shadow: 0 0 6px 1px var(--bulb-glow);
+  animation: xmas-twinkle 2.4s ease-in-out infinite;
+}
+
+.xmas-lights__bulb::before {
+  content: "";
+  position: absolute;
+  left: 1px;
+  right: 1px;
+  top: -2px;
+  height: 2.5px;
+  border-radius: 1px;
+  background: #3f3f46;
+}
+
+.xmas-lights__bulb--red { --bulb: var(--xmas-red); --bulb-glow: rgba(220, 82, 82, 0.55); }
+.xmas-lights__bulb--gold { --bulb: var(--xmas-gold); --bulb-glow: rgba(245, 199, 107, 0.55); }
+.xmas-lights__bulb--green { --bulb: var(--xmas-green); --bulb-glow: rgba(22, 163, 74, 0.55); }
+
+@media (max-width: 639px) {
+  .xmas-lights__seg:nth-child(even) {
+    display: none;
+  }
+}
+
+/* ───────────── Footer greeting ───────────── */
+
+@keyframes xmas-sparkle {
+  0%, 100% { opacity: 0; transform: scale(0.5); }
+  50% { opacity: 1; transform: scale(1); }
+}
+
+.xmas-greeting-wrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+.xmas-greeting {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--xmas-gold);
+  background: rgba(245, 199, 107, 0.06);
+  border: 1px solid rgba(245, 199, 107, 0.22);
+}
+
+.xmas-sparkle {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  fill: var(--xmas-gold);
+  pointer-events: none;
+  animation: xmas-sparkle 3s ease-in-out infinite;
+}
+
+.xmas-sparkle--1 { left: -10px; top: -6px; }
+.xmas-sparkle--2 { right: -9px; top: -4px; width: 6px; height: 6px; animation-delay: 1s; }
+.xmas-sparkle--3 { right: 18%; bottom: -7px; width: 5px; height: 5px; animation-delay: 2s; }
+
+/* ───────────── Festive glow (decorations) ───────────── */
+
+:root {
+  --xmas-glow:
+    radial-gradient(60vw 45vh at 0% 0%, rgba(220, 82, 82, 0.07), transparent 70%),
+    radial-gradient(55vw 50vh at 100% 100%, rgba(22, 163, 74, 0.07), transparent 70%),
+    radial-gradient(40vw 30vh at 50% 0%, rgba(245, 199, 107, 0.045), transparent 70%);
+}
+
+.xmas-glow {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--xmas-glow);
+}
+
+/* The hero's solid background hides the page glow, so it gets the same wash. */
+body:has(.xmas-glow) section[id="/"] {
+  background-image: var(--xmas-glow);
+}
+
+/* ───────────── Section headings (decorations) ───────────── */
+
+.xmas-heading {
+  position: relative;
+  display: inline-block;
+}
+
+.xmas-holly {
+  position: absolute;
+  top: -0.55em;
+  right: -1.05em;
+  width: 1.15em;
+  height: auto;
+  transform: rotate(14deg);
+  pointer-events: none;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.45));
+}
+
+/* Full-width section headings on phones: sit just above the end of the text so it never clips. */
+@media (max-width: 767px) {
+  h2 > .xmas-heading > .xmas-holly {
+    top: -0.95em;
+    right: -0.15em;
+    width: 0.9em;
+  }
+}
+
+@keyframes xmas-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.xmas-heading-line {
+  position: absolute;
+  left: 50%;
+  bottom: -0.45em;
+  width: 64px;
+  height: 2px;
+  margin-left: -32px;
+  border-radius: 2px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, var(--xmas-gold), #fff6dc, var(--xmas-gold), transparent);
+  background-size: 200% 100%;
+  opacity: 0.8;
+  animation: xmas-shimmer 4s linear infinite;
+}
+
+/* ───────────── Snow-capped cards (decorations) ───────────── */
+
+.xmas-snowcap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 10px;
+  z-index: 20;
+  pointer-events: none;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.25));
+}
+
+/* ───────────── Timeline ornament caps (decorations) ───────────── */
+
+.xmas-orncap {
+  position: absolute;
+  width: 14px;
+  height: auto;
+  transform: translate(-50%, -62%); /* slight overlap so the cap sits on the circle */
+  pointer-events: none;
+  z-index: 30;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.5));
+}
+
+/* Desktop timeline dot: h-6 at mt-6, h-8 at mt-7 (lg). */
+.xmas-orncap--timeline {
+  left: 50%;
+  top: 1.5rem;
+}
+
+@media (min-width: 1024px) {
+  .xmas-orncap--timeline {
+    top: 1.75rem;
+    width: 16px;
+  }
+}
+
+/* Mobile timeline: 44px logo bullet at left 0, top 0. */
+.xmas-orncap--bullet {
+  left: 22px;
+  top: 0;
+  width: 15px;
+}
+
+/* Education timeline: bullet column is the containing block, dot at its top. */
+.xmas-orncap--edu {
+  left: 50%;
+  top: 0;
+  width: 13px;
+}
+
+@media (min-width: 1024px) {
+  .xmas-orncap--edu {
+    width: 15px;
+  }
+}
+
+/* ───────────── Hero ornaments (decorations) ───────────── */
+
+@keyframes xmas-sway {
+  0%, 100% { transform: rotate(4deg); }
+  50% { transform: rotate(-4deg); }
+}
+
+/* Starts at the navbar's bottom edge, so the ornaments hang from the light string. */
+.xmas-ornaments {
+  position: absolute;
+  inset: 0;
+  top: 92px;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.xmas-ornament {
+  position: absolute;
+  top: 0;
+  width: var(--size);
+  height: calc(var(--len) + var(--size));
+  margin-left: calc(var(--size) / -2);
+  transform-origin: 50% 0;
+  animation: xmas-sway 6s ease-in-out infinite;
+}
+
+.xmas-ornament__string {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 1px;
+  height: var(--len);
+  background: linear-gradient(rgba(245, 199, 107, 0), rgba(245, 199, 107, 0.55));
+}
+
+.xmas-ornament__cap {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--len) - 3px);
+  width: calc(var(--size) * 0.32);
+  height: calc(var(--size) * 0.2);
+  transform: translateX(-50%);
+  border-radius: 2px 2px 1px 1px;
+  background: linear-gradient(90deg, #8a6a2f, #f5c76b, #8a6a2f);
+}
+
+.xmas-ornament__ball {
+  position: absolute;
+  left: 0;
+  top: calc(var(--len) + var(--size) * 0.12);
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 30%, rgba(255, 255, 255, 0.85) 0 7%, var(--orn-light) 22%, var(--orn) 55%, var(--orn-dark) 100%);
+  box-shadow: 0 0 14px 2px var(--orn-glow);
+}
+
+.xmas-ornament--red { --orn-light: #f27474; --orn: #dc5252; --orn-dark: #7f1d1d; --orn-glow: rgba(220, 82, 82, 0.25); }
+.xmas-ornament--gold { --orn-light: #ffe3a3; --orn: #f5c76b; --orn-dark: #8a6a2f; --orn-glow: rgba(245, 199, 107, 0.25); }
+.xmas-ornament--green { --orn-light: #4ade80; --orn: #16a34a; --orn-dark: #14532d; --orn-glow: rgba(22, 163, 74, 0.25); }
+
+@media (max-width: 767px) {
+  .xmas-ornament--desktop {
+    display: none;
+  }
+}
+
+/* ───────────── Navbar extras (decorations) ───────────── */
+
+.xmas-snowcap--sm {
+  height: 6px;
+}
+
+.xmas-navstar {
+  position: absolute;
+  left: 50%;
+  bottom: -11px;
+  width: 8px;
+  height: 8px;
+  margin-left: -4px;
+  fill: var(--xmas-gold);
+  pointer-events: none;
+  filter: drop-shadow(0 0 3px rgba(245, 199, 107, 0.7));
+  animation: xmas-twinkle 2.4s ease-in-out infinite;
+}
+
+/* ───────────── Footer extras (decorations) ───────────── */
+
+.xmas-garland {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -10px;
+  height: 20px;
+  pointer-events: none;
+}
+
+.xmas-garland__pine {
+  display: block;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.5));
+}
+
+/* Baubles hang from the garland's centre line (reuses the hero ornament styles). */
+.xmas-garland__bauble {
+  top: 12px;
+}
+
+.xmas-garland__bauble .xmas-ornament__ball {
+  box-shadow: 0 0 6px 1px var(--orn-glow);
+}
+
+/* Snow on the newsletter email input (an <input> can't hold children, so it's a background). */
+body:has(.xmas-glow) .xmas-snow-input {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 14' preserveAspectRatio='none'%3E%3Cpath d='M0 0 H300 V5 C292 5 290 9 284 9 C278 9 277 5 268 5 C258 5 257 11 249 11 C242 11 240 6 230 6 C220 6 219 8 210 8 C201 8 200 5 190 5 C181 5 179 12 171 12 C163 12 162 6 152 6 C143 6 141 8 132 8 C124 8 122 5 112 5 C103 5 101 10 93 10 C85 10 84 6 74 6 C65 6 63 9 54 9 C46 9 45 5 36 5 C27 5 25 11 17 11 C10 11 8 6 0 6 Z' fill='%23F1F4F8' fill-opacity='0.92'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: top left;
+  background-size: 100% 6px;
+}
+
+/* ───────────── Timeline lights + corner holly ───────────── */
+
+.xmas-tlights {
+  position: absolute;
+  width: 2px;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  align-items: center;
+  z-index: 1;
+}
+
+.xmas-tlights__bulb {
+  position: relative;
+  width: 5px;
+  height: 8px;
+  flex: none;
+  border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+  background: var(--bulb);
+  box-shadow: 0 0 6px 1px var(--bulb-glow);
+  animation: xmas-twinkle-soft 2.4s ease-in-out infinite;
+}
+
+/* Gentler than the navbar twinkle so the string never looks like it has gaps. */
+@keyframes xmas-twinkle-soft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+.xmas-tlights__bulb::before {
+  content: "";
+  position: absolute;
+  left: 1px;
+  right: 1px;
+  top: -2px;
+  height: 2.5px;
+  border-radius: 1px;
+  background: #3f3f46;
+}
+
+.xmas-tlights__bulb.is-left { transform: translateX(-4px) rotate(28deg); }
+.xmas-tlights__bulb.is-right { transform: translateX(4px) rotate(-28deg); }
+
+/* Experience desktop line: from the dot's bottom (md: mt-6 + h-6 = 48px, lg: mt-7 + h-8 = 60px)
+   to the next entry's dot top (entry gap mb-12 = 48px + next dot margin 24/28px). */
+.xmas-tlights--exp { left: calc(50% - 1px); top: 54px; bottom: -66px; }
+
+@media (min-width: 1024px) {
+  .xmas-tlights--exp { top: 66px; bottom: -70px; }
+}
+
+/* Education line: left-2.75 (11px), lg:left-8.75 (35px). */
+.xmas-tlights--edu { left: 11px; z-index: 15; }
+
+@media (min-width: 1024px) {
+  .xmas-tlights--edu { left: 35px; }
+}
+
+.xmas-corner-holly {
+  position: absolute;
+  top: 2px;
+  right: 6px;
+  width: 34px;
+  height: auto;
+  pointer-events: none;
+  z-index: 3;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.35));
+}
+
+/* ───────────── Hero winter scene (interactive snow + treeline) ───────────── */
+
+/* While the interactive hero snow is mounted, the hero's CSS snow steps aside. */
+body:has(.xmas-snow) section[id="/"]:has(.xmas-hero-snow)::before,
+body:has(.xmas-snow) section[id="/"]:has(.xmas-hero-snow)::after {
+  display: none;
+}
+
+.xmas-treeline {
+  --px: 0;
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 100vw;
+  height: 220px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 0;
+  -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+}
+
+.xmas-treeline__svg {
+  position: absolute;
+  bottom: 0;
+  left: -2%;
+  width: 104%;
+  height: 100%;
+}
+
+.xmas-treeline__svg--mobile {
+  display: none;
+}
+
+.xmas-treeline__layer {
+  transform: translateX(calc(var(--px) * var(--depth) * -1px));
+  transition: transform 0.5s ease-out;
+}
+
+/* Twinkling stars in the hero sky (behind everything else in the hero). */
+.xmas-stars {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 100vw;
+  height: 100%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes xmas-star-twinkle {
+  0%, 100% { opacity: 0.25; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+
+.xmas-star {
+  position: absolute;
+  border-radius: 50%;
+  background: #f4f7ff;
+  box-shadow: 0 0 4px 1px rgba(220, 230, 255, 0.55);
+  opacity: 0.25;
+  animation: xmas-star-twinkle 4s ease-in-out infinite;
+}
+
+.xmas-star--gold {
+  background: #fff1c9;
+  box-shadow: 0 0 5px 1px rgba(245, 199, 107, 0.6);
+}
+
+@media (max-width: 767px) {
+  .xmas-star--desktop {
+    display: none;
+  }
+}
+
+/* The visible moon sits behind the sleigh (z 0 < sleigh z 1); a transparent button with
+   the same geometry sits above the hero content (z 11) so the moon can still be clicked. */
+.xmas-moon,
+.xmas-moon-hit {
+  position: absolute;
+  top: 26%;
+  right: 22%;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+}
+
+.xmas-moon-hit {
+  appearance: none;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  z-index: 11;
+}
+
+.xmas-moon {
+  pointer-events: none;
+  z-index: 0;
+  transition: transform 0.3s ease, filter 0.3s ease;
+  background:
+    radial-gradient(circle at 62% 58%, rgba(170, 160, 135, 0.35) 0 12%, transparent 13%),
+    radial-gradient(circle at 35% 66%, rgba(170, 160, 135, 0.28) 0 8%, transparent 9%),
+    radial-gradient(circle at 48% 30%, rgba(170, 160, 135, 0.25) 0 6%, transparent 7%),
+    radial-gradient(circle at 35% 35%, #fffdf6 0%, #efe6cc 60%, #cfc19c 100%);
+  box-shadow:
+    0 0 14px 4px rgba(245, 231, 190, 0.32),
+    0 0 40px 14px rgba(245, 231, 190, 0.14),
+    0 0 110px 50px rgba(245, 231, 190, 0.05);
+  opacity: 0.85;
+  animation: xmas-moon-glow 7s ease-in-out infinite;
+}
+
+.xmas-moon-hit:hover + .xmas-moon,
+.xmas-moon-hit:focus-visible + .xmas-moon {
+  transform: scale(1.08);
+  filter: brightness(1.08);
+}
+
+.xmas-moon-hit:focus-visible {
+  outline: 2px solid rgba(245, 199, 107, 0.8);
+  outline-offset: 4px;
+}
+
+@keyframes xmas-moon-glow {
+  0%, 100% {
+    box-shadow:
+      0 0 14px 4px rgba(245, 231, 190, 0.32),
+      0 0 40px 14px rgba(245, 231, 190, 0.14),
+      0 0 110px 50px rgba(245, 231, 190, 0.05);
+  }
+  50% {
+    box-shadow:
+      0 0 18px 6px rgba(245, 231, 190, 0.4),
+      0 0 52px 20px rgba(245, 231, 190, 0.18),
+      0 0 130px 60px rgba(245, 231, 190, 0.07);
+  }
+}
+
+/* Santa's sleigh: crosses the sky left → right, passing in front of the moon, then
+   stays hidden for the rest of the cycle. Silhouette colour reads dark on the moon and
+   faintly lit on the night sky. */
+.xmas-sleigh {
+  position: absolute;
+  left: 0;
+  top: calc(26% - 4px);
+  width: 150px;
+  color: #2b3446;
+  pointer-events: none;
+  z-index: 1; /* in front of the moon, behind the hero text (z 10) */
+  opacity: 0;
+  filter: drop-shadow(0 0 3px rgba(245, 231, 190, 0.35));
+  animation: xmas-sleigh-fly 42s linear 5s infinite;
+  will-change: transform, opacity;
+}
+
+.xmas-sleigh svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.xmas-sleigh__nose {
+  filter: drop-shadow(0 0 2px #DC5252);
+}
+
+@keyframes xmas-sleigh-fly {
+  0% { transform: translate(-180px, 46px) rotate(-4deg); opacity: 0; }
+  1% { opacity: 1; }
+  11% { transform: translate(40vw, 14px) rotate(-3deg); }
+  22% { transform: translate(calc(100vw + 40px), -18px) rotate(-5deg); opacity: 1; }
+  23%, 100% { transform: translate(calc(100vw + 40px), -18px); opacity: 0; }
+}
+
+@media (max-width: 767px) {
+  .xmas-treeline {
+    height: 150px;
+  }
+
+  .xmas-treeline__svg--desktop {
+    display: none;
+  }
+
+  .xmas-treeline__svg--mobile {
+    display: block;
+  }
+
+  /* Smaller moon just under the navbar lights, between the hanging ornaments (clear of the
+     greeting even on short phones). */
+  .xmas-moon,
+  .xmas-moon-hit {
+    top: 118px;
+    right: 29%;
+    width: 34px;
+    height: 34px;
+  }
+
+  .xmas-sleigh {
+    top: 124px;
+    width: 96px;
+  }
+}
+
+/* ───────────── Floating buttons ───────────── */
+
+/* Chat button (48px circle): hat tipped jauntily on the top-right. */
+.xmas-hat--chat {
+  width: 66%;
+  left: 30%;
+  top: -36%;
+  transform: rotate(16deg);
+  z-index: 3;
+}
+
+/* Scroll-to-top / blog buttons as glossy baubles with a gold cap and hook. */
+.xmas-bauble {
+  position: relative;
+  border: none !important;
+  animation: xmas-bauble-glow 3s ease-in-out infinite !important;
+}
+
+.xmas-bauble--red,
+.xmas-bauble--red:hover {
+  --bauble-glow: rgba(220, 82, 82, 0.5);
+  background: radial-gradient(circle at 32% 28%, #ffd0d0 0%, #f27474 16%, #dc5252 45%, #9e2c2c 100%) !important;
+}
+
+.xmas-bauble--gold,
+.xmas-bauble--gold:hover {
+  --bauble-glow: rgba(245, 199, 107, 0.5);
+  background: radial-gradient(circle at 32% 28%, #fff8e4 0%, #f7d48a 18%, #e0b45e 48%, #a8782c 100%) !important;
+}
+
+.xmas-bauble:hover {
+  filter: brightness(1.08);
+}
+
+.xmas-bauble::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  width: 14px;
+  height: 7px;
+  transform: translateX(-50%);
+  border-radius: 2px 2px 1px 1px;
+  background: linear-gradient(to bottom, #fbe3a6, #c99a45);
+  box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.25);
+}
+
+.xmas-bauble::after {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  transform: translateX(-50%);
+  border: 1.5px solid #F5C76B;
+  border-bottom-color: transparent;
+  border-radius: 50%;
+}
+
+@keyframes xmas-bauble-glow {
+  0%, 100% { box-shadow: 0 4px 12px var(--bauble-glow), inset 0 -4px 8px rgba(0, 0, 0, 0.25); }
+  50% { box-shadow: 0 4px 12px var(--bauble-glow), 0 0 0 8px rgba(245, 199, 107, 0.1), inset 0 -4px 8px rgba(0, 0, 0, 0.25); }
+}
+
+/* ───────────── Blog reading progress (candy cane) ───────────── */
+
+@keyframes xmas-candy-march {
+  to { background-position: 22.6px 0; }
+}
+
+.xmas-candy-progress {
+  height: 5px;
+  background: repeating-linear-gradient(-45deg, #DC5252 0 8px, #ffffff 8px 16px);
+  background-size: 22.6px 100%;
+  box-shadow: 0 0 8px rgba(220, 82, 82, 0.55);
+  border-bottom-right-radius: 3px;
+  animation: xmas-candy-march 1.2s linear infinite;
+}
+
+/* ───────────── Festive cursor ───────────── */
+
+@keyframes xmas-flake-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes xmas-spark-fade {
+  0% { opacity: 0.95; transform: translate(-50%, -50%) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, calc(-50% + 14px)) scale(0.2); }
+}
+
+.xmas-cursor-flake {
+  width: 18px;
+  height: 18px;
+  filter: drop-shadow(0 0 3px rgba(245, 199, 107, 0.9)) drop-shadow(0 0 1px rgba(0, 0, 0, 0.6));
+}
+
+.xmas-cursor-flake.is-hover {
+  filter: drop-shadow(0 0 5px rgba(245, 199, 107, 1)) drop-shadow(0 0 1px rgba(0, 0, 0, 0.6));
+}
+
+.xmas-cursor-flake svg {
+  animation: xmas-flake-spin 6s linear infinite;
+}
+
+.xmas-cursor-spark {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  box-shadow: 0 0 6px rgba(245, 199, 107, 0.8);
+  animation: xmas-spark-fade 0.7s ease-out forwards;
+}
+
+/* ───────────── Reduced motion ───────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .xmas-snow,
+  body:has(.xmas-snow) section[id="/"]::before,
+  body:has(.xmas-snow) section[id="/"]::after {
+    display: none;
+  }
+
+  .xmas-lights__bulb,
+  .xmas-tlights__bulb {
+    animation: none;
+    opacity: 1;
+  }
+
+  .xmas-sleigh {
+    display: none;
+  }
+
+  .xmas-bauble {
+    animation: none !important;
+  }
+
+  .xmas-star {
+    animation: none;
+    opacity: 0.7;
+  }
+
+  .xmas-moon,
+  .xmas-candy-progress,
+  .xmas-ornament,
+  .xmas-treeline__layer,
+  .xmas-cursor-flake svg,
+  .xmas-heading-line,
+  .xmas-navstar {
+    animation: none;
+  }
+
+  .xmas-sparkle {
+    animation: none;
+    opacity: 0.8;
+    transform: none;
+  }
+}

@@ -4,6 +4,9 @@ import socialLinks from "../../data/importantLinks";
 import { useState } from "react";
 import Image from "next/image";
 import { useGoogleReCaptcha } from "@/hooks/useGoogleReCaptcha";
+import HeadingDecor from "@/Components/seasonal/christmas/HeadingDecor";
+import FooterGarland from "@/Components/seasonal/christmas/FooterGarland";
+import SantaHat from "@/Components/seasonal/christmas/SantaHat";
 
 const Footer = () => {
   const { executeRecaptcha } = useGoogleReCaptcha();
@@ -57,14 +60,17 @@ const Footer = () => {
           {/* Brand + About */}
           <div>
             <div className="flex items-center mb-4 gap-3">
-              <Image
-                src="/android-chrome-192x192.png"
-                alt="Utkarsh Sorathia"
-                width={48}
-                height={48}
-                loading="lazy"
-                className="w-12 h-auto aspect-square object-cover rounded-full bg-zinc-100"
-              />
+              <div className="relative w-12 h-12 shrink-0">
+                <Image
+                  src="/android-chrome-192x192.png"
+                  alt="Utkarsh Sorathia"
+                  width={48}
+                  height={48}
+                  loading="lazy"
+                  className="w-12 h-auto aspect-square object-cover rounded-full bg-zinc-100"
+                />
+                <SantaHat variant="nav" />
+              </div>
               <h3 className="text-lg font-bold text-white tracking-wide pt-2">
                 Utkarsh Sorathia
               </h3>
@@ -96,7 +102,7 @@ const Footer = () => {
 
           {/* Quick Links */}
           <div className="w-full lg:px-10">
-            <h4 className="text-md font-semibold text-white mb-3">Quick Links</h4>
+            <h4 className="text-md font-semibold text-white mb-3"><span className="xmas-heading">Quick Links<HeadingDecor line={false} /></span></h4>
             <div className="grid grid-cols-2 gap-3 text-sm">
               {[
                 { name: "Home", href: "/" },
@@ -122,7 +128,7 @@ const Footer = () => {
           {/* Newsletter */}
           <div className="md:col-span-2 lg:col-span-1">
             <h4 className="text-md font-semibold text-white mb-3">
-              Newsletter
+              <span className="xmas-heading">Newsletter<HeadingDecor line={false} /></span>
             </h4>
             <p className="text-sm text-zinc-500 mb-3">
               Subscribe to get updates on new blogs and tech tips.
@@ -136,7 +142,7 @@ const Footer = () => {
                 type="email"
                 aria-label="Email address for newsletter"
                 placeholder="Enter your email"
-                className="w-full sm:w-auto flex-1 min-w-0 px-3 py-2 rounded-md bg-white/5 text-zinc-300 border border-white/10 focus:outline-none focus:border-[var(--primaryColor)] focus:ring-2 focus:ring-[var(--primaryColor)]/20 transition-all duration-300"
+                className="xmas-snow-input w-full sm:w-auto flex-1 min-w-0 px-3 py-2 rounded-md bg-white/5 text-zinc-300 border border-white/10 focus:outline-none focus:border-[var(--primaryColor)] focus:ring-2 focus:ring-[var(--primaryColor)]/20 transition-all duration-300"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
               />
@@ -165,7 +171,8 @@ const Footer = () => {
         </div>
 
         {/* Bottom */}
-        <div className="text-center mt-8 pt-6 border-t border-white/10">
+        <div className="relative text-center mt-8 pt-6 border-t border-white/10">
+          <FooterGarland />
           <p className="text-[11px] font-medium text-zinc-500 uppercase tracking-wider">
             © {new Date().getFullYear()} Utkarsh Sorathia. All Rights Reserved.
             {" · "}

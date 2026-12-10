@@ -7,9 +7,15 @@ import ResponsiveBox from '@/Components/core/ResponsiveBox'
 import Row from '@/Components/core/Row'
 import socialLinks from '@/data/importantLinks'
 import { NameAnimation } from '@/Components/common/nameAnimation'
-import dynamic from 'next/dynamic';
+// TEMP-HIDE-BG: particles hidden for now — uncomment these lines and the block below to restore.
+// import dynamic from 'next/dynamic';
 import { BsArrowRight } from 'react-icons/bs';
-const ParticlesBackground = dynamic(() => import('@/Components/common/ParticlesBackground'), { ssr: false });
+import HeroOrnaments from '@/Components/seasonal/christmas/HeroOrnaments';
+import HeroTreeline from '@/Components/seasonal/christmas/HeroTreeline';
+import HeroSnow from '@/Components/seasonal/christmas/HeroSnow';
+import SantaSleigh from '@/Components/seasonal/christmas/SantaSleigh';
+import ChristmasGreeting from '@/Components/seasonal/christmas/ChristmasGreeting';
+// const ParticlesBackground = dynamic(() => import('@/Components/common/ParticlesBackground'), { ssr: false });
 
 const HomeSection = ({ id, isOpenToWork }: Readonly<{ id: string, isOpenToWork: boolean }>) => {
 
@@ -18,13 +24,19 @@ const HomeSection = ({ id, isOpenToWork }: Readonly<{ id: string, isOpenToWork: 
       classNames="min-h-screen items-center justify-center relative overflow-hidden rounded-md bg-[var(--bgColor)]"
       id={id}
     >
-      {/* 👉 Particle background limited to this section only */}
+      {/* TEMP-HIDE-BG: particle background hidden for now.
       <div className="absolute inset-y-0 left-1/2 -translate-x-1/2 w-screen h-full z-0 pointer-events-none">
         <ParticlesBackground />
       </div>
+      */}
+      <HeroTreeline />
+      <SantaSleigh />
+      <HeroSnow />
+      <HeroOrnaments />
 
       <ConstrainedBox classNames="px-4 py-8 pt-16 z-10 items-center justify-center my-auto">
         <Column classNames="w-full items-center justify-center">
+          <ChristmasGreeting />
           {isOpenToWork && (
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 mb-8 scale-in">
               <div className="relative flex h-2 w-2">

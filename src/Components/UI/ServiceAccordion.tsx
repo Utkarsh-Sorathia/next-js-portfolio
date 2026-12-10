@@ -6,6 +6,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { FiChevronDown } from "react-icons/fi";
 import Image from "next/image";
 import { cn } from "@/utils/cn";
+import SnowCap from "@/Components/seasonal/christmas/SnowCap";
 
 interface ServiceAccordionProps {
   items: IServiceItem[];
@@ -24,12 +25,13 @@ export const ServiceAccordion = ({ items }: ServiceAccordionProps) => {
         <div
           key={item.id}
           className={cn(
-            "rounded-[var(--borderRadius)] border transition-all duration-300",
+            "relative overflow-hidden rounded-[var(--borderRadius)] border transition-all duration-300",
             openIndex === idx
               ? "border-[var(--primaryColor)]/50 bg-white/[0.03]"
               : "border-white/10 bg-transparent hover:bg-white/[0.02]"
           )}
         >
+          <SnowCap />
           {/* Header */}
           <button
             onClick={() => toggle(idx)}

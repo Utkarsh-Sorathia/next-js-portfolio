@@ -11,6 +11,7 @@ import { useGoogleReCaptcha } from '@/hooks/useGoogleReCaptcha';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import Image from 'next/image';
+import SantaHat from '@/Components/seasonal/christmas/SantaHat';
 
 interface ChatPanelProps {
   isOpen: boolean;
@@ -101,7 +102,10 @@ export default function ChatPanel({ isOpen, onClose }: ChatPanelProps) {
       {/* Header */}
       <div className="bg-(--primaryColor) p-4 flex items-center justify-between text-white shrink-0">
         <div className="flex items-center gap-3">
-          <Image src="/favicon.ico" alt="Logo" width={24} height={24} aria-hidden="true" />
+          <div className="relative w-6 h-6 shrink-0">
+            <Image src="/favicon.ico" alt="Logo" width={24} height={24} aria-hidden="true" />
+            <SantaHat variant="nav" />
+          </div>
           <div className="flex flex-col">
             <h3 id="chat-window-title" className="font-semibold text-sm leading-none flex items-center gap-2">
               AI Assistant

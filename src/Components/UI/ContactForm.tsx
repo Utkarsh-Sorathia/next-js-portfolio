@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Send, CheckCircle, AlertCircle } from 'lucide-react';
 import { useGoogleReCaptcha } from '@/hooks/useGoogleReCaptcha';
+import SnowCap from '@/Components/seasonal/christmas/SnowCap';
 
 const ContactForm = () => {
   const { executeRecaptcha } = useGoogleReCaptcha();
@@ -87,6 +88,7 @@ const ContactForm = () => {
     <div
       className="bg-zinc-900/50 backdrop-blur-xl p-8 rounded-3xl shadow-2xl border border-zinc-800/50 relative overflow-hidden"
     >
+      <SnowCap />
       <AnimatePresence mode="wait">
         {isSuccess ? (
           <motion.div

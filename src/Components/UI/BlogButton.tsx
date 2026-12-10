@@ -7,12 +7,14 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import styles from '@/app/blog.module.css';
 import Image from 'next/image';
+import { useChristmas } from '@/Components/seasonal/christmas/ChristmasContext';
 
 const BlogButton = () => {
   const [scrollY, setScrollY] = useState(0);
   const [isNudgeVisible, setIsNudgeVisible] = useState(false);
   const [hasSeenNudge, setHasSeenNudge] = useState(false);
   const pathname = usePathname();
+  const { decor } = useChristmas();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -57,7 +59,8 @@ const BlogButton = () => {
       <div
         className="fixed sm:hidden right-4 z-4999 transition-all duration-300"
         style={{
-          bottom: scrollY > 400 ? '144px' : '76px',
+          // Christmas: extra room for the chat button's Santa hat and this bauble's cap/hook.
+          bottom: scrollY > 400 ? (decor ? '160px' : '144px') : (decor ? '88px' : '76px'),
         }}
       >
         <div className="relative flex items-center justify-end">
@@ -89,7 +92,7 @@ const BlogButton = () => {
               onTouchStart={() => setIsNudgeVisible(true)}
               onTouchEnd={() => setTimeout(() => setIsNudgeVisible(false), 2000)}
               whileTap={{ scale: 0.9 }}
-              className={styles.blogBtn}
+              className={decor ? `${styles.blogBtn} xmas-bauble xmas-bauble--gold` : styles.blogBtn}
             >
               <Image src="/blog-icon.webp" alt="Blog" width={24} height={24} />
             </motion.button>
