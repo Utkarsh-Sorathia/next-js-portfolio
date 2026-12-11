@@ -48,7 +48,7 @@ export const viewport = {
   initialScale: 1,
 };
 
-export const metadata: Metadata = {
+const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
   title: "Utkarsh Sorathia | Full Stack Developer (MERN & Next.js)",
   description:
@@ -148,6 +148,23 @@ export const metadata: Metadata = {
     },
   },
 };
+
+// While the Christmas theme is on, shared links to the site use the festive card (JPG, not
+// WebP: LinkedIn doesn't list WebP as supported for link previews). Blog pages set their own image, so they're unaffected.
+export async function generateMetadata(): Promise<Metadata> {
+  const { decor } = resolveChristmasFlags(await getSettings());
+  if (!decor) return metadata;
+
+  const image = `${baseUrl}/og-christmas.jpg`;
+  return {
+    ...metadata,
+    openGraph: {
+      ...metadata.openGraph,
+      images: [{ url: image, alt: "Merry Christmas from Utkarsh Sorathia - Full Stack Developer Portfolio", width: 1200, height: 630, type: "image/jpeg" }],
+    },
+    twitter: { ...metadata.twitter, images: [image] },
+  };
+}
 
 export default async function RootLayout({
   children,

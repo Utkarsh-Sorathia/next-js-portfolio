@@ -9,6 +9,7 @@ const COLOURS = ['red', 'gold', 'green'] as const;
  * - `menu` (open mobile menu) and `nav` (desktop navbar) are absolutely positioned, so the
  *   label doesn't move. The label's wrapper must be `position: relative`.
  * - `inline` (footer links) sits in the text flow like a bullet.
+ * - `tile` (search palette) is centred by its parent, in place of the row's icon.
  */
 export default function LinkOrnament({
   index,
@@ -17,7 +18,7 @@ export default function LinkOrnament({
 }: {
   index: number;
   active?: boolean;
-  variant: 'menu' | 'nav' | 'inline';
+  variant: 'menu' | 'nav' | 'inline' | 'tile';
 }) {
   const { decor } = useChristmas();
   if (!decor) return null;

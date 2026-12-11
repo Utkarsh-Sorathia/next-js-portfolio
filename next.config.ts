@@ -5,7 +5,7 @@ const nextConfig: NextConfig = {
     root: process.cwd(),
   },
   // Allow local network access for mobile testing
-  allowedDevOrigins: ['192.168.1.19', 'd0c8-116-72-18-164.ngrok-free.app'],
+  allowedDevOrigins: ['192.168.1.19', '815d-116-72-18-164.ngrok-free.app'],
 
   async redirects() {
     return [

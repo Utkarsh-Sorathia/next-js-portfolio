@@ -7,7 +7,6 @@ import Link from "next/link";
 import SnowCap from "@/Components/seasonal/christmas/SnowCap";
 import OrnamentCap from "@/Components/seasonal/christmas/OrnamentCap";
 import TimelineLights from "@/Components/seasonal/christmas/TimelineLights";
-import CornerHolly from "@/Components/seasonal/christmas/CornerHolly";
 
 interface ExperienceCardProps {
   data: IExperienceItem[];
@@ -120,7 +119,6 @@ const ExperienceCard = ({ data }: ExperienceCardProps) => {
                   >
                     <div className="absolute inset-0 bg-white/[0.12] opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none rounded-[var(--borderRadius)] z-0" />
                     <SnowCap />
-                    <CornerHolly />
 
                     <div className="relative z-10 flex flex-col xl:flex-row items-start gap-4">
                       {item.companyLink ? (

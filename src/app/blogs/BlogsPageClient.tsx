@@ -109,7 +109,7 @@ export default function BlogsPageClient({ posts, breadcrumbs }: BlogsPageClientP
         <div className="flex justify-center mt-10">
           <button
             onClick={handleLoadMore}
-            className="px-6 py-3 bg-[var(--primaryColor)] text-white rounded-lg hover:opacity-90 transition-all duration-200 active:scale-95 shadow-lg shadow-[var(--primaryColor)]/20"
+            className="xmas-btn px-6 py-3 bg-[var(--primaryColor)] text-white rounded-lg hover:opacity-90 transition-all duration-200 active:scale-95 shadow-lg shadow-[var(--primaryColor)]/20"
           >
             Load More
           </button>

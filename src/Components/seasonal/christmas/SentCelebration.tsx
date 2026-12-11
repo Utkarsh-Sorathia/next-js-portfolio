@@ -11,13 +11,13 @@ const FLAKES = Array.from({ length: 28 }, (_, i) => {
     x: Math.round(Math.cos(angle) * reach * 1.4),
     y: Math.round(Math.sin(angle) * reach * 0.8),
     size: 3 + (i % 4),
-    delay: 0.8 + (i % 5) * 0.06,
+    delay: (i % 5) * 0.06,
     gold: i % 6 === 0,
   };
 });
 
 /** Flakes thrown out from a point; position `.xmas-sent__burst` over the centre. */
-export function SnowBurst() {
+export function SnowBurst({ delay = 0.8 }: { delay?: number }) {
   return (
     <div className="xmas-sent__burst">
       {FLAKES.map((f, i) => (
@@ -30,7 +30,7 @@ export function SnowBurst() {
               '--y': `${f.y}px`,
               width: `${f.size}px`,
               height: `${f.size}px`,
-              animationDelay: `${f.delay}s`,
+              animationDelay: `${(delay + f.delay).toFixed(2)}s`,
             } as React.CSSProperties
           }
         />

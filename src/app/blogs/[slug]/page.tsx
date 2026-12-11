@@ -1,3 +1,5 @@
+import SnowCap from "@/Components/seasonal/christmas/SnowCap";
+import HeadingDecor from "@/Components/seasonal/christmas/HeadingDecor";
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
@@ -220,6 +222,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                     priority
                     blurDataURL={post.image.asset.lqip}
                   />
+                  <SnowCap />
                 </div>
               ) : (
                 <div className="relative w-full aspect-video mb-6 sm:mb-8 rounded-(--borderRadius) overflow-hidden bg-gray-800 flex items-center justify-center">
@@ -240,7 +243,10 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             {recommendedPosts.length > 0 && (
               <div className="mt-16 sm:mt-16">
                 <h2 className="text-2xl sm:text-3xl font-bold text-(--textColor) mb-8">
-                  Recommended <span className="text-(--primaryColor)">Posts</span>
+                  <span className="xmas-heading">
+                    Recommended <span className="text-(--primaryColor)">Posts</span>
+                    <HeadingDecor />
+                  </span>
                 </h2>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                   {recommendedPosts.map((recommendedPost: any) => (
@@ -262,7 +268,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                 </div>
                 <Link
                   href="/blogs"
-                  className="inline-flex items-center px-4 sm:px-6 py-2 sm:py-3 bg-(--primaryColor) hover:opacity-90 text-white rounded-(--borderRadius) transition-all duration-300 text-sm sm:text-base whitespace-nowrap shadow-lg shadow-(--primaryColor)/20 active:scale-95"
+                  className="xmas-btn inline-flex items-center px-4 sm:px-6 py-2 sm:py-3 bg-(--primaryColor) hover:opacity-90 text-white rounded-(--borderRadius) transition-all duration-300 text-sm sm:text-base whitespace-nowrap shadow-lg shadow-(--primaryColor)/20 active:scale-95"
                 >
                   Read More Blogs
                 </Link>

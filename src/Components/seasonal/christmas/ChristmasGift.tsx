@@ -8,6 +8,12 @@ import { useChristmas } from './ChristmasContext';
 import { SnowBurst } from './SentCelebration';
 import SnowCap from './SnowCap';
 
+/**
+ * true:  the present arrives closed and the visitor taps it to reveal the note.
+ * false: the earlier version, where the lid pops open by itself.
+ */
+const TAP_TO_OPEN = true;
+
 const SHOW_AFTER_MS = 11_000;
 const RETRY_MS = 3_000;
 const STORAGE_KEY = 'xmas-gift-2026';
@@ -36,6 +42,7 @@ const isGiftFreePath = (path: string) => path.startsWith('/admin') || path.start
 const isBusy = () =>
   document.hidden ||
   !!document.activeElement?.closest('input, textarea, select, [contenteditable="true"]') ||
+  !!document.querySelector('[role="combobox"]') || // search palette
   !!document.querySelector('[aria-label="Close AI Assistant"][aria-expanded="true"]');
 
 function GiftBox() {
@@ -62,13 +69,14 @@ function GiftBox() {
 
 /**
  * Christmas / New Year note that opens as a centred modal ~11s after the visitor arrives,
- * with a present whose lid pops open. Shown once per visit (browser tab). Closes with the
+ * with a present to tap open (see TAP_TO_OPEN). Shown once per visit (browser tab). Closes with the
  * X, the button, Escape or a click outside.
  */
 export default function ChristmasGift() {
   const { decor } = useChristmas();
   const pathname = usePathname() ?? '/';
   const [open, setOpen] = useState(false);
+  const [opened, setOpened] = useState(!TAP_TO_OPEN);
   const overlayRef = useRef<HTMLDivElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
   const enabled = decor && !isGiftFreePath(pathname);
@@ -84,6 +92,7 @@ export default function ChristmasGift() {
         return;
       }
       markSeen();
+      setOpened(!TAP_TO_OPEN);
       setOpen(true);
     };
     timer = setTimeout(tryOpen, SHOW_AFTER_MS);
@@ -104,7 +113,9 @@ export default function ChristmasGift() {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') close();
       if (e.key !== 'Tab') return;
-      const buttons = [...card.querySelectorAll('button')];
+      const buttons = [...card.querySelectorAll('button')].filter(
+        (b) => !b.disabled && getComputedStyle(b).visibility !== 'hidden',
+      );
       const at = buttons.indexOf(document.activeElement as HTMLButtonElement);
       e.preventDefault();
       const next = e.shiftKey ? (at <= 0 ? buttons.length - 1 : at - 1) : (at + 1) % buttons.length;
@@ -126,6 +137,12 @@ export default function ChristmasGift() {
     };
   }, [visible, close]);
 
+  const unwrap = () => {
+    setOpened(true);
+    // The present stops being a button, so move focus to the note (announced by screen readers).
+    cardRef.current?.focus({ preventScroll: true });
+  };
+
   return (
     <AnimatePresence>
       {visible && (
@@ -140,32 +157,53 @@ export default function ChristmasGift() {
         >
           <div
             ref={cardRef}
-            className="xmas-gift__card"
+            className={`xmas-gift__card${opened ? ' xmas-gift__card--open' : ''}${TAP_TO_OPEN ? '' : ' xmas-gift__card--auto'}`}
             role="dialog"
             aria-modal="true"
-            aria-labelledby="xmas-gift-title"
-            aria-describedby="xmas-gift-text"
+            aria-labelledby={opened ? 'xmas-gift-title' : 'xmas-gift-teaser'}
+            aria-describedby={opened ? 'xmas-gift-text' : undefined}
             tabIndex={-1}
           >
             <SnowCap />
             <button type="button" className="xmas-gift__close" aria-label="Close" onClick={close}>
               <X size={20} aria-hidden="true" />
             </button>
-            <div className="xmas-gift__present" aria-hidden="true">
-              <SnowBurst />
+            <button
+              type="button"
+              className="xmas-gift__present"
+              aria-label="Open the present"
+              disabled={opened}
+              onClick={unwrap}
+            >
+              {opened && <SnowBurst delay={TAP_TO_OPEN ? 0.1 : 0.8} />}
               <GiftBox />
-            </div>
-            <h2 id="xmas-gift-title" className="xmas-gift__title">What a cute way to find you here!</h2>
-            <p id="xmas-gift-text" className="xmas-gift__text">
-              Since you stopped by, here are some blessings for you: good health, happy days and
-              plenty of reasons to smile.
-            </p>
-            <p className="xmas-gift__wish">
-              Merry Christmas &amp; Happy New Year <span aria-hidden="true">🎄</span>
-            </p>
-            <button type="button" className="xmas-gift__thanks" onClick={close}>
-              Thank you!
             </button>
+            {/* Both screens share one grid cell, so the modal keeps its size when opened. */}
+            <div className="xmas-gift__screens">
+              {TAP_TO_OPEN && (
+                <div className="xmas-gift__screen xmas-gift__screen--closed" aria-hidden={opened}>
+                  <h2 id="xmas-gift-teaser" className="xmas-gift__title">You&apos;ve got a present!</h2>
+                  <p className="xmas-gift__wish">
+                    Merry Christmas! <span aria-hidden="true">🎄</span>
+                  </p>
+                  {/* Extra tap target; keyboard and screen readers use the present itself. */}
+                  <p className="xmas-gift__hint" aria-hidden="true" onClick={unwrap}>Tap to open</p>
+                </div>
+              )}
+              <div className="xmas-gift__screen xmas-gift__screen--open" aria-hidden={!opened}>
+                <h2 id="xmas-gift-title" className="xmas-gift__title">What a cute way to find you here!</h2>
+                <p id="xmas-gift-text" className="xmas-gift__text">
+                  Since you stopped by, here are some blessings for you: good health, happy days and
+                  plenty of reasons to smile.
+                </p>
+                <p className="xmas-gift__wish">
+                  Merry Christmas &amp; Happy New Year <span aria-hidden="true">🎄</span>
+                </p>
+                <button type="button" className="xmas-gift__thanks" onClick={close}>
+                  Thank you!
+                </button>
+              </div>
+            </div>
           </div>
         </motion.div>
       )}

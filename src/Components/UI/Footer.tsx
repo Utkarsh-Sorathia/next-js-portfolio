@@ -152,7 +152,7 @@ const Footer = () => {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full sm:w-auto px-6 py-2 bg-[var(--primaryColor)] text-white font-bold rounded-md hover:opacity-90 transition-all disabled:opacity-50 flex-shrink-0 whitespace-nowrap"
+                className="xmas-btn w-full sm:w-auto px-6 py-2 bg-[var(--primaryColor)] text-white font-bold rounded-md hover:opacity-90 transition-all disabled:opacity-50 flex-shrink-0 whitespace-nowrap"
               >
                 {isSubmitting ? "..." : "Subscribe"}
               </button>

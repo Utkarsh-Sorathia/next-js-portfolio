@@ -108,7 +108,7 @@ const AboutSection = ({ id, isOpenToWork }: { id: string, isOpenToWork: boolean 
               className="mt-8 flex justify-center"
             >
               <a
-                className="inline-block bg-[var(--primaryColor)] hover:opacity-90 transition-all text-white font-semibold py-3 px-8 rounded-lg shadow-lg active:scale-95"
+                className="xmas-btn inline-block bg-[var(--primaryColor)] hover:opacity-90 transition-all text-white font-semibold py-3 px-8 rounded-lg shadow-lg active:scale-95"
                 href="/Utkarsh-Sorathia-CV.pdf"
                 download="UtkarshSorathia.pdf"
                 title="Download Resume"

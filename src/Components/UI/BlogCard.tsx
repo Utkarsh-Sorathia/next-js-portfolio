@@ -79,7 +79,7 @@ export default function BlogCard({ post }: BlogCardProps) {
             href={`/blogs/${post.slug.current}`}
             className="inline-flex items-center text-[var(--primaryColor)] hover:text-[var(--primaryColor)]/80 font-medium transition-all duration-300 mt-auto text-sm group/btn"
           >
-            Read More
+            Read More<span className="sr-only">: {post.title}</span>
             <ArrowRight className="w-3 h-3 sm:w-4 sm:h-4 ml-1" />
           </Link>
         </Column>

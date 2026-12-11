@@ -88,7 +88,7 @@ export const ServiceAccordion = ({ items }: ServiceAccordionProps) => {
                   </p>
 
                   {/* Icons row */}
-                  <div className="flex flex-wrap gap-3 mt-6 pl-4" aria-label="Technologies used">
+                  <div className="flex flex-wrap gap-3 mt-6 pl-4" role="group" aria-label="Technologies used">
                     {item.icons.map((icon, i) => (
                       <div
                         key={i}

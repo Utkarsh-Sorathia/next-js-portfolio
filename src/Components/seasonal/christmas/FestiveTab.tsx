@@ -3,7 +3,7 @@
 import { useEffect } from 'react';
 import { useChristmas } from './ChristmasContext';
 
-const AWAY_TITLE = '🎄 Come back soon!';
+const AWAY_TITLE = 'Come back soon!';
 const FESTIVE_ICON = '/xmas-favicon.svg';
 
 /**

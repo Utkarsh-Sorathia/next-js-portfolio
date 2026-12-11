@@ -128,7 +128,7 @@ const ContactForm = () => {
             </p>
             <button
               onClick={() => setIsSuccess(false)}
-              className="px-8 py-3 bg-(--primaryColor) text-white rounded-full font-bold hover:scale-105 transition-transform"
+              className="xmas-btn px-8 py-3 bg-(--primaryColor) text-white rounded-full font-bold hover:scale-105 transition-transform"
               aria-label="Send another message"
             >
               Send Another
@@ -216,7 +216,7 @@ const ContactForm = () => {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full max-w-[200px] py-3.5 rounded-2xl bg-(--primaryColor) text-white font-bold flex items-center justify-center gap-2 hover:opacity-90 disabled:opacity-50 transition-all shadow-xl shadow-(--primaryColor)/20 active:scale-95 group"
+                  className="xmas-btn w-full max-w-[200px] py-3.5 rounded-2xl bg-(--primaryColor) text-white font-bold flex items-center justify-center gap-2 hover:opacity-90 disabled:opacity-50 transition-all shadow-xl shadow-(--primaryColor)/20 active:scale-95 group"
                 >
                   {isSubmitting ? (
                     <span className="w-5 h-5 border-3 border-white/30 border-t-white rounded-full animate-spin" aria-hidden="true" />

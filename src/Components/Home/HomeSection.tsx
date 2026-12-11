@@ -70,14 +70,14 @@ const HomeSection = ({ id, isOpenToWork }: Readonly<{ id: string, isOpenToWork: 
         <div className="mt-10 flex flex-wrap gap-4 justify-center z-10">
           <Link
             href="#contact"
-            className="bg-(--primaryColor) text-white px-8 py-3 rounded-full font-bold shadow-lg hover:scale-105 transition-all duration-300 flex items-center gap-2"
+            className="xmas-btn bg-(--primaryColor) text-white px-8 py-3 rounded-full font-bold shadow-lg hover:scale-105 transition-all duration-300 flex items-center gap-2"
           >
             Hire Me
             <BsArrowRight size={20} />
           </Link>
           <Link
             href="#projects"
-            className="border border-(--primaryColor) text-(--primaryColor) px-8 py-3 rounded-full font-bold hover:bg-(--primaryColor) hover:text-white transition-all duration-300"
+            className="xmas-btn border border-(--primaryColor) text-(--primaryColor) px-8 py-3 rounded-full font-bold hover:bg-(--primaryColor) hover:text-white transition-all duration-300"
           >
             View Projects
           </Link>

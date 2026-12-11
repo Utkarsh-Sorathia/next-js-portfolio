@@ -129,7 +129,7 @@ const ProjectList = ({ projects }: Readonly<{ projects: IProjectItem[] }>) => {
             <button
               onClick={handleLoadMore}
               aria-label="Load more projects"
-              className="app__filled_btn px-8 py-3 rounded-full bg-[var(--primaryColor)] text-white font-semibold hover:opacity-90 active:scale-95 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[var(--primaryColor)]"
+              className="xmas-btn app__filled_btn px-8 py-3 rounded-full bg-[var(--primaryColor)] text-white font-semibold hover:opacity-90 active:scale-95 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[var(--primaryColor)]"
             >
               Load More Projects
             </button>
@@ -150,16 +150,17 @@ const ProjectList = ({ projects }: Readonly<{ projects: IProjectItem[] }>) => {
           <button
             onClick={() => scrollByOffset(-350)}
             aria-label="Scroll to previous project"
-            className="hidden sm:flex flex-shrink-0 items-center justify-center app__filled_btn w-10 h-10 md:w-12 md:h-12 rounded-full bg-[var(--primaryColor)] text-white hover:opacity-90 active:scale-95 transition-all duration-300 focus:outline-none shadow-lg z-10"
+            className="xmas-btn hidden sm:flex flex-shrink-0 items-center justify-center app__filled_btn w-10 h-10 md:w-12 md:h-12 rounded-full bg-[var(--primaryColor)] text-white hover:opacity-90 active:scale-95 transition-all duration-300 focus:outline-none shadow-lg z-10"
           >
             <BsChevronLeft size={24} />
           </button>
         )}
         
-        {/* Carousel Container */}
+        {/* Carousel Container. scroll-px-1 must match px-1: without it the browser snaps 4px on load,
+            and that early scroll stops Chrome from measuring Largest Contentful Paint. */}
         <div
           ref={carouselRef}
-          className="flex gap-4 overflow-x-auto scroll-smooth flex-1 no-scrollbar touch-auto snap-x snap-mandatory py-6 px-1"
+          className="flex gap-4 overflow-x-auto scroll-smooth flex-1 no-scrollbar touch-auto snap-x snap-mandatory py-6 px-1 scroll-px-1"
         >
           {extendedProjects.map((item, index) => (
             <div
@@ -176,7 +177,7 @@ const ProjectList = ({ projects }: Readonly<{ projects: IProjectItem[] }>) => {
           <button
             onClick={() => scrollByOffset(350)}
             aria-label="Scroll to next project"
-            className="hidden sm:flex flex-shrink-0 items-center justify-center app__filled_btn w-10 h-10 md:w-12 md:h-12 rounded-full bg-[var(--primaryColor)] text-white hover:opacity-90 active:scale-95 transition-all duration-300 focus:outline-none shadow-lg z-10"
+            className="xmas-btn hidden sm:flex flex-shrink-0 items-center justify-center app__filled_btn w-10 h-10 md:w-12 md:h-12 rounded-full bg-[var(--primaryColor)] text-white hover:opacity-90 active:scale-95 transition-all duration-300 focus:outline-none shadow-lg z-10"
           >
             <BsChevronRight size={24} />
           </button>

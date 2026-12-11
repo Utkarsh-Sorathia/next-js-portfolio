@@ -6,6 +6,12 @@ import { loadSlim } from '@tsparticles/slim';
 import type { Container, ISourceOptions } from '@tsparticles/engine';
 import { useChristmas } from './ChristmasContext';
 
+// The same six-armed snowflake used in the page-wide snow (christmas.css).
+const CRYSTAL =
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='-9 -9 18 18'%3E%3Cg stroke='%23fff' stroke-width='1.1' stroke-linecap='round' fill='none'%3E%3Cpath d='M0 0V-8M0 -5L-2.4 -7.2M0 -5L2.4 -7.2M0 -2.8L-1.7 -4.4M0 -2.8L1.7 -4.4' transform='rotate(0)'/%3E%3Cpath d='M0 0V-8M0 -5L-2.4 -7.2M0 -5L2.4 -7.2M0 -2.8L-1.7 -4.4M0 -2.8L1.7 -4.4' transform='rotate(60)'/%3E%3Cpath d='M0 0V-8M0 -5L-2.4 -7.2M0 -5L2.4 -7.2M0 -2.8L-1.7 -4.4M0 -2.8L1.7 -4.4' transform='rotate(120)'/%3E%3Cpath d='M0 0V-8M0 -5L-2.4 -7.2M0 -5L2.4 -7.2M0 -2.8L-1.7 -4.4M0 -2.8L1.7 -4.4' transform='rotate(180)'/%3E%3Cpath d='M0 0V-8M0 -5L-2.4 -7.2M0 -5L2.4 -7.2M0 -2.8L-1.7 -4.4M0 -2.8L1.7 -4.4' transform='rotate(240)'/%3E%3Cpath d='M0 0V-8M0 -5L-2.4 -7.2M0 -5L2.4 -7.2M0 -2.8L-1.7 -4.4M0 -2.8L1.7 -4.4' transform='rotate(300)'/%3E%3C/g%3E%3C/svg%3E";
+// Each flake picks one of these at random, so roughly 1 in 15 is a crystal.
+const SHAPES = [...Array<string>(14).fill('circle'), 'image'];
+
 /**
  * Interactive snowfall for the hero (replaces the hero's CSS snow while mounted).
  * Flakes drift down with a little sideways sway; on desktop the mouse brushes them aside.
@@ -14,6 +20,7 @@ import { useChristmas } from './ChristmasContext';
 function HeroSnowInner() {
   const [ready, setReady] = useState(false);
   const [mobile, setMobile] = useState(false);
+  const [wide, setWide] = useState(false);
   const wrapRef = useRef<HTMLDivElement>(null);
   const containerRef = useRef<Container | undefined>(undefined);
 
@@ -47,6 +54,7 @@ function HeroSnowInner() {
 
   useEffect(() => {
     setMobile(!window.matchMedia('(pointer: fine)').matches || window.innerWidth < 768);
+    setWide(window.innerWidth >= 1600);
     let cancelled = false;
     initParticlesEngine(loadSlim).then(() => {
       if (!cancelled) setReady(true);
@@ -64,9 +72,24 @@ function HeroSnowInner() {
       fpsLimit: 60,
       detectRetina: true,
       particles: {
-        number: { value: mobile ? 70 : 170 },
+        // Big monitors need more flakes to look as snowy as a laptop.
+        number: { value: mobile ? 70 : wide ? 220 : 170 },
         color: { value: ['#ffffff', '#eaf2ff', '#dfe9f7'] },
-        shape: { type: 'circle' },
+        shape: {
+          type: SHAPES,
+          options: {
+            image: {
+              src: CRYSTAL,
+              width: 64,
+              height: 64,
+              particles: {
+                size: { value: mobile ? { min: 4, max: 6 } : { min: 5, max: 8 } },
+                opacity: { value: { min: 0.45, max: 0.8 } },
+                rotate: { value: { min: 0, max: 360 }, direction: 'random', animation: { enable: true, speed: 8 } },
+              },
+            },
+          },
+        },
         opacity: { value: { min: 0.35, max: 0.9 } },
         size: { value: { min: 1, max: mobile ? 3 : 3.6 } },
         move: {
@@ -94,7 +117,7 @@ function HeroSnowInner() {
         },
       },
     }),
-    [mobile],
+    [mobile, wide],
   );
 
   if (!ready) return <span className="xmas-hero-snow" hidden />;

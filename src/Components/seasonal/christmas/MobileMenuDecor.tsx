@@ -22,17 +22,10 @@ const FLAKES = [
   { left: 94, size: 3, duration: 22, delay: -17 },
 ];
 
-/**
- * Snowy pines along the bottom of the open mobile menu, with a few slow flakes behind the
- * links. Adds a little height of its own so "Blogs" isn't sitting on the trees. The drawer
- * must be `relative overflow-hidden` and its <nav> must be `relative z-1`.
- */
-export function MenuScene() {
-  const { decor } = useChristmas();
-  if (!decor) return null;
-
+/** A few slow flakes; the nearest positioned ancestor should clip them. */
+export function MenuFlakes() {
   return (
-    <div className="xmas-menu-scene" aria-hidden="true">
+    <>
       {FLAKES.map((f, i) => (
         <span
           key={i}
@@ -46,6 +39,22 @@ export function MenuScene() {
           }}
         />
       ))}
+    </>
+  );
+}
+
+/**
+ * Snowy pines along the bottom of the open mobile menu, with a few slow flakes behind the
+ * links. Adds a little height of its own so "Blogs" isn't sitting on the trees. The drawer
+ * must be `relative overflow-hidden` and its <nav> must be `relative z-1`.
+ */
+export function MenuScene() {
+  const { decor } = useChristmas();
+  if (!decor) return null;
+
+  return (
+    <div className="xmas-menu-scene" aria-hidden="true">
+      <MenuFlakes />
       <MenuForest />
     </div>
   );

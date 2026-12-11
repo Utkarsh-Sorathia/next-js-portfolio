@@ -17,13 +17,23 @@
     radial-gradient(circle at 297px 118px, rgba(255, 255, 255, 0.66) 0 1.4px, transparent 2.3px),
     radial-gradient(circle at 382px 331px, rgba(255, 255, 255, 0.52) 0 1.1px, transparent 2px),
     radial-gradient(circle at 92px 384px, rgba(255, 255, 255, 0.58) 0 1.3px, transparent 2.2px),
-    radial-gradient(circle at 251px 19px, rgba(255, 255, 255, 0.46) 0 0.9px, transparent 1.8px);
+    radial-gradient(circle at 251px 19px, rgba(255, 255, 255, 0.46) 0 0.9px, transparent 1.8px),
+    radial-gradient(circle at 142px 142px, rgba(255, 255, 255, 0.54) 0 1.2px, transparent 2.1px),
+    radial-gradient(circle at 338px 224px, rgba(255, 255, 255, 0.5) 0 1px, transparent 1.9px),
+    radial-gradient(circle at 216px 338px, rgba(255, 255, 255, 0.56) 0 1.3px, transparent 2.2px);
   --xmas-snow-near:
     radial-gradient(circle at 155px 140px, rgba(255, 255, 255, 0.62) 0 2px, transparent 2.9px),
     radial-gradient(circle at 406px 381px, rgba(255, 255, 255, 0.55) 0 1.9px, transparent 2.8px),
     radial-gradient(circle at 39px 508px, rgba(255, 255, 255, 0.6) 0 2.4px, transparent 3.3px),
     radial-gradient(circle at 529px 52px, rgba(255, 255, 255, 0.58) 0 2.2px, transparent 3.1px),
-    radial-gradient(circle at 590px 300px, rgba(255, 255, 255, 0.66) 0 2.4px, transparent 3.3px);
+    radial-gradient(circle at 590px 300px, rgba(255, 255, 255, 0.66) 0 2.4px, transparent 3.3px),
+    radial-gradient(circle at 318px 256px, rgba(255, 255, 255, 0.58) 0 2px, transparent 2.9px),
+    radial-gradient(circle at 214px 462px, rgba(255, 255, 255, 0.6) 0 2.2px, transparent 3.1px),
+    /* two bigger, softer flakes that look closer */
+    radial-gradient(circle at 450px 188px, rgba(255, 255, 255, 0.34) 0 2.6px, transparent 5.5px),
+    radial-gradient(circle at 340px 598px, rgba(255, 255, 255, 0.32) 0 2.8px, transparent 6px),
+    /* three snowflake crystals */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='640' viewBox='0 0 640 640'%3E%3Cg stroke='%23fff' stroke-width='1.1' stroke-linecap='round' fill='none'%3E%3Cg transform='translate(268 86) rotate(12) scale(0.95)' opacity='0.55'%3E%3Cpath d='M0 0V-8M0 -5L-2.4 -7.2M0 -5L2.4 -7.2M0 -2.8L-1.7 -4.4M0 -2.8L1.7 -4.4' transform='rotate(0)'/%3E%3Cpath d='M0 0V-8M0 -5L-2.4 -7.2M0 -5L2.4 -7.2M0 -2.8L-1.7 -4.4M0 -2.8L1.7 -4.4' transform='rotate(60)'/%3E%3Cpath d='M0 0V-8M0 -5L-2.4 -7.2M0 -5L2.4 -7.2M0 -2.8L-1.7 -4.4M0 -2.8L1.7 -4.4' transform='rotate(120)'/%3E%3Cpath d='M0 0V-8M0 -5L-2.4 -7.2M0 -5L2.4 -7.2M0 -2.8L-1.7 -4.4M0 -2.8L1.7 -4.4' transform='rotate(180)'/%3E%3Cpath d='M0 0V-8M0 -5L-2.4 -7.2M0 -5L2.4 -7.2M0 -2.8L-1.7 -4.4M0 -2.8L1.7 -4.4' transform='rotate(240)'/%3E%3Cpath d='M0 0V-8M0 -5L-2.4 -7.2M0 -5L2.4 -7.2M0 -2.8L-1.7 -4.4M0 -2.8L1.7 -4.4' transform='rotate(300)'/%3E%3C/g%3E%3Cg transform='translate(96 322) rotate(40) scale(0.75)' opacity='0.5'%3E%3Cpath d='M0 0V-8M0 -5L-2.4 -7.2M0 -5L2.4 -7.2M0 -2.8L-1.7 -4.4M0 -2.8L1.7 -4.4' transform='rotate(0)'/%3E%3Cpath d='M0 0V-8M0 -5L-2.4 -7.2M0 -5L2.4 -7.2M0 -2.8L-1.7 -4.4M0 -2.8L1.7 -4.4' transform='rotate(60)'/%3E%3Cpath d='M0 0V-8M0 -5L-2.4 -7.2M0 -5L2.4 -7.2M0 -2.8L-1.7 -4.4M0 -2.8L1.7 -4.4' transform='rotate(120)'/%3E%3Cpath d='M0 0V-8M0 -5L-2.4 -7.2M0 -5L2.4 -7.2M0 -2.8L-1.7 -4.4M0 -2.8L1.7 -4.4' transform='rotate(180)'/%3E%3Cpath d='M0 0V-8M0 -5L-2.4 -7.2M0 -5L2.4 -7.2M0 -2.8L-1.7 -4.4M0 -2.8L1.7 -4.4' transform='rotate(240)'/%3E%3Cpath d='M0 0V-8M0 -5L-2.4 -7.2M0 -5L2.4 -7.2M0 -2.8L-1.7 -4.4M0 -2.8L1.7 -4.4' transform='rotate(300)'/%3E%3C/g%3E%3Cg transform='translate(474 540) rotate(25) scale(1.1)' opacity='0.5'%3E%3Cpath d='M0 0V-8M0 -5L-2.4 -7.2M0 -5L2.4 -7.2M0 -2.8L-1.7 -4.4M0 -2.8L1.7 -4.4' transform='rotate(0)'/%3E%3Cpath d='M0 0V-8M0 -5L-2.4 -7.2M0 -5L2.4 -7.2M0 -2.8L-1.7 -4.4M0 -2.8L1.7 -4.4' transform='rotate(60)'/%3E%3Cpath d='M0 0V-8M0 -5L-2.4 -7.2M0 -5L2.4 -7.2M0 -2.8L-1.7 -4.4M0 -2.8L1.7 -4.4' transform='rotate(120)'/%3E%3Cpath d='M0 0V-8M0 -5L-2.4 -7.2M0 -5L2.4 -7.2M0 -2.8L-1.7 -4.4M0 -2.8L1.7 -4.4' transform='rotate(180)'/%3E%3Cpath d='M0 0V-8M0 -5L-2.4 -7.2M0 -5L2.4 -7.2M0 -2.8L-1.7 -4.4M0 -2.8L1.7 -4.4' transform='rotate(240)'/%3E%3Cpath d='M0 0V-8M0 -5L-2.4 -7.2M0 -5L2.4 -7.2M0 -2.8L-1.7 -4.4M0 -2.8L1.7 -4.4' transform='rotate(300)'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
 }
 
 /* ───────────── Snowfall ───────────── */
@@ -224,7 +234,8 @@ body:has(.xmas-snow) section[id="/"]::after {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--xmas-gold);
-  background: rgba(245, 199, 107, 0.06);
+  /* Solid (same look as a 6% gold tint on the hero), so the sleigh passes behind the text. */
+  background: #13110b;
   border: 1px solid rgba(245, 199, 107, 0.22);
 }
 
@@ -494,7 +505,62 @@ body:has(.xmas-glow) .xmas-snow-input {
   background-size: 100% 6px;
 }
 
-/* ───────────── Timeline lights + corner holly ───────────── */
+/* ───────────── Snowy buttons ─────────────
+   Snow is a background layer, so it follows each button's own corners and never moves the layout.
+   `.xmas-btn` does nothing while decorations are off. */
+
+body:has(.xmas-glow) .xmas-btn {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 14' preserveAspectRatio='none'%3E%3Cpath d='M0 0 H300 V5 C292 5 290 9 284 9 C278 9 277 5 268 5 C258 5 257 11 249 11 C242 11 240 6 230 6 C220 6 219 8 210 8 C201 8 200 5 190 5 C181 5 179 12 171 12 C163 12 162 6 152 6 C143 6 141 8 132 8 C124 8 122 5 112 5 C103 5 101 10 93 10 C85 10 84 6 74 6 C65 6 63 9 54 9 C46 9 45 5 36 5 C27 5 25 11 17 11 C10 11 8 6 0 6 Z' fill='%23F1F4F8' fill-opacity='0.92'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-position: top left;
+  background-size: 170px 8px;
+}
+
+body:has(.xmas-glow) .xmas-btn--sm {
+  background-size: 110px 5px;
+}
+
+@media (hover: hover) {
+  body:has(.xmas-glow) .xmas-btn:not(:disabled):hover {
+    box-shadow: 0 0 0 1px rgba(245, 199, 107, 0.65), 0 0 18px rgba(245, 199, 107, 0.35);
+  }
+}
+
+/* ───────────── Blog posts ─────────────
+   Only the parts around the text change, and nothing moves, so posts stay easy to read.
+   `!important` is needed to beat the .markdown-body rules in globals.css. */
+
+/* Candy-cane bar beside section headings */
+body:has(.xmas-glow) #blog-post .markdown-body h2::before {
+  background: repeating-linear-gradient(-45deg, #dc5252 0 4px, #f8f4f0 4px 8px) !important;
+}
+
+/* Bullets in the colours of the lights */
+body:has(.xmas-glow) #blog-post .markdown-body ul li::before {
+  background-color: #dc5252 !important;
+  box-shadow: 0 0 6px rgba(220, 82, 82, 0.5);
+}
+
+body:has(.xmas-glow) #blog-post .markdown-body ul li:nth-child(3n + 2)::before {
+  background-color: #f5c76b !important;
+  box-shadow: 0 0 6px rgba(245, 199, 107, 0.5);
+}
+
+body:has(.xmas-glow) #blog-post .markdown-body ul li:nth-child(3n)::before {
+  background-color: #22c55e !important;
+  box-shadow: 0 0 6px rgba(34, 197, 94, 0.5);
+}
+
+/* Dividers become a string of lights. `round` fits whole bulbs to the width. */
+body:has(.xmas-glow) #blog-post .markdown-body hr {
+  height: 24px !important;
+  margin-top: 8px !important;
+  margin-bottom: 8px !important;
+  border: 0 !important;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 24' preserveAspectRatio='none'%3E%3Cpath d='M0 5 Q20 13 40 5 Q60 13 80 5 Q100 13 120 5' stroke='%232f7a4a' stroke-width='1.4' fill='none'/%3E%3Cg fill='%23DC5252'%3E%3Cellipse cx='20' cy='14.2' rx='7' ry='8' opacity='.22'/%3E%3Cellipse cx='20' cy='14.2' rx='2.6' ry='4'/%3E%3C/g%3E%3Crect x='18.5' y='8.7' width='3' height='2.6' rx='.6' fill='%23F5C76B'/%3E%3Cg fill='%23F5C76B'%3E%3Cellipse cx='60' cy='14.2' rx='7' ry='8' opacity='.22'/%3E%3Cellipse cx='60' cy='14.2' rx='2.6' ry='4'/%3E%3C/g%3E%3Crect x='58.5' y='8.7' width='3' height='2.6' rx='.6' fill='%23F5C76B'/%3E%3Cg fill='%2322c55e'%3E%3Cellipse cx='100' cy='14.2' rx='7' ry='8' opacity='.22'/%3E%3Cellipse cx='100' cy='14.2' rx='2.6' ry='4'/%3E%3C/g%3E%3Crect x='98.5' y='8.7' width='3' height='2.6' rx='.6' fill='%23F5C76B'/%3E%3C/svg%3E") left top / 120px 24px round no-repeat !important;
+}
+
+/* ───────────── Timeline lights ───────────── */
 
 .xmas-tlights {
   position: absolute;
@@ -551,17 +617,6 @@ body:has(.xmas-glow) .xmas-snow-input {
 
 @media (min-width: 1024px) {
   .xmas-tlights--edu { left: 35px; }
-}
-
-.xmas-corner-holly {
-  position: absolute;
-  top: 2px;
-  right: 6px;
-  width: 34px;
-  height: auto;
-  pointer-events: none;
-  z-index: 3;
-  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.35));
 }
 
 /* ───────────── Hero winter scene (interactive snow + treeline) ───────────── */
@@ -712,12 +767,12 @@ body:has(.xmas-snow) section[id="/"]:has(.xmas-hero-snow)::after {
   left: 0;
   top: calc(26% - 4px);
   width: 150px;
-  color: #2b3446;
   pointer-events: none;
   z-index: 1; /* in front of the moon, behind the hero text (z 10) */
   opacity: 0;
   filter: drop-shadow(0 0 3px rgba(245, 231, 190, 0.35));
-  animation: xmas-sleigh-fly 42s linear 5s infinite;
+  /* Crosses in about 9s on phones and 18s on wider screens (see the min-width: 768px rule below). */
+  animation: xmas-sleigh-fly 30s linear infinite;
   will-change: transform, opacity;
 }
 
@@ -728,16 +783,44 @@ body:has(.xmas-snow) section[id="/"]:has(.xmas-hero-snow)::after {
   overflow: visible;
 }
 
-.xmas-sleigh__nose {
-  filter: drop-shadow(0 0 2px #DC5252);
+/* Fairy lights and sparkle trail */
+.xmas-sleigh__twinkle {
+  animation: xmas-sleigh-twinkle 1.6s ease-in-out infinite;
 }
 
+@keyframes xmas-sleigh-twinkle {
+  50% { opacity: 0.35; }
+}
+
+@media (max-width: 767px) {
+  .xmas-sleigh__extra {
+    display: none;
+  }
+}
+
+/* The flight takes ~9s of the 30s loop; scale these stops if the loop length changes. */
 @keyframes xmas-sleigh-fly {
   0% { transform: translate(-180px, 46px) rotate(-4deg); opacity: 0; }
-  1% { opacity: 1; }
-  11% { transform: translate(40vw, 14px) rotate(-3deg); }
-  22% { transform: translate(calc(100vw + 40px), -18px) rotate(-5deg); opacity: 1; }
-  23%, 100% { transform: translate(calc(100vw + 40px), -18px); opacity: 0; }
+  1.4% { opacity: 1; }
+  15.4% { transform: translate(40vw, 14px) rotate(-3deg); }
+  30.8% { transform: translate(calc(100vw + 70px), -18px) rotate(-5deg); opacity: 1; }
+  32.2%, 100% { transform: translate(calc(100vw + 70px), -18px); opacity: 0; }
+}
+
+/* Wider screens: same 30s loop, but an 18s crossing, as the longer distance made Santa look rushed.
+   The midpoint sits at 26.5% so his speed stays even from edge to edge. */
+@keyframes xmas-sleigh-fly-wide {
+  0% { transform: translate(-180px, 46px) rotate(-4deg); opacity: 0; }
+  2% { opacity: 1; }
+  26.5% { transform: translate(40vw, 14px) rotate(-3deg); }
+  60% { transform: translate(calc(100vw + 70px), -18px) rotate(-5deg); opacity: 1; }
+  61.5%, 100% { transform: translate(calc(100vw + 70px), -18px); opacity: 0; }
+}
+
+@media (min-width: 768px) {
+  .xmas-sleigh {
+    animation-name: xmas-sleigh-fly-wide;
+  }
 }
 
 @media (max-width: 767px) {
@@ -957,7 +1040,6 @@ body:has(.xmas-snow) section[id="/"]:has(.xmas-hero-snow)::after {
 .xmas-sent__sleigh {
   width: 130px;
   margin-left: -140px;
-  color: #d9c08a;
   filter: drop-shadow(0 0 6px rgba(245, 199, 107, 0.35));
 }
 
@@ -970,7 +1052,7 @@ body:has(.xmas-snow) section[id="/"]:has(.xmas-hero-snow)::after {
 
 @keyframes xmas-sent-fly {
   from { transform: translate(0, 22px) rotate(-2deg); }
-  to { transform: translate(calc(100% + 150px), -6px) rotate(-2deg); }
+  to { transform: translate(calc(100% + 200px), -6px) rotate(-2deg); }
 }
 
 /* ───────────── 404 page ───────────── */
@@ -1012,8 +1094,72 @@ body:has(.xmas-snow) section[id="/"]:has(.xmas-hero-snow)::after {
 
 .xmas-gift__present {
   position: relative;
+  z-index: 1; /* the burst flies over the text below */
+  display: block;
   width: 104px;
   margin: 0 auto 22px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transition: transform 0.35s ease;
+}
+
+/* A bit larger while closed, filling the space the note will use */
+.xmas-gift__present:not(:disabled) {
+  transform: translateY(16px) scale(1.18);
+}
+
+.xmas-gift__present:disabled {
+  cursor: default;
+}
+
+/* Bigger tap area than the drawing itself */
+.xmas-gift__present:not(:disabled)::before {
+  content: "";
+  position: absolute;
+  inset: -20px -50px -22px;
+}
+
+.xmas-gift__screens {
+  display: grid;
+}
+
+.xmas-gift__screen {
+  grid-area: 1 / 1;
+  transition: opacity 0.35s ease, transform 0.35s ease, visibility 0s;
+}
+
+.xmas-gift__screen--closed {
+  align-self: center;
+}
+
+.xmas-gift__card--open .xmas-gift__screen--closed {
+  opacity: 0;
+  visibility: hidden;
+  transition-duration: 0.15s;
+}
+
+.xmas-gift__card--open .xmas-gift__screen--open {
+  transition-delay: 0.3s;
+}
+
+.xmas-gift__card:not(.xmas-gift__card--open) .xmas-gift__screen--open {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+}
+
+.xmas-gift__hint {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 8px 20px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #e4e4e7;
+  border: 1px dashed rgba(245, 199, 107, 0.5);
+  cursor: pointer;
 }
 
 .xmas-gift__present .xmas-sent__burst {
@@ -1028,13 +1174,32 @@ body:has(.xmas-snow) section[id="/"]:has(.xmas-hero-snow)::after {
   overflow: visible;
   filter: drop-shadow(0 6px 16px rgba(220, 82, 82, 0.45));
   transform-origin: 50% 100%;
-  animation: xmas-gift-wiggle 0.5s ease-in-out 0.35s both;
+  animation: xmas-gift-wiggle 2.6s ease-in-out 0.6s infinite;
+}
+
+.xmas-gift__card--open .xmas-gift__box {
+  animation: none;
+}
+
+.xmas-gift__card--auto .xmas-gift__box {
+  animation: xmas-gift-wiggle-once 0.5s ease-in-out 0.35s both;
 }
 
 .xmas-gift__lid {
   transform-box: fill-box;
   transform-origin: 100% 100%;
-  animation: xmas-gift-lid 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) 0.85s both;
+}
+
+.xmas-gift__present:not(:disabled):hover .xmas-gift__lid {
+  transform: translateY(-4px) rotate(4deg);
+}
+
+.xmas-gift__card--open .xmas-gift__lid {
+  animation: xmas-gift-lid 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+}
+
+.xmas-gift__card--auto .xmas-gift__lid {
+  animation-delay: 0.85s;
 }
 
 .xmas-gift__title {
@@ -1095,6 +1260,7 @@ body:has(.xmas-snow) section[id="/"]:has(.xmas-hero-snow)::after {
   background: rgba(255, 255, 255, 0.08);
 }
 
+.xmas-gift__present:focus-visible,
 .xmas-gift__thanks:focus-visible,
 .xmas-gift__close:focus-visible {
   outline: 2px solid var(--xmas-gold);
@@ -1107,6 +1273,13 @@ body:has(.xmas-snow) section[id="/"]:has(.xmas-hero-snow)::after {
 }
 
 @keyframes xmas-gift-wiggle {
+  0%, 24%, 100% { transform: none; }
+  6% { transform: rotate(-6deg); }
+  12% { transform: rotate(5deg); }
+  18% { transform: rotate(-3deg); }
+}
+
+@keyframes xmas-gift-wiggle-once {
   0%, 100% { transform: none; }
   25% { transform: rotate(-6deg); }
   50% { transform: rotate(5deg); }
@@ -1117,6 +1290,76 @@ body:has(.xmas-snow) section[id="/"]:has(.xmas-hero-snow)::after {
   from { transform: none; }
   to { transform: translate(7px, -5px) rotate(32deg); }
 }
+
+/* ───────────── Search palette ───────────── */
+
+.xmas-kbar__tile {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: rgba(39, 39, 42, 0.5);
+}
+
+.xmas-link-bauble--tile,
+.xmas-link-star--tile {
+  position: relative;
+  right: auto;
+  top: 2px;
+  margin: 0;
+}
+
+.xmas-link-star--tile {
+  top: 0;
+}
+
+/* Selected row: green and gold instead of the site's blue */
+.xmas-kbar .kbar-row[data-active="true"] {
+  border-color: var(--xmas-gold);
+  background: linear-gradient(90deg, rgba(22, 163, 74, 0.28), rgba(22, 163, 74, 0.08));
+}
+
+.xmas-kbar .kbar-row[data-active="true"] kbd {
+  background: #15803d;
+}
+
+/* ───────────── Chat window ───────────── */
+
+/* Same green as the chat bauble, dark enough for white text */
+.xmas-chat-head {
+  padding-top: 22px;
+  background: linear-gradient(110deg, #14532d, #15803d 60%, #166534);
+}
+
+/* The navbar's 24 bulbs are too many for this width */
+.xmas-chat-head .xmas-lights__seg:nth-child(even) {
+  display: none;
+}
+
+.xmas-chat-scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  transition: opacity 0.6s ease;
+}
+
+.xmas-chat-scene--dimmed {
+  opacity: 0.3;
+}
+
+.xmas-chat-chips button {
+  color: #e4e4e7;
+}
+
+.xmas-chat-chips button:nth-child(1) { border-color: rgba(220, 82, 82, 0.75); }
+.xmas-chat-chips button:nth-child(2) { border-color: rgba(245, 199, 107, 0.7); }
+.xmas-chat-chips button:nth-child(3) { border-color: rgba(34, 160, 84, 0.85); }
+
+.xmas-chat-typing span:nth-child(1) { background: #e86a6a; }
+.xmas-chat-typing span:nth-child(2) { background: var(--xmas-gold); }
+.xmas-chat-typing span:nth-child(3) { background: #22a054; }
 
 /* ───────────── Floating buttons ───────────── */
 
@@ -1280,7 +1523,7 @@ body:has(.xmas-snow) section[id="/"]:has(.xmas-hero-snow)::after {
   }
 
   /* Lid already open, without the pop */
-  .xmas-gift__lid {
+  .xmas-gift__card--open .xmas-gift__lid {
     animation: none;
     transform: translate(7px, -5px) rotate(32deg);
   }

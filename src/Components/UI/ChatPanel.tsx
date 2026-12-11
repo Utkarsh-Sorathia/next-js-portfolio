@@ -12,6 +12,10 @@ import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import Image from 'next/image';
 import SantaHat from '@/Components/seasonal/christmas/SantaHat';
+import SnowCap from '@/Components/seasonal/christmas/SnowCap';
+import ChristmasLights from '@/Components/seasonal/christmas/ChristmasLights';
+import ChatScene from '@/Components/seasonal/christmas/ChatScene';
+import { useChristmas } from '@/Components/seasonal/christmas/ChristmasContext';
 
 interface ChatPanelProps {
   isOpen: boolean;
@@ -20,6 +24,7 @@ interface ChatPanelProps {
 
 export default function ChatPanel({ isOpen, onClose }: ChatPanelProps) {
   const { executeRecaptcha } = useGoogleReCaptcha();
+  const { decor } = useChristmas();
   const [error, setError] = useState<string | null>(null);
   const { messages, sendMessage, status } = useChat({
     // Surface server-side rejections (rate limit, blocked prompt, etc.) in the
@@ -100,7 +105,9 @@ export default function ChatPanel({ isOpen, onClose }: ChatPanelProps) {
       className="w-[90vw] sm:w-[450px] h-[600px] max-h-[85vh] bg-zinc-900 rounded-2xl shadow-2xl border border-zinc-700 flex flex-col overflow-hidden"
     >
       {/* Header */}
-      <div className="bg-(--primaryColor) p-4 flex items-center justify-between text-white shrink-0">
+      <div className={`relative z-10 p-4 flex items-center justify-between text-white shrink-0 ${decor ? 'xmas-chat-head' : 'bg-(--primaryColor)'}`}>
+        <SnowCap />
+        <ChristmasLights />
         <div className="flex items-center gap-3">
           <div className="relative w-6 h-6 shrink-0">
             <Image src="/favicon.ico" alt="Logo" width={24} height={24} aria-hidden="true" />
@@ -126,17 +133,28 @@ export default function ChatPanel({ isOpen, onClose }: ChatPanelProps) {
       </div>
 
       {/* Messages Area */}
-      <div 
+      <div className="relative flex-1 min-h-0 bg-zinc-950/50">
+      <ChatScene dimmed={messages.length > 0} />
+      <div
         role="log"
         aria-live="polite"
         aria-labelledby="chat-window-title"
-        className="flex-1 overflow-y-auto p-4 space-y-4 bg-zinc-950/50"
+        className={`relative h-full overflow-y-auto p-4 space-y-4 ${decor ? 'pt-7' : ''}`}
       >
         {messages.length === 0 && (
           <div className="text-center text-zinc-500 text-sm mt-10 px-4">
-            <p className="mb-2">👋 Hi there!</p>
-            <p>Hi! I'm your virtual assistant. Ask me about Utkarsh's projects, skills, or experience!</p>
-            <div className="mt-4 flex flex-wrap gap-2 justify-center">
+            {decor ? (
+              <>
+                <p className="mb-2 text-base font-semibold text-zinc-100">Ho ho ho! Merry Christmas 🎅</p>
+                <p className="text-zinc-400">I&apos;m Utkarsh&apos;s little helper. Ask me about the projects, skills or experience!</p>
+              </>
+            ) : (
+              <>
+                <p className="mb-2">👋 Hi there!</p>
+                <p>Hi! I'm your virtual assistant. Ask me about Utkarsh's projects, skills, or experience!</p>
+              </>
+            )}
+            <div className={`mt-4 flex flex-wrap gap-2 justify-center ${decor ? 'xmas-chat-chips' : ''}`}>
               <button
                 onClick={() => sendWithToken("What are Utkarsh's top skills?")}
                 aria-label="Ask about skills"
@@ -199,7 +217,7 @@ export default function ChatPanel({ isOpen, onClose }: ChatPanelProps) {
         {isLoading && (
           <div className="flex justify-start" aria-label="AI is thinking">
             <div className="bg-zinc-800 rounded-2xl rounded-tl-none px-4 py-3 border border-zinc-700">
-              <div className="flex gap-1.5">
+              <div className={`flex gap-1.5 ${decor ? 'xmas-chat-typing' : ''}`}>
                 <span className="w-1.5 h-1.5 bg-zinc-400 rounded-full animate-bounce [animation-delay:-0.3s]"></span>
                 <span className="w-1.5 h-1.5 bg-zinc-400 rounded-full animate-bounce [animation-delay:-0.15s]"></span>
                 <span className="w-1.5 h-1.5 bg-zinc-400 rounded-full animate-bounce"></span>
@@ -208,6 +226,7 @@ export default function ChatPanel({ isOpen, onClose }: ChatPanelProps) {
           </div>
         )}
         <div ref={messagesEndRef} />
+      </div>
       </div>
 
       {/* Input Area */}
@@ -221,7 +240,7 @@ export default function ChatPanel({ isOpen, onClose }: ChatPanelProps) {
         <div className="flex gap-2">
           <input
             ref={inputRef}
-            className="flex-1 bg-zinc-800 text-zinc-100 text-sm rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-(--primaryColor)/50 transition-all placeholder:text-zinc-400"
+            className="xmas-snow-input flex-1 bg-zinc-800 text-zinc-100 text-sm rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-(--primaryColor)/50 transition-all placeholder:text-zinc-400"
             value={input}
             onChange={handleInputChange}
             placeholder="Ask something..."
@@ -231,7 +250,7 @@ export default function ChatPanel({ isOpen, onClose }: ChatPanelProps) {
           <button
             type="submit"
             disabled={isLoading || !input.trim()}
-            className="bg-(--primaryColor) text-white p-2.5 rounded-xl hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+            className="xmas-btn xmas-btn--sm bg-(--primaryColor) text-white p-2.5 rounded-xl hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
             aria-label="Send message"
           >
             <Send className="w-4 h-4" aria-hidden="true" />
