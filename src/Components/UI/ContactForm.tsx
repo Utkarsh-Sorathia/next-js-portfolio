@@ -1,10 +1,12 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Send, CheckCircle, AlertCircle } from 'lucide-react';
 import { useGoogleReCaptcha } from '@/hooks/useGoogleReCaptcha';
 import SnowCap from '@/Components/seasonal/christmas/SnowCap';
+import SentCelebration from '@/Components/seasonal/christmas/SentCelebration';
+import { useChristmas } from '@/Components/seasonal/christmas/ChristmasContext';
 
 const ContactForm = () => {
   const { executeRecaptcha } = useGoogleReCaptcha();
@@ -15,9 +17,22 @@ const ContactForm = () => {
     message: '',
   });
 
+  const { decor } = useChristmas();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const [message, setMessage] = useState("");
+  const cardRef = useRef<HTMLDivElement>(null);
+
+  // The card gets much shorter once the form is replaced by the success message, which left
+  // "Message Sent!" hidden behind the navbar. Bring it back into view after the swap.
+  useEffect(() => {
+    if (!isSuccess) return;
+    const timer = setTimeout(() => {
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      cardRef.current?.scrollIntoView({ block: 'center', behavior: reduced ? 'auto' : 'smooth' });
+    }, 350);
+    return () => clearTimeout(timer);
+  }, [isSuccess]);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
@@ -86,9 +101,11 @@ const ContactForm = () => {
 
   return (
     <div
+      ref={cardRef}
       className="bg-zinc-900/50 backdrop-blur-xl p-8 rounded-3xl shadow-2xl border border-zinc-800/50 relative overflow-hidden"
     >
       <SnowCap />
+      {isSuccess && <SentCelebration />}
       <AnimatePresence mode="wait">
         {isSuccess ? (
           <motion.div
@@ -105,7 +122,9 @@ const ContactForm = () => {
             </div>
             <h3 className="text-2xl font-bold mb-2 text-zinc-100">Message Sent!</h3>
             <p className="text-zinc-400 mb-8">
-              Thank you for reaching out. I&apos;ll get back to you as soon as possible.
+              {decor
+                ? "It's on Santa's sleigh and heading my way. Thank you for reaching out, I'll get back to you as soon as possible. Merry Christmas!\u00a0🎅"
+                : "Thank you for reaching out. I'll get back to you as soon as possible."}
             </p>
             <button
               onClick={() => setIsSuccess(false)}
@@ -135,7 +154,7 @@ const ContactForm = () => {
                     disabled={isSubmitting}
                     required
                     aria-required="true"
-                    className="w-full px-5 py-3.5 rounded-2xl bg-zinc-800/50 border border-zinc-700/50 focus:ring-2 focus:ring-(--primaryColor) focus:border-transparent outline-none transition-all placeholder:text-zinc-600"
+                    className="xmas-snow-input w-full px-5 py-3.5 rounded-2xl bg-zinc-800/50 border border-zinc-700/50 focus:ring-2 focus:ring-(--primaryColor) focus:border-transparent outline-none transition-all placeholder:text-zinc-600"
                   />
                 </div>
                 <div className="space-y-2">
@@ -152,7 +171,7 @@ const ContactForm = () => {
                     disabled={isSubmitting}
                     required
                     aria-required="true"
-                    className="w-full px-5 py-3.5 rounded-2xl bg-zinc-800/50 border border-zinc-700/50 focus:ring-2 focus:ring-(--primaryColor) focus:border-transparent outline-none transition-all placeholder:text-zinc-600"
+                    className="xmas-snow-input w-full px-5 py-3.5 rounded-2xl bg-zinc-800/50 border border-zinc-700/50 focus:ring-2 focus:ring-(--primaryColor) focus:border-transparent outline-none transition-all placeholder:text-zinc-600"
                   />
                 </div>
               </div>
@@ -171,7 +190,7 @@ const ContactForm = () => {
                   disabled={isSubmitting}
                   required
                   aria-required="true"
-                  className="w-full px-5 py-3.5 rounded-2xl bg-zinc-800/50 border border-zinc-700/50 focus:ring-2 focus:ring-(--primaryColor) focus:border-transparent outline-none transition-all placeholder:text-zinc-600"
+                  className="xmas-snow-input w-full px-5 py-3.5 rounded-2xl bg-zinc-800/50 border border-zinc-700/50 focus:ring-2 focus:ring-(--primaryColor) focus:border-transparent outline-none transition-all placeholder:text-zinc-600"
                 />
               </div>
 
@@ -189,7 +208,7 @@ const ContactForm = () => {
                   disabled={isSubmitting}
                   required
                   aria-required="true"
-                  className="w-full px-5 py-3.5 rounded-2xl bg-zinc-800/50 border border-zinc-700/50 focus:ring-2 focus:ring-(--primaryColor) focus:border-transparent outline-none transition-all resize-none placeholder:text-zinc-600"
+                  className="xmas-snow-input w-full px-5 py-3.5 rounded-2xl bg-zinc-800/50 border border-zinc-700/50 focus:ring-2 focus:ring-(--primaryColor) focus:border-transparent outline-none transition-all resize-none placeholder:text-zinc-600"
                 />
               </div>
 

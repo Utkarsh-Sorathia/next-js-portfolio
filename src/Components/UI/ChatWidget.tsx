@@ -80,7 +80,7 @@ export default function ChatWidget() {
               animate={{ opacity: 1, y: 0, x: 0, scale: 1 }}
               exit={{ opacity: 0, y: 10, x: 20, scale: 0.9 }}
               role="status"
-              className="group bg-zinc-800 px-3.5 py-2.5 rounded-2xl shadow-[0_10px_40px_rgba(0,0,0,0.15)] border border-zinc-700 absolute whitespace-nowrap right-full sm:right-0 bottom-0 sm:bottom-full mr-3 sm:mr-0 mb-0 sm:mb-3"
+              className={`group bg-zinc-800 px-3.5 py-2.5 rounded-2xl shadow-[0_10px_40px_rgba(0,0,0,0.15)] border border-zinc-700 absolute whitespace-nowrap right-full sm:right-0 bottom-0 sm:bottom-full mr-3 sm:mr-0 mb-0 ${decor ? 'sm:mb-6' : 'sm:mb-3'}`}
             >
               <div className="flex items-center gap-2.5">
                 <div className="relative w-8 h-8 shrink-0">
@@ -115,7 +115,7 @@ export default function ChatWidget() {
           onMouseLeave={() => !isOpen && setIsNudgeVisible(false)}
           whileTap={{ scale: 0.95 }}
           onClick={() => { setHasOpened(true); setIsOpen(!isOpen); }}
-          className={`${styles.chatToggle} relative h-12 w-12 bg-(--primaryColor) rounded-full flex items-center justify-center text-white z-50 border-none outline-none focus:outline-none focus-visible:outline-none focus:ring-0`}
+          className={`${styles.chatToggle} ${decor ? 'xmas-bauble xmas-bauble--green' : ''} relative h-12 w-12 bg-(--primaryColor) rounded-full flex items-center justify-center text-white z-50 border-none outline-none focus:outline-none focus-visible:outline-none focus:ring-0`}
           aria-label={isOpen ? "Close AI Assistant" : "Open AI Assistant"}
           aria-expanded={isOpen}
           aria-haspopup="true"

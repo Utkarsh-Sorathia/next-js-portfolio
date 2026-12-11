@@ -23,6 +23,7 @@ import CustomCursor from "@/Components/core/CustomCursor";
 import { getSettings } from "@/utils/getSettings";
 import { ChristmasProvider } from "@/Components/seasonal/christmas/ChristmasContext";
 import ChristmasEffects from "@/Components/seasonal/christmas/ChristmasEffects";
+import ChristmasGift from "@/Components/seasonal/christmas/ChristmasGift";
 import { resolveChristmasFlags } from "@/Components/seasonal/christmas/config";
 
 const baseUrl = baseURL;
@@ -177,6 +178,7 @@ export default async function RootLayout({
         <ChristmasProvider flags={christmas}>
         <KBarWrapper>
           <ChristmasEffects />
+          <ChristmasGift />
           <CustomCursor />
           <VisitorTracker />
           {process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY && (

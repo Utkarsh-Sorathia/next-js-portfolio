@@ -8,7 +8,7 @@ import { useChristmas } from './ChristmasContext';
  * percentages of the avatar box (see `.xmas-hat--*` in christmas.css), so it stays
  * aligned at every breakpoint. The avatar's parent must be `position: relative`.
  */
-export default function SantaHat({ variant }: { variant: 'nav' | 'about' | 'chat' }) {
+export default function SantaHat({ variant }: { variant: 'nav' | 'about' | 'chat' | 'lost' }) {
   const { hat } = useChristmas();
   const uid = useId().replace(/:/g, '');
   if (!hat) return null;

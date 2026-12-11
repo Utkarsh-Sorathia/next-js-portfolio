@@ -34,6 +34,45 @@ function Reindeer({ x, y, nose = false }: { x: number; y: number; nose?: boolean
   );
 }
 
+/** Santa, sleigh and three reindeer as a single-colour silhouette (`currentColor`). */
+export function SleighArt() {
+  return (
+    <svg viewBox="0 0 250 64" focusable="false">
+      <g fill="currentColor">
+        {/* reins */}
+        <path
+          d="M74 30 Q100 34 118 30 Q140 26 162 25 Q186 24 206 20"
+          stroke="currentColor"
+          strokeWidth="1"
+          fill="none"
+          opacity="0.8"
+        />
+        {/* sack of presents */}
+        <circle cx="30" cy="27" r="9.5" />
+        <path d="M26 18 L30 13 L34 18 Z" />
+        {/* Santa */}
+        <circle cx="52" cy="27" r="8.5" />
+        <circle cx="56" cy="15.5" r="4.6" />
+        <path d="M52 13 L61 12.5 Q58 5 49 6 Z" />
+        <circle cx="48.5" cy="6" r="1.8" />
+        {/* sleigh body + curled runner */}
+        <path d="M14 47 L72 47 Q80 38 74 30 L60 32 L44 34 L40 24 Q22 20 15 28 Z" />
+        <path
+          d="M8 40 Q5 52 18 53 L70 53 Q82 53 84 43"
+          stroke="currentColor"
+          strokeWidth="2.2"
+          strokeLinecap="round"
+          fill="none"
+        />
+        <path d="M24 47 L22 53 M62 47 L64 53" stroke="currentColor" strokeWidth="1.6" />
+        <Reindeer x={130} y={36} />
+        <Reindeer x={172} y={32} />
+        <Reindeer x={214} y={27} nose />
+      </g>
+    </svg>
+  );
+}
+
 /**
  * Santa's sleigh and reindeer gliding across the hero sky (and past the moon) every
  * ~40s (or right away when the moon is clicked). A soft silhouette: darker against the moon, faintly lit against the night.
@@ -65,39 +104,7 @@ export default function SantaSleigh() {
       style={launch ? { animationDelay: '0s' } : undefined}
       aria-hidden="true"
     >
-      <svg viewBox="0 0 250 64" focusable="false">
-        <g fill="currentColor">
-          {/* reins */}
-          <path
-            d="M74 30 Q100 34 118 30 Q140 26 162 25 Q186 24 206 20"
-            stroke="currentColor"
-            strokeWidth="1"
-            fill="none"
-            opacity="0.8"
-          />
-          {/* sack of presents */}
-          <circle cx="30" cy="27" r="9.5" />
-          <path d="M26 18 L30 13 L34 18 Z" />
-          {/* Santa */}
-          <circle cx="52" cy="27" r="8.5" />
-          <circle cx="56" cy="15.5" r="4.6" />
-          <path d="M52 13 L61 12.5 Q58 5 49 6 Z" />
-          <circle cx="48.5" cy="6" r="1.8" />
-          {/* sleigh body + curled runner */}
-          <path d="M14 47 L72 47 Q80 38 74 30 L60 32 L44 34 L40 24 Q22 20 15 28 Z" />
-          <path
-            d="M8 40 Q5 52 18 53 L70 53 Q82 53 84 43"
-            stroke="currentColor"
-            strokeWidth="2.2"
-            strokeLinecap="round"
-            fill="none"
-          />
-          <path d="M24 47 L22 53 M62 47 L64 53" stroke="currentColor" strokeWidth="1.6" />
-          <Reindeer x={130} y={36} />
-          <Reindeer x={172} y={32} />
-          <Reindeer x={214} y={27} nose />
-        </g>
-      </svg>
+      <SleighArt />
     </div>
   );
 }

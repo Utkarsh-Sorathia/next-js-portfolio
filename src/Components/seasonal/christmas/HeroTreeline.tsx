@@ -148,6 +148,24 @@ function SceneSvg({ scene, className }: { scene: Scene; className: string }) {
   );
 }
 
+// Small forest for the open mobile menu: taller at the edges, low behind the centred links.
+const MENU = {
+  hill: hillPath(frontHillY, 620),
+  edge: hillLine(frontHillY, 620),
+  ...forest(41, 16, frontHillY, 46, 92, 620, true),
+};
+
+export function MenuForest() {
+  return (
+    <svg className="xmas-menu-forest" viewBox={`0 90 620 ${H - 90}`} preserveAspectRatio="xMidYMax slice" focusable="false">
+      <path d={MENU.hill} fill="#101a1f" />
+      <path d={MENU.tree} fill="#0f3a25" />
+      <path d={MENU.snow} fill="#eef3f9" opacity="0.85" />
+      <path d={MENU.edge} fill="none" stroke="#e8eef6" strokeOpacity="0.35" strokeWidth="2.5" />
+    </svg>
+  );
+}
+
 /**
  * Snowy winter treeline along the bottom of the hero: distant mountains, a back row of
  * small pines, a front row of larger snow-tipped pines, and a soft moon glow.

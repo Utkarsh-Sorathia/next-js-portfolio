@@ -20,8 +20,10 @@ import ChristmasGreeting from '@/Components/seasonal/christmas/ChristmasGreeting
 const HomeSection = ({ id, isOpenToWork }: Readonly<{ id: string, isOpenToWork: boolean }>) => {
 
   return (
+    // min-h-svh: phones count the area behind the address bar in 100vh, which pushed the bottom
+    // of the hero (treeline) off screen. min-h-screen stays as the fallback for older browsers.
     <ResponsiveBox
-      classNames="min-h-screen items-center justify-center relative overflow-hidden rounded-md bg-[var(--bgColor)]"
+      classNames="min-h-screen min-h-svh items-center justify-center relative overflow-hidden rounded-md bg-[var(--bgColor)]"
       id={id}
     >
       {/* TEMP-HIDE-BG: particle background hidden for now.

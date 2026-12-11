@@ -13,7 +13,9 @@ import SantaHat from '@/Components/seasonal/christmas/SantaHat'
 import ChristmasLights from '@/Components/seasonal/christmas/ChristmasLights'
 import SnowCap from '@/Components/seasonal/christmas/SnowCap'
 import HeadingDecor from '@/Components/seasonal/christmas/HeadingDecor'
-import ActiveLinkStar from '@/Components/seasonal/christmas/ActiveLinkStar'
+import LinkOrnament from '@/Components/seasonal/christmas/LinkOrnament'
+import NavbarGarland from '@/Components/seasonal/christmas/NavbarGarland'
+import { MenuDivider, MenuScene } from '@/Components/seasonal/christmas/MobileMenuDecor'
 
 const Header = ({
   navItems,
@@ -126,8 +128,8 @@ const Header = ({
                   isActive ? "text-white" : "text-[var(--textColorLight)] hover:text-white"
                 )}
               >
+                <LinkOrnament variant="nav" index={idx} active={isActive} />
                 {item.name}
-                {isActive && <ActiveLinkStar />}
               </Link>
             );
           })}
@@ -192,9 +194,9 @@ const Header = ({
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.3, ease: [0.23, 1, 0.32, 1] }}
-            className="lg:hidden bg-[#050505] border-t border-white/5 overflow-hidden"
+            className="lg:hidden relative bg-[#050505] border-t border-white/5 overflow-hidden"
           >
-            <nav className="flex flex-col py-2 items-center text-center px-6" aria-label="Mobile navigation">
+            <nav className="relative z-1 flex flex-col py-2 items-center text-center px-6" aria-label="Mobile navigation">
               {navItems.map((item, idx) => {
                 const isActive = pathname === item.link;
                 return (
@@ -208,7 +210,10 @@ const Header = ({
                       isActive ? "text-white" : "text-zinc-400 hover:text-white"
                     )}
                   >
-                    {item.name}
+                    <span className="relative inline-block">
+                      <LinkOrnament variant="menu" index={idx} active={isActive} />
+                      {item.name}
+                    </span>
                   </Link>
                 );
               })}
@@ -218,16 +223,22 @@ const Header = ({
                 onClick={(e) => handleNavClick(e, '/blogs')}
                 aria-current={pathname === '/blogs' ? 'page' : undefined}
                 className={cn(
-                  "text-lg font-medium transition-all py-3 w-full block rounded-lg hover:bg-[var(--primaryColor)]/5 active:bg-[var(--primaryColor)]/10 border-t border-white/5",
+                  "relative text-lg font-medium transition-all py-3 w-full block rounded-lg hover:bg-[var(--primaryColor)]/5 active:bg-[var(--primaryColor)]/10 border-t border-white/5",
                   pathname === '/blogs' ? "text-white bg-[var(--primaryColor)]/10" : "text-[var(--primaryColor)]"
                 )}
               >
-                Blogs
+                <MenuDivider />
+                <span className="relative inline-block">
+                  <LinkOrnament variant="menu" index={navItems.length} active={pathname === '/blogs'} />
+                  Blogs
+                </span>
               </Link>
             </nav>
+            <MenuScene />
           </motion.div>
         )}
       </AnimatePresence>
+      <NavbarGarland />
       <ChristmasLights />
     </header>
     </>

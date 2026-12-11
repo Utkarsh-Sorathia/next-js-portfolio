@@ -6,7 +6,7 @@ const COLORS = ['red', 'gold', 'green'] as const;
 const BULBS = 24;
 
 /**
- * A thin string of warm lights along the navbar's bottom edge (inside its padding).
+ * A thin string of warm lights hanging from the navbar's bottom edge.
  * Absolutely positioned (no layout impact) and never receives pointer events.
  * Every other bulb is hidden on small screens (christmas.css).
  */

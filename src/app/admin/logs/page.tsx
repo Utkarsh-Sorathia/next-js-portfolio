@@ -14,7 +14,7 @@ const CHRISTMAS_EFFECTS: { key: Exclude<keyof ChristmasSettings, "christmasEnabl
   { key: "snowfallEnabled", label: "Snowfall", hint: "Soft falling snow behind the content (off on blog posts)." },
   { key: "santaHatEnabled", label: "Santa Hat", hint: "Hat on the navbar, About, footer and chat avatars." },
   { key: "christmasLightsEnabled", label: "Navbar Lights", hint: "Tiny twinkling lights under the navbar." },
-  { key: "decorationsEnabled", label: "Festive Decorations", hint: "Holly on headings, snow-capped cards (incl. experience & contact), timeline ornaments, hero baubles, warm glow." },
+  { key: "decorationsEnabled", label: "Festive Decorations", hint: "Holly on headings, snow-capped cards (incl. experience & contact), timeline ornaments, hero baubles, warm glow, 404 scene, pop-up gift." },
 ];
 
 function Switch({ on, disabled, onClick, label }: { on: boolean; disabled?: boolean; onClick: () => void; label: string }) {

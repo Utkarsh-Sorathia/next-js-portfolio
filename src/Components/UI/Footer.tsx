@@ -6,6 +6,7 @@ import Image from "next/image";
 import { useGoogleReCaptcha } from "@/hooks/useGoogleReCaptcha";
 import HeadingDecor from "@/Components/seasonal/christmas/HeadingDecor";
 import FooterGarland from "@/Components/seasonal/christmas/FooterGarland";
+import LinkOrnament from "@/Components/seasonal/christmas/LinkOrnament";
 import SantaHat from "@/Components/seasonal/christmas/SantaHat";
 
 const Footer = () => {
@@ -113,12 +114,13 @@ const Footer = () => {
                 { name: "Skills", href: "#skills" },
                 { name: "Contact", href: "#contact" },
                 { name: "Blogs", href: "/blogs" },
-              ].map((link) => (
+              ].map((link, index) => (
                 <Link
                   key={link.name}
                   href={link.href}
                   className="text-[var(--textColorLight)] hover:text-white transition-colors duration-200"
                 >
+                  <LinkOrnament variant="inline" index={index} />
                   {link.name}
                 </Link>
               ))}
