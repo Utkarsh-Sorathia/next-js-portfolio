@@ -5,6 +5,33 @@ import Head from "next/head";
 import { RefreshCw, LogOut } from "lucide-react";
 import SessionHeartbeat from "@/Components/admin/SessionHeartbeat";
 import { useRouter } from "next/navigation";
+import {
+  CHRISTMAS_DEFAULTS,
+  type ChristmasSettings,
+} from "@/Components/seasonal/christmas/config";
+
+const CHRISTMAS_EFFECTS: { key: Exclude<keyof ChristmasSettings, "christmasEnabled">; label: string; hint: string }[] = [
+  { key: "snowfallEnabled", label: "Snowfall", hint: "Soft falling snow behind the content." },
+  { key: "santaHatEnabled", label: "Santa Hat", hint: "Hat on the navbar, About, footer and chat avatars." },
+  { key: "christmasLightsEnabled", label: "Navbar Lights", hint: "Tiny twinkling lights under the navbar." },
+  { key: "decorationsEnabled", label: "Festive Decorations", hint: "Holly on headings, snow-capped cards (incl. experience & contact), timeline ornaments, hero baubles, warm glow, 404 scene, pop-up gift." },
+];
+
+function Switch({ on, disabled, onClick, label }: { on: boolean; disabled?: boolean; onClick: () => void; label: string }) {
+  return (
+    <button
+      type="button"
+      role="switch"
+      aria-checked={on}
+      aria-label={label}
+      onClick={onClick}
+      disabled={disabled}
+      className={`relative inline-flex h-8 w-14 shrink-0 items-center rounded-full transition-colors focus:outline-none disabled:opacity-40 ${on ? "bg-emerald-600" : "bg-zinc-700"}`}
+    >
+      <span className={`inline-block h-6 w-6 transform rounded-full bg-white transition-transform ${on ? "translate-x-7" : "translate-x-1"}`} />
+    </button>
+  );
+}
 
 interface IPAPILog {
   timestamp: string;
@@ -22,6 +49,8 @@ export default function AdminLogs() {
   const [selectedRawLog, setSelectedRawLog] = useState<any>(null);
   const [isOpenToWork, setIsOpenToWork] = useState(false);
   const [isUpdatingSettings, setIsUpdatingSettings] = useState(false);
+  const [christmas, setChristmas] = useState<ChristmasSettings>(CHRISTMAS_DEFAULTS);
+  const [isUpdatingChristmas, setIsUpdatingChristmas] = useState(false);
   const router = useRouter();
 
   // Filters
@@ -35,6 +64,13 @@ export default function AdminLogs() {
       if (res.ok) {
         const data = await res.json();
         setIsOpenToWork(data.openToWork);
+        setChristmas({
+          christmasEnabled: data.christmasEnabled ?? CHRISTMAS_DEFAULTS.christmasEnabled,
+          snowfallEnabled: data.snowfallEnabled ?? CHRISTMAS_DEFAULTS.snowfallEnabled,
+          santaHatEnabled: data.santaHatEnabled ?? CHRISTMAS_DEFAULTS.santaHatEnabled,
+          christmasLightsEnabled: data.christmasLightsEnabled ?? CHRISTMAS_DEFAULTS.christmasLightsEnabled,
+          decorationsEnabled: data.decorationsEnabled ?? CHRISTMAS_DEFAULTS.decorationsEnabled,
+        });
       } else if (res.status === 401) {
         router.push("/admin/login");
       }
@@ -109,6 +145,28 @@ export default function AdminLogs() {
     }
   };
 
+  const toggleChristmas = async (key: keyof ChristmasSettings) => {
+    const value = !christmas[key];
+    setIsUpdatingChristmas(true);
+    try {
+      const res = await fetch("/api/admin/settings", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ [key]: value }),
+      });
+      if (res.status === 401) {
+        router.push("/admin/login");
+        return;
+      }
+      if (!res.ok) throw new Error("Failed to update settings");
+      setChristmas((prev) => ({ ...prev, [key]: value }));
+    } catch (err) {
+      alert("Failed to update Christmas settings");
+    } finally {
+      setIsUpdatingChristmas(false);
+    }
+  };
+
   const logout = async () => {
     try {
       await fetch("/api/admin/logout", { method: "POST" });
@@ -175,6 +233,43 @@ export default function AdminLogs() {
               />
             </button>
           </div>
+        </div>
+
+        {/* Christmas Mode (seasonal, see src/Components/seasonal/christmas) */}
+        <div className="mb-8 p-6 bg-zinc-900/50 rounded-2xl border border-[#DC5252]/30 backdrop-blur-sm">
+          <h2 className="text-xl font-bold text-white mb-4 flex items-center gap-2">
+            <span aria-hidden="true">🎄</span>
+            Christmas Mode
+          </h2>
+          <div className="flex items-center justify-between gap-4">
+            <div>
+              <p className="text-white font-semibold">Enable Christmas Effects</p>
+              <p className="text-sm text-zinc-400">Master switch for all seasonal effects and the footer greeting. Switches itself off after 10 Jan 2027.</p>
+            </div>
+            <Switch
+              label="Enable Christmas effects"
+              on={christmas.christmasEnabled}
+              disabled={isUpdatingChristmas}
+              onClick={() => toggleChristmas("christmasEnabled")}
+            />
+          </div>
+          <div className={`mt-4 pt-4 border-t border-white/5 space-y-4 transition-opacity ${christmas.christmasEnabled ? "" : "opacity-50"}`}>
+            {CHRISTMAS_EFFECTS.map(({ key, label, hint }) => (
+              <div key={key} className="flex items-center justify-between gap-4 pl-4">
+                <div>
+                  <p className="text-white font-medium">{label}</p>
+                  <p className="text-sm text-zinc-400">{hint}</p>
+                </div>
+                <Switch
+                  label={label}
+                  on={christmas[key]}
+                  disabled={isUpdatingChristmas || !christmas.christmasEnabled}
+                  onClick={() => toggleChristmas(key)}
+                />
+              </div>
+            ))}
+          </div>
+          <p className="mt-4 text-xs text-zinc-500">Changes go live on the next page load; no redeploy needed.</p>
         </div>
 
         {/* Filter Controls */}

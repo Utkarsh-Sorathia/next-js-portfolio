@@ -7,24 +7,38 @@ import ResponsiveBox from '@/Components/core/ResponsiveBox'
 import Row from '@/Components/core/Row'
 import socialLinks from '@/data/importantLinks'
 import { NameAnimation } from '@/Components/common/nameAnimation'
-import dynamic from 'next/dynamic';
+// TEMP-HIDE-BG: particles hidden for now — uncomment these lines and the block below to restore.
+// import dynamic from 'next/dynamic';
 import { BsArrowRight } from 'react-icons/bs';
-const ParticlesBackground = dynamic(() => import('@/Components/common/ParticlesBackground'), { ssr: false });
+import HeroOrnaments from '@/Components/seasonal/christmas/HeroOrnaments';
+import HeroTreeline from '@/Components/seasonal/christmas/HeroTreeline';
+import HeroSnow from '@/Components/seasonal/christmas/HeroSnow';
+import SantaSleigh from '@/Components/seasonal/christmas/SantaSleigh';
+import ChristmasGreeting from '@/Components/seasonal/christmas/ChristmasGreeting';
+// const ParticlesBackground = dynamic(() => import('@/Components/common/ParticlesBackground'), { ssr: false });
 
 const HomeSection = ({ id, isOpenToWork }: Readonly<{ id: string, isOpenToWork: boolean }>) => {
 
   return (
+    // min-h-svh: phones count the area behind the address bar in 100vh, which pushed the bottom
+    // of the hero (treeline) off screen. min-h-screen stays as the fallback for older browsers.
     <ResponsiveBox
-      classNames="min-h-screen items-center justify-center relative overflow-hidden rounded-md bg-[var(--bgColor)]"
+      classNames="min-h-screen min-h-svh items-center justify-center relative overflow-hidden rounded-md bg-[var(--bgColor)]"
       id={id}
     >
-      {/* 👉 Particle background limited to this section only */}
+      {/* TEMP-HIDE-BG: particle background hidden for now.
       <div className="absolute inset-y-0 left-1/2 -translate-x-1/2 w-screen h-full z-0 pointer-events-none">
         <ParticlesBackground />
       </div>
+      */}
+      <HeroTreeline />
+      <SantaSleigh />
+      <HeroSnow />
+      <HeroOrnaments />
 
       <ConstrainedBox classNames="px-4 py-8 pt-16 z-10 items-center justify-center my-auto">
         <Column classNames="w-full items-center justify-center">
+          <ChristmasGreeting />
           {isOpenToWork && (
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 mb-8 scale-in">
               <div className="relative flex h-2 w-2">
@@ -56,14 +70,14 @@ const HomeSection = ({ id, isOpenToWork }: Readonly<{ id: string, isOpenToWork: 
         <div className="mt-10 flex flex-wrap gap-4 justify-center z-10">
           <Link
             href="#contact"
-            className="bg-(--primaryColor) text-white px-8 py-3 rounded-full font-bold shadow-lg hover:scale-105 transition-all duration-300 flex items-center gap-2"
+            className="xmas-btn bg-(--primaryColor) text-white px-8 py-3 rounded-full font-bold shadow-lg hover:scale-105 transition-all duration-300 flex items-center gap-2"
           >
             Hire Me
             <BsArrowRight size={20} />
           </Link>
           <Link
             href="#projects"
-            className="border border-(--primaryColor) text-(--primaryColor) px-8 py-3 rounded-full font-bold hover:bg-(--primaryColor) hover:text-white transition-all duration-300"
+            className="xmas-btn border border-(--primaryColor) text-(--primaryColor) px-8 py-3 rounded-full font-bold hover:bg-(--primaryColor) hover:text-white transition-all duration-300"
           >
             View Projects
           </Link>

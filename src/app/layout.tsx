@@ -20,6 +20,11 @@ import { SpeedInsights } from "@vercel/speed-insights/next"
 import VisitorTracker from "@/Components/core/VisitorTracker";
 import Script from "next/script";
 import CustomCursor from "@/Components/core/CustomCursor";
+import { getSettings } from "@/utils/getSettings";
+import { ChristmasProvider } from "@/Components/seasonal/christmas/ChristmasContext";
+import ChristmasEffects from "@/Components/seasonal/christmas/ChristmasEffects";
+import ChristmasGift from "@/Components/seasonal/christmas/ChristmasGift";
+import { resolveChristmasFlags } from "@/Components/seasonal/christmas/config";
 
 const baseUrl = baseURL;
 
@@ -43,7 +48,7 @@ export const viewport = {
   initialScale: 1,
 };
 
-export const metadata: Metadata = {
+const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
   title: "Utkarsh Sorathia | Full Stack Developer (MERN & Next.js)",
   description:
@@ -144,11 +149,31 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+// While the Christmas theme is on, shared links to the site use the festive card (JPG, not
+// WebP: LinkedIn doesn't list WebP as supported for link previews). Blog pages set their own image, so they're unaffected.
+export async function generateMetadata(): Promise<Metadata> {
+  const { decor } = resolveChristmasFlags(await getSettings());
+  if (!decor) return metadata;
+
+  const image = `${baseUrl}/og-christmas.jpg`;
+  return {
+    ...metadata,
+    openGraph: {
+      ...metadata.openGraph,
+      images: [{ url: image, alt: "Merry Christmas from Utkarsh Sorathia - Full Stack Developer Portfolio", width: 1200, height: 630, type: "image/jpeg" }],
+    },
+    twitter: { ...metadata.twitter, images: [image] },
+  };
+}
+
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  // Seasonal toggles from the admin panel (see src/Components/seasonal/christmas/config.ts)
+  const christmas = resolveChristmasFlags(await getSettings());
+
   return (
     // suppressHydrationWarning: browser extensions (e.g. password managers, dark-mode) can inject
     // attributes onto <html> and <body>, causing false hydration mismatches. This suppresses those.
@@ -167,7 +192,10 @@ export default function RootLayout({
 
       </head>
       <body className="flex flex-col min-h-screen antialiased" suppressHydrationWarning>
+        <ChristmasProvider flags={christmas}>
         <KBarWrapper>
+          <ChristmasEffects />
+          <ChristmasGift />
           <CustomCursor />
           <VisitorTracker />
           {process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY && (
@@ -198,6 +226,7 @@ export default function RootLayout({
             <ChatWidget />
           </ErrorBoundary>
         </KBarWrapper>
+        </ChristmasProvider>
       </body>
     </html>
   );

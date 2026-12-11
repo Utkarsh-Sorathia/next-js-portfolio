@@ -7,6 +7,7 @@ import SectionTitle from '../common/SectionTitle'
 import education from '../../data/education'
 import Education from '../UI/Education'
 import Image from 'next/image'
+import SantaHat from '@/Components/seasonal/christmas/SantaHat'
 import CardBox from '../core/CardBox'
 
 const techStack = [
@@ -46,6 +47,7 @@ const AboutSection = ({ id, isOpenToWork }: { id: string, isOpenToWork: boolean 
                   sizes="160px"
                   className="object-cover"
                 />
+                <SantaHat variant="about" />
               </div>
               <div>
                 <h3 className="text-2xl font-bold text-[var(--primaryColor)] mb-1">
@@ -106,7 +108,7 @@ const AboutSection = ({ id, isOpenToWork }: { id: string, isOpenToWork: boolean 
               className="mt-8 flex justify-center"
             >
               <a
-                className="inline-block bg-[var(--primaryColor)] hover:opacity-90 transition-all text-white font-semibold py-3 px-8 rounded-lg shadow-lg active:scale-95"
+                className="xmas-btn inline-block bg-[var(--primaryColor)] hover:opacity-90 transition-all text-white font-semibold py-3 px-8 rounded-lg shadow-lg active:scale-95"
                 href="/Utkarsh-Sorathia-CV.pdf"
                 download="UtkarshSorathia.pdf"
                 title="Download Resume"

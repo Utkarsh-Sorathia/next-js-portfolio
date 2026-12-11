@@ -1,6 +1,7 @@
 "use client";
 
 import type { CoreComponentsProps } from "@/interfaces";
+import SnowCap from "@/Components/seasonal/christmas/SnowCap";
 
 const CardBox = (props: Readonly<CoreComponentsProps>) => {
   const { children, classNames, onClick, id, elementRef } = props;
@@ -19,6 +20,8 @@ const CardBox = (props: Readonly<CoreComponentsProps>) => {
       {/* 🔦 Subtle Radial Shine */}
       <div className="pointer-events-none absolute inset-0 z-0 transition duration-1000 mask-[linear-gradient(black,transparent)] opacity-0 group-hover:opacity-100 bg-linear-to-br from-white/5 to-transparent" />
       
+      <SnowCap />
+
       <div className="relative z-10 h-full flex flex-col">
         {children}
       </div>

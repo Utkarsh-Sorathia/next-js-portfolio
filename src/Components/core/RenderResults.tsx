@@ -1,9 +1,12 @@
 'use client';
 
 import { KBarResults, useMatches } from 'kbar';
+import LinkOrnament from '@/Components/seasonal/christmas/LinkOrnament';
+import { useChristmas } from '@/Components/seasonal/christmas/ChristmasContext';
 
 export default function RenderResults() {
   const { results } = useMatches();
+  const { decor } = useChristmas();
 
   return (
     <KBarResults
@@ -15,10 +18,16 @@ export default function RenderResults() {
           </div>
         ) : (
           <div
-            className={`px-6 py-3.5 flex items-center justify-between cursor-pointer transition-all ${active ? 'bg-[var(--primaryColor)]/10 border-l-2 border-[var(--primaryColor)]' : 'bg-transparent border-l-2 border-transparent'
+            data-active={active}
+            className={`kbar-row px-6 py-3.5 flex items-center justify-between cursor-pointer transition-all ${active ? 'bg-[var(--primaryColor)]/10 border-l-2 border-[var(--primaryColor)]' : 'bg-transparent border-l-2 border-transparent'
               }`}
           >
             <div className="flex items-center gap-4">
+              {decor ? (
+                <div className="xmas-kbar__tile">
+                  <LinkOrnament variant="tile" index={results.indexOf(item)} active={active} />
+                </div>
+              ) : (
               <div className={`p-2 rounded-lg transition-colors ${active ? 'bg-[var(--primaryColor)]/20 text-[var(--primaryColor)]' : 'bg-zinc-800/50 text-zinc-400'}`}>
                 {item.section === 'Navigation' && (
                   <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 5l7 7-7 7M5 5l7 7-7 7" /></svg>
@@ -33,6 +42,7 @@ export default function RenderResults() {
                   <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
                 )}
               </div>
+              )}
               <div className="flex flex-col">
                 <span className={`text-sm font-semibold ${active ? 'text-white' : 'text-zinc-300'}`}>{item.name}</span>
                 {item.subtitle && (

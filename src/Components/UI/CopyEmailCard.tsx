@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { MdMail, MdCheck } from 'react-icons/md';
 import { BsArrowRight } from 'react-icons/bs';
 import Strings from '@/constants/strings';
+import SnowCap from '@/Components/seasonal/christmas/SnowCap';
 
 export default function CopyEmailCard() {
   const [copied, setCopied] = useState(false);
@@ -17,9 +18,10 @@ export default function CopyEmailCard() {
   return (
     <button
       onClick={handleCopy}
-      className="flex flex-col lg:flex-row items-center justify-center lg:justify-between p-3 lg:p-5 bg-zinc-900/50 rounded-2xl border border-zinc-800/50 backdrop-blur-sm group hover:border-(--primaryColor)/30 transition-all duration-300 w-full text-left"
+      className="relative overflow-hidden flex flex-col lg:flex-row items-center justify-center lg:justify-between p-3 lg:p-5 bg-zinc-900/50 rounded-2xl border border-zinc-800/50 backdrop-blur-sm group hover:border-(--primaryColor)/30 transition-all duration-300 w-full text-left"
       aria-label={copied ? 'Email copied!' : 'Copy email address'}
     >
+      <SnowCap />
       <div className="flex flex-col lg:flex-row lg:flex-1 items-center gap-1.5 lg:gap-6 overflow-hidden">
         <div className="p-2.5 lg:p-3.5 bg-(--primaryColor)/10 rounded-xl text-(--primaryColor) shrink-0">
           <MdMail className="w-5 h-5 md:w-6 md:h-6" />

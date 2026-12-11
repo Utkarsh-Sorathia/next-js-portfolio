@@ -1,22 +1,60 @@
 'use client';
 
+import { useEffect, useRef, useState } from 'react';
 import { KBarProvider, KBarPortal, KBarPositioner, KBarSearch, KBarAnimator, useKBar } from 'kbar';
 import { useRouter } from 'next/navigation';
 import RenderResults from '@/Components/core/RenderResults';
+import SnowCap from '@/Components/seasonal/christmas/SnowCap';
+import ChristmasLights from '@/Components/seasonal/christmas/ChristmasLights';
+import { SLEIGH_EVENT } from '@/Components/seasonal/christmas/HeroTreeline';
+import { useChristmas } from '@/Components/seasonal/christmas/ChristmasContext';
+
+/**
+ * Search field of the palette. kbar always focuses it on open (its `autoFocus` can't be turned
+ * off), which pops up the on-screen keyboard and hides half the list on phones. On touch devices
+ * we release that focus straight away, so the keyboard only opens when the field is tapped.
+ */
+function PaletteSearch({ placeholder }: { placeholder: string }) {
+  const wrapRef = useRef<HTMLDivElement>(null);
+  // Only mounted in the browser (inside KBarPortal), so reading matchMedia here is safe.
+  const [touch] = useState(() => typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches);
+  // "none" keeps the keyboard from flashing up in the moment before the blur below.
+  const [quiet, setQuiet] = useState(touch);
+
+  // Runs after kbar's own focus effect, since child effects run first.
+  useEffect(() => {
+    if (!touch) return;
+    wrapRef.current?.querySelector('input')?.blur();
+    setQuiet(false);
+  }, [touch]);
+
+  return (
+    <div ref={wrapRef}>
+      <KBarSearch
+        className="w-full py-5 px-6 bg-transparent outline-none text-lg text-white placeholder:text-zinc-500 border-b border-white/5"
+        defaultPlaceholder={placeholder}
+        inputMode={quiet ? 'none' : 'text'}
+      />
+    </div>
+  );
+}
 
 function KBarContent({ children }: { children: React.ReactNode }) {
   // We use this inner component to access useKBar state
+  const { decor, lights } = useChristmas();
   return (
     <>
       <KBarPortal>
         <KBarPositioner className="fixed inset-0 bg-black/80 backdrop-blur-[2px] z-[99999] flex items-start justify-center pt-[15vh] px-4">
-          <KBarAnimator className="w-full max-w-[600px] bg-[#0c0c0e] border border-white/10 rounded-2xl shadow-[0_0_50px_-12px_rgba(0,0,0,0.5)] overflow-hidden scale-in">
+          <KBarAnimator className={`relative w-full max-w-[600px] bg-[#0c0c0e] border border-white/10 rounded-2xl shadow-[0_0_50px_-12px_rgba(0,0,0,0.5)] overflow-hidden scale-in ${decor ? 'xmas-kbar' : ''}`}>
+            <SnowCap />
             <div className="flex flex-col">
-              <KBarSearch
-                className="w-full py-5 px-6 bg-transparent outline-none text-lg text-white placeholder:text-zinc-500 border-b border-white/5"
-                placeholder="Type a command or search..."
-                autoFocus={typeof window !== 'undefined' && window.innerWidth > 768}
-              />
+              <div className="relative z-10">
+                <PaletteSearch placeholder={decor ? "Search Santa's list..." : 'Type a command or search...'} />
+                <ChristmasLights />
+              </div>
+              {/* Room for the bulbs, so they don't hang over the first heading */}
+              {lights && <div className="h-4 shrink-0" aria-hidden="true" />}
               <RenderResults />
               <div className="px-6 py-4 bg-zinc-900/30 flex items-center justify-between border-t border-white/5">
                 <div className="flex items-center gap-4">
@@ -45,6 +83,7 @@ function KBarContent({ children }: { children: React.ReactNode }) {
 
 export default function KBarWrapper({ children }: { children: React.ReactNode }) {
   const router = useRouter();
+  const { decor } = useChristmas();
 
   const actions = [
     {
@@ -209,6 +248,29 @@ export default function KBarWrapper({ children }: { children: React.ReactNode })
       section: 'Utilities',
       subtitle: 'Talk to my virtual self',
     },
+
+    // Seasonal
+    ...(decor
+      ? [
+          {
+            id: 'santa',
+            name: 'Call Santa',
+            shortcut: ['h', 'o'],
+            keywords: 'santa christmas sleigh reindeer ho ho ho snow xmas',
+            perform: () => {
+              // The sleigh lives in the home hero; on other pages it takes off when home loads.
+              if (!document.querySelector('.xmas-sleigh')) {
+                router.push('/');
+                return;
+              }
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+              window.dispatchEvent(new Event(SLEIGH_EVENT));
+            },
+            section: 'Christmas',
+            subtitle: 'Send the sleigh across the sky',
+          },
+        ]
+      : []),
   ];
 
   return (

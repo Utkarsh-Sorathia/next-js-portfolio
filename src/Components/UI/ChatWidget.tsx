@@ -6,6 +6,8 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { X } from 'lucide-react';
 import styles from '@/app/chat.module.css';
 import Image from 'next/image';
+import SantaHat from '@/Components/seasonal/christmas/SantaHat';
+import { useChristmas } from '@/Components/seasonal/christmas/ChristmasContext';
 
 // The chat window (AI SDK + markdown renderer) is the heaviest client code on the
 // site, so it's only downloaded when the visitor shows intent to open it.
@@ -20,6 +22,7 @@ export default function ChatWidget() {
   const [isNudgeVisible, setIsNudgeVisible] = useState(false);
   const [hasSeenNudge, setHasSeenNudge] = useState(false);
   const [scrollY, setScrollY] = useState(0);
+  const { decor } = useChristmas();
 
   // Initial nudge timer (shows after 4s)
   useEffect(() => {
@@ -53,8 +56,9 @@ export default function ChatWidget() {
 
   const showScrollTop = scrollY > 400;
 
-  // Offset accounts for the scroll-to-top button height (60px) + gap (16px)
-  const SCROLL_TOP_BUTTON_OFFSET = '76px';
+  // Offset accounts for the scroll-to-top button height (60px) + gap (16px).
+  // Christmas: the scroll-to-top bauble has a cap + hook poking ~12px above it, so leave extra room.
+  const SCROLL_TOP_BUTTON_OFFSET = decor ? '86px' : '76px';
   const DEFAULT_BOTTOM = '16px';
 
   return (
@@ -76,10 +80,13 @@ export default function ChatWidget() {
               animate={{ opacity: 1, y: 0, x: 0, scale: 1 }}
               exit={{ opacity: 0, y: 10, x: 20, scale: 0.9 }}
               role="status"
-              className="group bg-zinc-800 px-3.5 py-2.5 rounded-2xl shadow-[0_10px_40px_rgba(0,0,0,0.15)] border border-zinc-700 absolute whitespace-nowrap right-full sm:right-0 bottom-0 sm:bottom-full mr-3 sm:mr-0 mb-0 sm:mb-3"
+              className={`group bg-zinc-800 rounded-2xl shadow-[0_10px_40px_rgba(0,0,0,0.15)] border border-zinc-700 absolute whitespace-nowrap right-full sm:right-0 bottom-0 sm:bottom-full mr-3 sm:mr-0 ${decor ? 'px-3 py-1.5 mb-2.5 sm:px-3.5 sm:py-2.5 sm:mb-6' : 'px-3.5 py-2.5 mb-0 sm:mb-3'}`}
             >
-              <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-xl bg-zinc-900 border border-zinc-700 overflow-hidden shrink-0">
+              {/* Christmas on phones: one short line, so the bubble doesn't cover the hero's treeline. */}
+              {decor && <span className="block sm:hidden text-xs leading-tight font-semibold text-zinc-100">Let&apos;s chat! 🎅</span>}
+              <div className={`${decor ? 'hidden sm:flex' : 'flex'} items-center gap-2.5`}>
+                <div className="relative w-8 h-8 shrink-0">
+                <div className="w-8 h-8 rounded-xl bg-zinc-900 border border-zinc-700 overflow-hidden">
                   <Image
                     src="/android-chrome-192x192.png"
                     alt="AI Assistant Icon"
@@ -88,9 +95,11 @@ export default function ChatWidget() {
                     className="w-full h-full object-cover"
                   />
                 </div>
+                <SantaHat variant="nav" />
+                </div>
                 <div className="flex flex-col">
                   <span className="text-[10px] uppercase font-bold text-(--primaryColor) tracking-widest leading-none mb-1">AI Assistant</span>
-                  <span className="text-xs font-semibold text-zinc-100 leading-tight">Ask me about Utkarsh! 🚀</span>
+                  <span className="text-xs font-semibold text-zinc-100 leading-tight">{decor ? 'Ho ho ho! Ask me about Utkarsh 🎅' : 'Ask me about Utkarsh! 🚀'}</span>
                 </div>
               </div>
               {/* Arrow - Desktop (Bottom) / Mobile (Right) */}
@@ -108,12 +117,13 @@ export default function ChatWidget() {
           onMouseLeave={() => !isOpen && setIsNudgeVisible(false)}
           whileTap={{ scale: 0.95 }}
           onClick={() => { setHasOpened(true); setIsOpen(!isOpen); }}
-          className={`${styles.chatToggle} h-12 w-12 bg-(--primaryColor) rounded-full flex items-center justify-center text-white z-50 border-none outline-none focus:outline-none focus-visible:outline-none focus:ring-0`}
+          className={`${styles.chatToggle} ${decor ? 'xmas-bauble xmas-bauble--green' : ''} relative h-12 w-12 bg-(--primaryColor) rounded-full flex items-center justify-center text-white z-50 border-none outline-none focus:outline-none focus-visible:outline-none focus:ring-0`}
           aria-label={isOpen ? "Close AI Assistant" : "Open AI Assistant"}
           aria-expanded={isOpen}
           aria-haspopup="true"
         >
           {isOpen ? <X className="w-5 h-5" /> : <Image src="/chatbot-icon.webp" alt="Chat with AI" width={50} height={50} />}
+          {!isOpen && <SantaHat variant="chat" />}
         </motion.button>
       </div>
     </div>

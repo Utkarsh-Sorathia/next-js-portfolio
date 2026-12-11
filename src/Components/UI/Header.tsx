@@ -9,6 +9,15 @@ import { INavItem } from '@/interfaces'
 import Image from 'next/image'
 import { useKBar } from 'kbar'
 import { Command, BookOpen, Menu, X } from 'lucide-react'
+import SantaHat from '@/Components/seasonal/christmas/SantaHat'
+import ChristmasLights from '@/Components/seasonal/christmas/ChristmasLights'
+import SnowCap from '@/Components/seasonal/christmas/SnowCap'
+import HeadingDecor from '@/Components/seasonal/christmas/HeadingDecor'
+import LinkOrnament from '@/Components/seasonal/christmas/LinkOrnament'
+import CandyMenuIcon from '@/Components/seasonal/christmas/CandyMenuIcon'
+import { useChristmas } from '@/Components/seasonal/christmas/ChristmasContext'
+import NavbarGarland from '@/Components/seasonal/christmas/NavbarGarland'
+import { MenuDivider, MenuScene } from '@/Components/seasonal/christmas/MobileMenuDecor'
 
 const Header = ({
   navItems,
@@ -20,6 +29,7 @@ const Header = ({
   const pathname = usePathname();
   const router = useRouter();
   const { query } = useKBar();
+  const { decor } = useChristmas();
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [isMac, setIsMac] = useState(false);
@@ -80,19 +90,25 @@ const Header = ({
           onClick={(e) => handleNavClick(e, '/')}
           className="flex items-center gap-3 shrink-0 group cursor-pointer"
         >
-          <div className="relative w-10 h-10 rounded-full overflow-hidden border border-white/10 group-hover:border-[var(--primaryColor)] transition-all">
-            <Image
-              src="/android-chrome-192x192.png"
-              alt="Utkarsh Sorathia"
-              fill
-              sizes="40px"
-              priority
-              className="object-cover"
-            />
+          <div className="relative w-10 h-10 shrink-0">
+            <div className="relative w-10 h-10 rounded-full overflow-hidden border border-white/10 group-hover:border-[var(--primaryColor)] transition-all">
+              <Image
+                src="/android-chrome-192x192.png"
+                alt="Utkarsh Sorathia"
+                fill
+                sizes="40px"
+                priority
+                className="object-cover"
+              />
+            </div>
+            <SantaHat variant="nav" />
           </div>
           <div className="flex flex-col justify-center">
             <span className="text-base md:text-xl font-bold text-[var(--primaryColor)] leading-tight transition-colors">
-              Utkarsh Sorathia
+              <span className="xmas-heading">
+                Utkarsh Sorathia
+                <HeadingDecor line={false} />
+              </span>
             </span>
             <span className="text-[10px] md:text-[11px] uppercase font-semibold text-[var(--textColorLight)] tracking-[0.15em] mt-1 group-hover:text-zinc-400 transition-colors">
               Full Stack Developer
@@ -111,10 +127,11 @@ const Header = ({
                 onClick={(e) => handleNavClick(e, item.link)}
                 aria-current={isActive ? 'page' : undefined}
                 className={cn(
-                  "text-[13px] xl:text-sm font-medium transition-colors whitespace-nowrap",
+                  "relative text-[13px] xl:text-sm font-medium transition-colors whitespace-nowrap",
                   isActive ? "text-white" : "text-[var(--textColorLight)] hover:text-white"
                 )}
               >
+                <LinkOrnament variant="nav" index={idx} active={isActive} />
                 {item.name}
               </Link>
             );
@@ -126,10 +143,11 @@ const Header = ({
           {/* Blogs Button (Desktop) */}
           <Link
             href="/blogs"
-            className="hidden sm:flex items-center gap-2 px-3 xl:px-4 py-2 rounded-lg bg-zinc-900 border border-white/10 text-white text-sm font-semibold hover:bg-zinc-800 transition-all"
+            className="relative overflow-hidden hidden sm:flex items-center gap-2 px-3 xl:px-4 py-2 rounded-lg bg-zinc-900 border border-white/10 text-white text-sm font-semibold hover:bg-zinc-800 transition-all"
             title="Blogs"
             aria-label="Read my blogs"
           >
+            <SnowCap size="sm" />
             <BookOpen className="w-4 h-4" />
             <span className="hidden xl:inline">Blogs</span>
           </Link>
@@ -140,9 +158,10 @@ const Header = ({
               setIsOpen(false);
               query.toggle();
             }}
-            className="flex items-center gap-2 px-2.5 xl:px-3 py-1.5 rounded-lg bg-zinc-900 border border-white/20 text-zinc-300 hover:text-white transition-all group shadow-[0_0_15px_rgba(0,0,0,0.5)] active:scale-95"
+            className="relative overflow-hidden flex items-center gap-2 px-2.5 xl:px-3 py-1.5 rounded-lg bg-zinc-900 border border-white/20 text-zinc-300 hover:text-white transition-all group shadow-[0_0_15px_rgba(0,0,0,0.5)] active:scale-95"
             aria-label="Open search command palette"
           >
+            <SnowCap size="sm" />
             <div className="flex items-center gap-2">
               <Command className="w-4 h-4 text-[var(--primaryColor)]" />
               <span className="hidden sm:inline xl:hidden text-xs font-semibold">Search</span>
@@ -162,7 +181,13 @@ const Header = ({
             aria-expanded={isOpen}
             aria-controls="mobile-menu"
           >
-            {isOpen ? <X className="w-6 h-6 text-[var(--primaryColor)]" /> : <Menu className="w-6 h-6" />}
+            {decor ? (
+              <CandyMenuIcon open={isOpen} />
+            ) : isOpen ? (
+              <X className="w-6 h-6 text-[var(--primaryColor)]" />
+            ) : (
+              <Menu className="w-6 h-6" />
+            )}
           </button>
         </div>
       </div>
@@ -178,9 +203,9 @@ const Header = ({
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.3, ease: [0.23, 1, 0.32, 1] }}
-            className="lg:hidden bg-[#050505] border-t border-white/5 overflow-hidden"
+            className="lg:hidden relative bg-[#050505] border-t border-white/5 overflow-hidden"
           >
-            <nav className="flex flex-col py-2 items-center text-center px-6" aria-label="Mobile navigation">
+            <nav className="relative z-1 flex flex-col py-2 items-center text-center px-6" aria-label="Mobile navigation">
               {navItems.map((item, idx) => {
                 const isActive = pathname === item.link;
                 return (
@@ -194,7 +219,10 @@ const Header = ({
                       isActive ? "text-white" : "text-zinc-400 hover:text-white"
                     )}
                   >
-                    {item.name}
+                    <span className="relative inline-block">
+                      <LinkOrnament variant="menu" index={idx} active={isActive} />
+                      {item.name}
+                    </span>
                   </Link>
                 );
               })}
@@ -204,16 +232,23 @@ const Header = ({
                 onClick={(e) => handleNavClick(e, '/blogs')}
                 aria-current={pathname === '/blogs' ? 'page' : undefined}
                 className={cn(
-                  "text-lg font-medium transition-all py-3 w-full block rounded-lg hover:bg-[var(--primaryColor)]/5 active:bg-[var(--primaryColor)]/10 border-t border-white/5",
+                  "relative text-lg font-medium transition-all py-3 w-full block rounded-lg hover:bg-[var(--primaryColor)]/5 active:bg-[var(--primaryColor)]/10 border-t border-white/5",
                   pathname === '/blogs' ? "text-white bg-[var(--primaryColor)]/10" : "text-[var(--primaryColor)]"
                 )}
               >
-                Blogs
+                <MenuDivider />
+                <span className="relative inline-block">
+                  <LinkOrnament variant="menu" index={navItems.length} active={pathname === '/blogs'} />
+                  Blogs
+                </span>
               </Link>
             </nav>
+            <MenuScene />
           </motion.div>
         )}
       </AnimatePresence>
+      <NavbarGarland />
+      <ChristmasLights />
     </header>
     </>
   )

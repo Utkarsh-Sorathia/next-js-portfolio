@@ -3,6 +3,8 @@
 import type { TimelineEntry } from '@/interfaces'
 import React, { useState, useEffect, useRef } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
+import OrnamentCap from '@/Components/seasonal/christmas/OrnamentCap'
+import TimelineLights from '@/Components/seasonal/christmas/TimelineLights'
 
 const Education = ({ data }: { data: TimelineEntry[] }) => {
   const containerRef = useRef<HTMLDivElement>(null)
@@ -37,6 +39,14 @@ const Education = ({ data }: { data: TimelineEntry[] }) => {
           style={{ height: height - 40 }}
         />
 
+        {height > 40 && (
+          <TimelineLights
+            className="xmas-tlights--edu"
+            gap={56}
+            style={{ top: 40, height: height - 40 }}
+          />
+        )}
+
         {/* Animated Progress Line - Single continuous animated line */}
         <div className="absolute lg:left-8.75 left-2.75 top-10 overflow-hidden w-[2px] z-10 transition-all duration-300">
           <motion.div
@@ -66,6 +76,7 @@ const Education = ({ data }: { data: TimelineEntry[] }) => {
                   >
                     {/* Bullet Point */}
                     <div className="absolute lg:left-5 left-0 top-8 z-20 flex flex-col items-center">
+                      <OrnamentCap className="xmas-orncap--edu" />
                       <div className="h-6 w-6 lg:h-8 lg:w-8 rounded-full flex items-center justify-center transition-all duration-300 bg-zinc-900 border border-white/10">
                         <div className="h-2 w-2 lg:h-3 lg:w-3 rounded-full bg-[var(--primaryColor)] shadow-[0_0_10px_var(--primaryColor)]" />
                       </div>

@@ -22,7 +22,10 @@
 }
 
 :root {
-  --background: url(/images/dark-mode.webp), #121212;
+  /* TEMP-HIDE-BG: background image hidden for now; the plain colour matches --bgColor
+     (#050505) so every section shares the hero/header/footer black. To restore, set the
+     value below back to: url("/images/dark-mode.webp") followed by a comma and #121212 */
+  --background: #050505;
   /* Permanent dark mode background */
   --foreground: #ededed;
   /* Light text for dark background */
@@ -111,10 +114,18 @@ body {
   overflow-x: hidden;
 }
 
-/* Hide default cursor on all elements for mouse users to support custom cursor consistency */
+/* Custom cursor (CustomCursor.tsx adds .has-custom-cursor for mouse users only).
+   Text-entry fields keep the native caret so typing/selecting still feels normal. */
 @media (pointer: fine) {
-  * {
+  html.has-custom-cursor,
+  html.has-custom-cursor * {
     cursor: none !important;
+  }
+
+  html.has-custom-cursor textarea,
+  html.has-custom-cursor [contenteditable="true"],
+  html.has-custom-cursor input:not([type="submit"]):not([type="button"]):not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]) {
+    cursor: text !important;
   }
 }
 

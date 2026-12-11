@@ -8,6 +8,8 @@ import { SiLinkedin, SiGithub, SiUpwork } from "react-icons/si";
 import Link from "next/link";
 import Strings from "@/constants/strings";
 import CopyEmailCard from "../UI/CopyEmailCard";
+import SnowCap from "@/Components/seasonal/christmas/SnowCap";
+import HeadingDecor from "@/Components/seasonal/christmas/HeadingDecor";
 
 const ContactSection = ({ id }: { id: string }) => {
   return (
@@ -25,7 +27,7 @@ const ContactSection = ({ id }: { id: string }) => {
           {/* Left Column: Let's Talk */}
           <div className="flex flex-col gap-4 lg:gap-8 w-full">
             <div className="hidden lg:block pt-8 bg-transparent">
-              <h3 className="text-2xl font-bold text-zinc-100 mb-4">Let&apos;s Talk</h3>
+              <h3 className="text-2xl font-bold text-zinc-100 mb-4"><span className="xmas-heading">Let&apos;s Talk<HeadingDecor line={false} /></span></h3>
               <p className="text-zinc-400 text-lg leading-relaxed">
                 I&apos;m always open to discussing new projects, creative ideas, or the right full-time opportunity.
               </p>
@@ -37,11 +39,12 @@ const ContactSection = ({ id }: { id: string }) => {
                 href={Strings.linkedInLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex flex-col lg:flex-row items-center justify-center lg:justify-between p-3 lg:p-5 bg-zinc-900/50 rounded-2xl border border-zinc-800/50 backdrop-blur-sm group hover:border-[#0077b5]/30 transition-all duration-300"
+                className="relative overflow-hidden flex flex-col lg:flex-row items-center justify-center lg:justify-between p-3 lg:p-5 bg-zinc-900/50 rounded-2xl border border-zinc-800/50 backdrop-blur-sm group hover:border-[#0077b5]/30 transition-all duration-300"
               >
+                <SnowCap />
                 <div className="flex flex-col lg:flex-row lg:flex-1 items-center gap-1.5 lg:gap-6 overflow-hidden">
                   <div className="p-2.5 lg:p-3.5 bg-blue-900/20 rounded-xl text-[#0077b5] shrink-0">
-                    <SiLinkedin className="w-5 h-5 md:w-6 md:h-6" />
+                    <SiLinkedin className="w-5 h-5 md:w-6 md:h-6" aria-hidden="true" />
                   </div>
                   <div className="overflow-hidden text-center lg:text-left">
                     <p className="text-[9px] lg:text-xs font-bold uppercase tracking-widest text-[#0077b5] mb-0.5 lg:mb-1 opacity-80">LinkedIn</p>
@@ -58,11 +61,12 @@ const ContactSection = ({ id }: { id: string }) => {
                 href={Strings.githubLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex flex-col lg:flex-row items-center justify-center lg:justify-between p-3 lg:p-5 bg-zinc-900/50 rounded-2xl border border-zinc-800/50 backdrop-blur-sm group hover:border-white/30 transition-all duration-300"
+                className="relative overflow-hidden flex flex-col lg:flex-row items-center justify-center lg:justify-between p-3 lg:p-5 bg-zinc-900/50 rounded-2xl border border-zinc-800/50 backdrop-blur-sm group hover:border-white/30 transition-all duration-300"
               >
+                <SnowCap />
                 <div className="flex flex-col lg:flex-row lg:flex-1 items-center gap-1.5 lg:gap-6 overflow-hidden">
                   <div className="p-2.5 lg:p-3.5 bg-zinc-800 rounded-xl text-white shrink-0">
-                    <SiGithub className="w-5 h-5 md:w-6 md:h-6" />
+                    <SiGithub className="w-5 h-5 md:w-6 md:h-6" aria-hidden="true" />
                   </div>
                   <div className="overflow-hidden text-center lg:text-left">
                     <p className="text-[9px] lg:text-xs font-bold uppercase tracking-widest text-white mb-0.5 lg:mb-1 opacity-80">GitHub</p>
@@ -79,11 +83,12 @@ const ContactSection = ({ id }: { id: string }) => {
                 href={Strings.upworkLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex flex-col lg:flex-row items-center justify-center lg:justify-between p-3 lg:p-5 bg-zinc-900/50 rounded-2xl border border-zinc-800/50 backdrop-blur-sm group hover:border-[#14a800]/30 transition-all duration-300"
+                className="relative overflow-hidden flex flex-col lg:flex-row items-center justify-center lg:justify-between p-3 lg:p-5 bg-zinc-900/50 rounded-2xl border border-zinc-800/50 backdrop-blur-sm group hover:border-[#14a800]/30 transition-all duration-300"
               >
+                <SnowCap />
                 <div className="flex flex-col lg:flex-row lg:flex-1 items-center gap-1.5 lg:gap-6 overflow-hidden">
                   <div className="p-2.5 lg:p-3.5 bg-[#14a800]/20 rounded-xl text-[#14a800] shrink-0">
-                    <SiUpwork className="w-5 h-5 md:w-6 md:h-6" />
+                    <SiUpwork className="w-5 h-5 md:w-6 md:h-6" aria-hidden="true" />
                   </div>
                   <div className="overflow-hidden text-center lg:text-left">
                     <p className="text-[9px] lg:text-xs font-bold uppercase tracking-widest text-[#14a800] mb-0.5 lg:mb-1 opacity-80">Upwork</p>
