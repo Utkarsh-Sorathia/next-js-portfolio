@@ -4,9 +4,6 @@ import { usePathname } from 'next/navigation';
 import { useChristmas } from './ChristmasContext';
 import FestiveTab from './FestiveTab';
 
-/** Snow stays off where it would get in the way: long-form reading and the admin panel. */
-const isSnowFreePath = (path: string) => path.startsWith('/admin') || path.startsWith('/blogs/');
-
 /**
  * Page-wide effects, mounted once in the root layout.
  *
@@ -21,13 +18,11 @@ export default function ChristmasEffects() {
   const pathname = usePathname() ?? '/';
   if (pathname.startsWith('/admin')) return null;
 
-  const showSnow = snow && !isSnowFreePath(pathname);
-
   return (
     <>
       <FestiveTab />
       {decor && <div className="xmas-glow" aria-hidden="true" />}
-      {showSnow && (
+      {snow && (
         <div className="xmas-snow" aria-hidden="true">
           <div className="xmas-snow__layer xmas-snow__layer--far" />
           <div className="xmas-snow__layer xmas-snow__layer--near" />

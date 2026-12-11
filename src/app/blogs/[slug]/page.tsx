@@ -177,7 +177,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         }}
       />
       <ResponsiveBox
-        classNames="min-h-screen bg-[var(--bgColor)] bg-grid-white/[0.1] lg:px-12 xl:px-40"
+        classNames="min-h-screen bg-grid-white/[0.1] lg:px-12 xl:px-40"
         id="blog-post"
       >
         <ConstrainedBox classNames="px-4 pb-16">

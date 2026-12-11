@@ -11,7 +11,7 @@ import {
 } from "@/Components/seasonal/christmas/config";
 
 const CHRISTMAS_EFFECTS: { key: Exclude<keyof ChristmasSettings, "christmasEnabled">; label: string; hint: string }[] = [
-  { key: "snowfallEnabled", label: "Snowfall", hint: "Soft falling snow behind the content (off on blog posts)." },
+  { key: "snowfallEnabled", label: "Snowfall", hint: "Soft falling snow behind the content." },
   { key: "santaHatEnabled", label: "Santa Hat", hint: "Hat on the navbar, About, footer and chat avatars." },
   { key: "christmasLightsEnabled", label: "Navbar Lights", hint: "Tiny twinkling lights under the navbar." },
   { key: "decorationsEnabled", label: "Festive Decorations", hint: "Holly on headings, snow-capped cards (incl. experience & contact), timeline ornaments, hero baubles, warm glow, 404 scene, pop-up gift." },

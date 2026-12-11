@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import SnowCap from "@/Components/seasonal/christmas/SnowCap";
 
 export default function UnsubscribePageClient({ token }: { token: string }) {
   const [status, setStatus] = useState<
@@ -59,7 +60,8 @@ export default function UnsubscribePageClient({ token }: { token: string }) {
 
   return (
     <div className="min-h-screen flex items-center justify-center px-4">
-      <div className="max-w-md w-full border border-white/10 p-6 rounded-xl shadow-xl text-gray-200">
+      <div className="relative overflow-hidden max-w-md w-full border border-white/10 p-6 rounded-xl shadow-xl text-gray-200">
+        <SnowCap />
 
         {/* Loading */}
         {status === "loading" && (
@@ -103,7 +105,7 @@ export default function UnsubscribePageClient({ token }: { token: string }) {
             </p>
             <button
               onClick={() => router.push("/")}
-              className="w-full py-2 rounded-lg bg-[var(--primaryColor)] hover:opacity-90 transition text-white font-medium shadow-lg shadow-[var(--primaryColor)]/20 active:scale-95"
+              className="xmas-btn w-full py-2 rounded-lg bg-[var(--primaryColor)] hover:opacity-90 transition text-white font-medium shadow-lg shadow-[var(--primaryColor)]/20 active:scale-95"
             >
               Go to Home
             </button>
