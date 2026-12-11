@@ -244,7 +244,7 @@ export default function AdminLogs() {
           <div className="flex items-center justify-between gap-4">
             <div>
               <p className="text-white font-semibold">Enable Christmas Effects</p>
-              <p className="text-sm text-zinc-400">Master switch for all seasonal effects and the footer greeting. Switches itself off on 1 Jan 2027.</p>
+              <p className="text-sm text-zinc-400">Master switch for all seasonal effects and the footer greeting. Switches itself off after 10 Jan 2027.</p>
             </div>
             <Switch
               label="Enable Christmas effects"

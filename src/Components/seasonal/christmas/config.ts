@@ -28,7 +28,7 @@ export const CHRISTMAS_DEFAULTS: ChristmasSettings = {
 export const CHRISTMAS_SETTING_KEYS = Object.keys(CHRISTMAS_DEFAULTS) as (keyof ChristmasSettings)[];
 
 /** Safety net: everything switches itself off at this moment even if the admin toggle is left on. */
-export const CHRISTMAS_CUTOFF = Date.parse('2027-01-01T00:00:00+05:30');
+export const CHRISTMAS_CUTOFF = Date.parse('2027-01-11T00:00:00+05:30'); // end of 10 Jan, IST
 
 /** Effective flags the UI consumes (master switch and cutoff already applied). */
 export interface ChristmasFlags {
