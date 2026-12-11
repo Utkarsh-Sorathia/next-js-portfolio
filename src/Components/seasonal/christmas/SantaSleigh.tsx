@@ -168,6 +168,9 @@ export default function SantaSleigh() {
       style={launch ? { animationDelay: '0s' } : undefined}
       aria-hidden="true"
     >
+      <span className="xmas-sleigh__ho">
+        <span>Ho ho ho!</span>
+      </span>
       <SleighArt />
     </div>
   );

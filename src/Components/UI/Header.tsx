@@ -14,6 +14,8 @@ import ChristmasLights from '@/Components/seasonal/christmas/ChristmasLights'
 import SnowCap from '@/Components/seasonal/christmas/SnowCap'
 import HeadingDecor from '@/Components/seasonal/christmas/HeadingDecor'
 import LinkOrnament from '@/Components/seasonal/christmas/LinkOrnament'
+import CandyMenuIcon from '@/Components/seasonal/christmas/CandyMenuIcon'
+import { useChristmas } from '@/Components/seasonal/christmas/ChristmasContext'
 import NavbarGarland from '@/Components/seasonal/christmas/NavbarGarland'
 import { MenuDivider, MenuScene } from '@/Components/seasonal/christmas/MobileMenuDecor'
 
@@ -27,6 +29,7 @@ const Header = ({
   const pathname = usePathname();
   const router = useRouter();
   const { query } = useKBar();
+  const { decor } = useChristmas();
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [isMac, setIsMac] = useState(false);
@@ -178,7 +181,13 @@ const Header = ({
             aria-expanded={isOpen}
             aria-controls="mobile-menu"
           >
-            {isOpen ? <X className="w-6 h-6 text-[var(--primaryColor)]" /> : <Menu className="w-6 h-6" />}
+            {decor ? (
+              <CandyMenuIcon open={isOpen} />
+            ) : isOpen ? (
+              <X className="w-6 h-6 text-[var(--primaryColor)]" />
+            ) : (
+              <Menu className="w-6 h-6" />
+            )}
           </button>
         </div>
       </div>

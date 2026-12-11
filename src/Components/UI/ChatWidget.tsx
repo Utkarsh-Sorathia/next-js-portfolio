@@ -80,9 +80,11 @@ export default function ChatWidget() {
               animate={{ opacity: 1, y: 0, x: 0, scale: 1 }}
               exit={{ opacity: 0, y: 10, x: 20, scale: 0.9 }}
               role="status"
-              className={`group bg-zinc-800 px-3.5 py-2.5 rounded-2xl shadow-[0_10px_40px_rgba(0,0,0,0.15)] border border-zinc-700 absolute whitespace-nowrap right-full sm:right-0 bottom-0 sm:bottom-full mr-3 sm:mr-0 mb-0 ${decor ? 'sm:mb-6' : 'sm:mb-3'}`}
+              className={`group bg-zinc-800 rounded-2xl shadow-[0_10px_40px_rgba(0,0,0,0.15)] border border-zinc-700 absolute whitespace-nowrap right-full sm:right-0 bottom-0 sm:bottom-full mr-3 sm:mr-0 ${decor ? 'px-3 py-1.5 mb-2.5 sm:px-3.5 sm:py-2.5 sm:mb-6' : 'px-3.5 py-2.5 mb-0 sm:mb-3'}`}
             >
-              <div className="flex items-center gap-2.5">
+              {/* Christmas on phones: one short line, so the bubble doesn't cover the hero's treeline. */}
+              {decor && <span className="block sm:hidden text-xs leading-tight font-semibold text-zinc-100">Let&apos;s chat! 🎅</span>}
+              <div className={`${decor ? 'hidden sm:flex' : 'flex'} items-center gap-2.5`}>
                 <div className="relative w-8 h-8 shrink-0">
                 <div className="w-8 h-8 rounded-xl bg-zinc-900 border border-zinc-700 overflow-hidden">
                   <Image

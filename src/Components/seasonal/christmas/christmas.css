@@ -823,6 +823,65 @@ body:has(.xmas-snow) section[id="/"]:has(.xmas-hero-snow)::after {
   }
 }
 
+/* "Ho ho ho!" bubble over Santa. Same 30s loop as the flight, so it pops up once he is in
+   view; the inner bubble gives a little nudge now and then. */
+.xmas-sleigh__ho {
+  position: absolute;
+  left: 21%; /* Santa's head */
+  bottom: 100%;
+  margin-bottom: 5px;
+  transform-origin: 0 100%;
+  animation: xmas-ho-wide 30s linear infinite both;
+}
+
+.xmas-sleigh__ho > span {
+  position: relative;
+  display: block;
+  margin-left: -14px;
+  padding: 3px 9px;
+  border-radius: 10px;
+  background: #f7f4ec;
+  color: #a3262d;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.35;
+  white-space: nowrap;
+  transform-origin: 14px 100%;
+  animation: xmas-ho-nudge 2.4s ease-in-out infinite;
+}
+
+.xmas-sleigh__ho > span::after {
+  content: '';
+  position: absolute;
+  left: 11px;
+  top: 100%;
+  border: solid transparent;
+  border-width: 5px 4px 0;
+  border-top-color: #f7f4ec;
+}
+
+@keyframes xmas-ho-wide {
+  0%, 7% { transform: scale(0); opacity: 0; }
+  8.2% { transform: scale(1.12); opacity: 1; }
+  9%, 51% { transform: scale(1); opacity: 1; }
+  52%, 100% { transform: scale(0); opacity: 0; }
+}
+
+/* Phones: from when he is fully on screen until he has flown off the other side */
+@keyframes xmas-ho {
+  0%, 9.5% { transform: scale(0); opacity: 0; }
+  10.7% { transform: scale(1.12); opacity: 1; }
+  11.5%, 28.5% { transform: scale(1); opacity: 1; }
+  29.5%, 100% { transform: scale(0); opacity: 0; }
+}
+
+@keyframes xmas-ho-nudge {
+  0%, 55%, 100% { transform: rotate(3deg); }
+  65% { transform: rotate(-4deg) translateY(-2px); }
+  75% { transform: rotate(7deg); }
+  85% { transform: rotate(0deg) translateY(-1px); }
+}
+
 @media (max-width: 767px) {
   .xmas-treeline {
     height: 150px;
@@ -849,6 +908,16 @@ body:has(.xmas-snow) section[id="/"]:has(.xmas-hero-snow)::after {
   .xmas-sleigh {
     top: 124px;
     width: 96px;
+  }
+
+  .xmas-sleigh__ho {
+    margin-bottom: 3px;
+    animation-name: xmas-ho; /* phones: 9s flight */
+  }
+
+  .xmas-sleigh__ho > span {
+    padding: 2px 7px;
+    font-size: 10px;
   }
 }
 
