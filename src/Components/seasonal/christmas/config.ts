@@ -30,6 +30,9 @@ export const CHRISTMAS_SETTING_KEYS = Object.keys(CHRISTMAS_DEFAULTS) as (keyof 
 /** Safety net: everything switches itself off at this moment even if the admin toggle is left on. */
 export const CHRISTMAS_CUTOFF = Date.parse('2027-01-11T00:00:00+05:30'); // end of 10 Jan, IST
 
+/** From this moment until the cutoff, seasonal wording switches from Christmas to New Year. */
+export const NEW_YEAR_START = Date.parse('2027-01-01T00:00:00+05:30'); // start of 1 Jan, IST
+
 /** Effective flags the UI consumes (master switch and cutoff already applied). */
 export interface ChristmasFlags {
   snow: boolean;

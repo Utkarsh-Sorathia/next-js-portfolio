@@ -23,6 +23,27 @@ import socialLinks from '@/data/importantLinks';
 import { getAllBlogPosts } from '@/lib/sanity';
 
 import clientPromise from '@/lib/mongodb';
+import { getSettings } from '@/utils/getSettings';
+import { NEW_YEAR_START, resolveChristmasFlags } from '@/Components/seasonal/christmas/config';
+
+/**
+ * Seasonal note for the system prompt, so festive greetings ("Hi Santa", "Merry Christmas")
+ * get a warm reply. Follows the site's Christmas master switch and cutoff, so it disappears
+ * on its own with the rest of the theme.
+ */
+async function holidayNote(now = Date.now()): Promise<string> {
+  if (!resolveChristmasFlags(await getSettings(), now).greeting) return '';
+  const season = now >= NEW_YEAR_START
+    ? 'It is the New Year period (early January 2027). The festive greeting to use is "Happy New Year 2027".'
+    : 'It is the Christmas season (December 2026). The festive greeting to use is "Merry Christmas".';
+  return `
+--- HOLIDAY SEASON ---
+${season} The website currently has a festive theme.
+- If the user sends a festive greeting or calls you Santa, reply with one short, warm, playful line (for example, that you're not Santa but Utkarsh's AI Assistant), return the greeting, then offer to help.
+- Do not add festive remarks to other answers; keep those professional.
+- Use at most one festive emoji, and only in those greeting replies.
+`;
+}
 
 /* ---------------- PROMPT ATTACK PROTECTION ---------------- */
 
@@ -165,6 +186,8 @@ export async function POST(req: NextRequest) {
 
   /* ---------------- CONTEXT ---------------- */
 
+  const seasonalNote = await holidayNote();
+
   const context = `
 You are Utkarsh Sorathia's AI Assistant embedded on his portfolio website.
 
@@ -238,7 +261,7 @@ ${educations.map(edu =>
 6. If unknown, say: "I don't have that specific information, but feel free to reach out to Utkarsh directly via the contact form or LinkedIn!"
 7. If RELEVANT BLOG EXCERPTS are provided above, answer the user's blog/topic question directly from them and link the source post. Only if no relevant excerpts are provided should you direct users to https://utkarshsorathia.in/blogs — the page has a built-in search to find posts by title or topic.
 8. When the user asks about Utkarsh's projects — what he has built, or projects using a specific technology — ALWAYS use the getProjects tool to fetch accurate, full details, rather than answering from memory. Pass the technology as the "tech" argument when they mention one.
-`;
+${seasonalNote}`;
 
   /* ---------------- API KEY CHECK ---------------- */
 
