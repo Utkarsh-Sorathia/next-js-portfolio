@@ -463,13 +463,34 @@ body:has(.xmas-glow) section[id="/"] {
   pointer-events: none;
 }
 
-/* The bulbs peek out from under the garland, so its greenery replaces the bare wire. */
+/* The light string is wound around the garland: a soft cream wire rises into the greenery between
+   bulbs and dips just below it at each bulb, so there's no gap between garland and wire. */
 .xmas-navbar-garland + .xmas-lights {
-  top: calc(100% + 4px);
+  top: calc(100% - 4px);
+  opacity: 1;
 }
 
 .xmas-navbar-garland + .xmas-lights .xmas-lights__wire {
-  display: none;
+  height: 14px;
+}
+
+.xmas-navbar-garland + .xmas-lights .xmas-lights__wire path {
+  stroke: rgba(250, 240, 215, 0.6);
+  stroke-width: 1.25;
+}
+
+/* Slightly bigger bulbs than the default string, so they hold their own next to the garland. */
+.xmas-navbar-garland + .xmas-lights .xmas-lights__bulb {
+  top: 9px;
+  width: 6px;
+  height: 10px;
+  margin-left: -3px;
+  box-shadow: 0 0 7px 1px var(--bulb-glow);
+}
+
+.xmas-navbar-garland + .xmas-lights .xmas-lights__bulb::before {
+  top: -2.5px;
+  height: 3px;
 }
 
 /* ───────────── Footer extras (decorations) ───────────── */
@@ -820,6 +841,16 @@ body:has(.xmas-snow) section[id="/"]:has(.xmas-hero-snow)::after {
 @media (min-width: 768px) {
   .xmas-sleigh {
     animation-name: xmas-sleigh-fly-wide;
+  }
+}
+
+/* Laptops and tablets: Santa flies in front of the hero content, so he passes over the
+   "Merry Christmas" and "Available" badges like he does the moon. On these screens his path
+   only crosses those two badges. Phones keep him behind: in landscape and on very small
+   screens his path crosses the heading or the buttons. */
+@media (min-width: 768px) and (min-height: 600px) {
+  .xmas-sleigh {
+    z-index: 11;
   }
 }
 
