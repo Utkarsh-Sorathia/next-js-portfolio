@@ -107,12 +107,12 @@ const Footer = () => {
             <div className="grid grid-cols-2 gap-3 text-sm">
               {[
                 { name: "Home", href: "/" },
-                { name: "About Me", href: "#about" },
-                { name: "Services", href: "#services" },
-                { name: "Projects", href: "#projects" },
-                { name: "Experience", href: "#experience" },
-                { name: "Skills", href: "#skills" },
-                { name: "Contact", href: "#contact" },
+                { name: "About Me", href: "/#about" },
+                { name: "Services", href: "/#services" },
+                { name: "Projects", href: "/#projects" },
+                { name: "Experience", href: "/#experience" },
+                { name: "Skills", href: "/#skills" },
+                { name: "Contact", href: "/#contact" },
                 { name: "Blogs", href: "/blogs" },
               ].map((link, index) => (
                 <Link

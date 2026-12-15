@@ -359,13 +359,6 @@ body:has(.xmas-glow) section[id="/"] {
   }
 }
 
-/* Mobile timeline: 44px logo bullet at left 0, top 0. */
-.xmas-orncap--bullet {
-  left: 22px;
-  top: 0;
-  width: 15px;
-}
-
 /* Education timeline: bullet column is the containing block, dot at its top. */
 .xmas-orncap--edu {
   left: 50%;
