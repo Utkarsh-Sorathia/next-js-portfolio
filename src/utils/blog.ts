@@ -1,5 +1,12 @@
 import { IBlogPost } from "@/interfaces";
 
+/** Shortens text to `length` characters at a word boundary, ending in "…" when cut. */
+function truncateText(text: string, length: number): string {
+  const clean = text.trim();
+  if (clean.length <= length) return clean;
+  return clean.slice(0, length).replace(/\s+\S*$/, "").replace(/[\s.,;:—-]+$/, "") + "…";
+}
+
 /**
  * Extracts a plain text excerpt from blog post body
  */
@@ -8,7 +15,7 @@ export function getBlogExcerpt(post: IBlogPost, length: number = 160): string {
 
   // Use manual excerpt if it exists
   if (post.excerpt) {
-    return post.excerpt.substring(0, length).trim();
+    return truncateText(post.excerpt, length);
   }
 
   if (!post.body) return "";
@@ -27,7 +34,7 @@ export function getBlogExcerpt(post: IBlogPost, length: number = 160): string {
     excerpt = firstTextBlock?.children?.map((c: any) => c.text).join("") || "";
   }
 
-  return excerpt.substring(0, length).trim();
+  return truncateText(excerpt, length);
 }
 
 /**
@@ -154,6 +161,7 @@ export function getPostSeoTitle(title: string): string {
   return clean
     .slice(0, MAX_TITLE_LENGTH + 1)
     .replace(/\s+\S*$/, "")
+    .replace(/\s*\([^)]*$/, "") // a bracket cut in half, e.g. "… (That Turns"
     .replace(/(\s+(a|an|and|the|in|for|of|to|with|by|on))+$/i, "")
     .replace(/[\s:,—-]+$/, "");
 }
