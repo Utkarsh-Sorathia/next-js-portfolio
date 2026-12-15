@@ -3,9 +3,9 @@ import { getAllBlogPosts } from '@/lib/sanity'
 import { baseURL } from '@/utils/api';
 import { IBlogPost } from '@/interfaces';
 
-// Built on each request, like rss.xml. As a cached file, Vercel ignored the publish
-// webhook's refresh and only updated it hourly, so new posts showed up late.
-export const dynamic = 'force-dynamic';
+// Refreshes hourly, so a new post can take up to an hour to appear here. Don't switch this
+// to force-dynamic: it works locally, but on Vercel /sitemap.xml then returns a 404.
+export const revalidate = 3600;
 
 const baseUrl = baseURL;
 
