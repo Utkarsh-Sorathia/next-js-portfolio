@@ -101,7 +101,7 @@ const ProjectCard = ({ project }: { project: IProjectItem }) => {
               <div className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-zinc-800/30 border border-white/5 text-[9px] font-bold uppercase tracking-widest text-zinc-500">
                 <span className="w-1 h-1 rounded-full bg-zinc-600" />
                 <span>
-                  {project.projectType === ProjectType.JobWork && "Corporate Work"}
+                  {project.projectType === ProjectType.JobWork && "Professional"}
                   {project.projectType === ProjectType.Freelance && "Client Project"}
                   {project.projectType === ProjectType.Personal && "Private Project"}
                 </span>

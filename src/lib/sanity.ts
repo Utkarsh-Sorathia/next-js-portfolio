@@ -3,12 +3,14 @@ import imageUrlBuilder from '@sanity/image-url';
 import { cache } from 'react';
 
 // Sanity CMS configuration
-// Sanity CMS configuration
 const sanityConfig = {
   projectId: 'roupwgmh',
   dataset: 'production',
   apiVersion: '2022-06-01',
-  useCdn: process.env.NODE_ENV === 'production',
+  // Read from the live API, not Sanity's CDN. The CDN can lag a few seconds behind a
+  // publish, so the refresh webhook could re-cache the old data (or a 404 for a new
+  // post). Next.js caches these responses anyway, so few requests reach Sanity.
+  useCdn: false,
   perspective: 'published' as const,
   stega: {
     enabled: false,

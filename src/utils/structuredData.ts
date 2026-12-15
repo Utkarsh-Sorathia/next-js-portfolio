@@ -71,7 +71,7 @@ export function getPersonSchema() {
     image: makeImageObject(
       `${baseUrl}/UtkarshSorathia.webp`,
       800,
-      800,
+      1067,
       "Utkarsh Sorathia"
     ),
     jobTitle: "Full Stack Developer",
@@ -172,8 +172,8 @@ export function getWebSiteSchema() {
       url: baseUrl,
       logo: makeImageObject(
         `${baseUrl}/UtkarshSorathia.webp`,
-        1200,
-        630,
+        800,
+        1067,
         "Utkarsh Sorathia Portfolio Logo"
       ),
       address: {
@@ -300,8 +300,8 @@ export function getArticleSchema(
       logo: {
         "@type": "ImageObject",
         url: `${baseUrl}/UtkarshSorathia.webp`,
-        width: 1200,
-        height: 630,
+        width: 800,
+        height: 1067,
       },
       address: {
         "@type": "PostalAddress",
@@ -376,8 +376,8 @@ export function getBlogListingSchema(posts?: { title: string; url: string; dateP
       logo: {
         "@type": "ImageObject",
         url: `${baseUrl}/UtkarshSorathia.webp`,
-        width: 1200,
-        height: 630,
+        width: 800,
+        height: 1067,
       },
       address: {
         "@type": "PostalAddress",
@@ -413,26 +413,38 @@ export function getBlogListingSchema(posts?: { title: string; url: string; dateP
  */
 
 export function getProfilePageSchema() {
+  const photo = makeImageObject(`${baseUrl}/UtkarshSorathia.webp`, 800, 1067, "Utkarsh Sorathia");
   return {
     "@context": "https://schema.org",
     "@type": "ProfilePage",
-    "mainEntity": {
+    "@id": `${baseUrl}#profilepage`,
+    url: baseUrl,
+    // Tells Google which image represents this page (otherwise it may pick a logo)
+    primaryImageOfPage: photo,
+    image: photo,
+    mainEntity: {
       "@type": "Person",
-      "name": "Utkarsh",
-      "alternateName": "Utkarsh Sorathia",
-      "identifier": "Utkarsh",
-      "description": "Utkarsh Sorathia is a Full Stack Developer specializing in Next.js, React, and the MERN stack.",
-      "image": `${baseUrl}/UtkarshSorathia.webp`,
-      "sameAs": [
+      "@id": `${baseUrl}#person`,
+      name: "Utkarsh Sorathia",
+      alternateName: "Utkarsh",
+      url: baseUrl,
+      description: "Utkarsh Sorathia is a Full Stack Developer specializing in Next.js, React, and the MERN stack.",
+      image: photo,
+      sameAs: [
         Strings.githubLink,
         Strings.linkedInLink,
         Strings.twitterLink,
-        Strings.instagramLink
-      ].filter(Boolean)
-    }
+        Strings.instagramLink,
+        Strings.upworkLink,
+        "https://www.wikidata.org/wiki/Q137171536",
+      ].filter(Boolean),
+    },
   };
 }
 
+/**
+ * FAQ SCHEMA
+ */
 export function getFAQSchema() {
   return {
     "@context": "https://schema.org",
@@ -516,8 +528,8 @@ export function getProfessionalServiceSchema() {
     "primaryImageOfPage": {
       "@type": "ImageObject",
       "url": `${baseUrl}/UtkarshSorathia.webp`,
-      "width": 1200,
-      "height": 630
+      "width": 800,
+      "height": 1067
     },
     "openingHoursSpecification": {
       "@type": "OpeningHoursSpecification",
