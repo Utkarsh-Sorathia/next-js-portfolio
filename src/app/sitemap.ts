@@ -3,7 +3,9 @@ import { getAllBlogPosts } from '@/lib/sanity'
 import { baseURL } from '@/utils/api';
 import { IBlogPost } from '@/interfaces';
 
-export const revalidate = 3600; // Revalidate every 1 hour
+// Built on each request, like rss.xml. As a cached file, Vercel ignored the publish
+// webhook's refresh and only updated it hourly, so new posts showed up late.
+export const dynamic = 'force-dynamic';
 
 const baseUrl = baseURL;
 
