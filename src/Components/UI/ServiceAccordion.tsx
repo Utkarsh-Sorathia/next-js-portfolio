@@ -41,7 +41,7 @@ export const ServiceAccordion = ({ items }: ServiceAccordionProps) => {
             id={`service-header-${idx}`}
           >
             <div className="flex items-center gap-4">
-              <div className="w-10 h-10 rounded-lg bg-[var(--dialogColor)] border border-white/10 flex items-center justify-center p-2">
+              <div className="w-10 h-10 shrink-0 rounded-lg bg-[var(--dialogColor)] border border-white/10 flex items-center justify-center p-2">
                 <Image
                   src={item.icons[Math.floor(item.icons.length / 2)]} // Main central icon
                   alt=""

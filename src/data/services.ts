@@ -1,91 +1,90 @@
 import { IServiceItem } from "@/interfaces";
 
+// The middle icon (index 2) is the one shown in the mobile accordion header.
 const services: IServiceItem[] = [
   {
-    id: 2,
-    title: "Web Development",
+    id: "business-websites",
+    title: "Business Websites",
     icons: [
-      "/skills/redux.svg",
+      "/skills/html.svg",
       "/skills/react.svg",
       "/skills/nextjs.webp",
-      "/skills/html.svg",
-      "/skills/css.svg",
+      "/skills/tailwind.svg",
+      "/skills/strapi.svg",
     ],
-    shortDescription: "Fast, responsive web apps built with React and Next.js.",
+    shortDescription: "Fast, mobile-friendly websites that explain your business clearly.",
     description:
-      "I build modern, responsive web applications using React, Next.js, and TypeScript. My work ranges from single-page apps to complex, SEO-friendly platforms with server-side rendering, clean API integrations, and strong performance. I focus on scalability, fast load times, and reliable user experiences across devices.",
+      "A website that tells visitors what you do, who it's for and how to reach you. I build responsive sites that load quickly, are set up for search engines, and can include a content editor so you can update pages yourself.",
   },
   {
-    id: 3,
-    title: "Backend Development",
+    id: "custom-web-applications",
+    title: "Custom Web Applications",
+    icons: [
+      "/skills/redux.svg",
+      "/skills/nextjs.webp",
+      "/skills/react.svg",
+      "/skills/typescript.svg",
+      "/skills/mongodb.svg",
+    ],
+    shortDescription: "Dashboards, admin panels and tools built around your workflow.",
+    description:
+      "When spreadsheets and off-the-shelf tools stop fitting, I build software around the way you work: admin panels, dashboards, customer portals and first versions of new products. We start with the features you need most and add the rest step by step.",
+  },
+  {
+    id: "mobile-apps",
+    title: "Mobile Apps",
+    icons: [
+      "/skills/typescript.svg",
+      "/skills/expo.svg",
+      "/skills/react-native.svg",
+      "/skills/firebase.svg",
+      "/skills/google-admob.webp",
+    ],
+    shortDescription: "Android apps built with React Native, from idea to launch.",
+    description:
+      "I build mobile apps with React Native and Expo, from the first screen to a published release. I've shipped 24 apps to Google Play, including offline games and real-time multiplayer. The same codebase can also be a starting point for an iOS version.",
+  },
+  {
+    id: "backend-apis",
+    title: "Backend & APIs",
     icons: [
       "/skills/socket-io.webp",
-      "/skills/docker.svg",
-      "/skills/nodejs.svg",
       "/skills/express.svg",
-      "/skills/aws.webp",
+      "/skills/nodejs.svg",
+      "/skills/mongodb.svg",
+      "/skills/postgresql.svg",
     ],
-    shortDescription: "Secure, scalable APIs and backend systems with Node.js.",
+    shortDescription: "Secure APIs, logins and databases behind your website or app.",
     description:
-      "I design and build secure, scalable backend systems using Node.js, Express, and NestJS. My work includes well-structured REST and GraphQL APIs, real-time communication with WebSockets, and backend architectures built to handle growth. I focus on clean database design, authentication, API security, caching, and cloud-ready deployments.",
+      "The part your users never see but always rely on. I build APIs, secure logins, databases and real-time features with Node.js, and connect your product to the other services you use. The code is organised so another developer can pick it up later.",
   },
   {
-    id: 1,
-    title: "Mobile App Development",
+    id: "play-store-release",
+    title: "Play Store Release & App Fixes",
     icons: [
       "/skills/react-native.svg",
       "/skills/expo.svg",
-      "/skills/typescript.svg",
       "/skills/play-console-blue.webp",
+      "/skills/android-studio.webp",
       "/skills/google-admob.webp",
     ],
-    shortDescription:
-      "Cross-platform Android & iOS apps, shipped end to end.",
+    shortDescription: "Help with failed builds, store listings and Google Play releases.",
     description:
-      "I build cross-platform mobile apps with React Native, Expo and TypeScript — and take them all the way to the store, not just to a working build. That means EAS build pipelines, app signing, Play Console listings and staged rollout. I've shipped 20+ apps to Google Play, including offline games and AdMob monetisation.",
+      "Is your app finished but not live, or has an update stopped building? I can help with Android build errors, app signing, store listings, Data Safety forms, ad consent and staged rollouts. It's the same release process I've used for 24 published apps.",
   },
   {
-    id: 6,
-    title: "Database Management",
+    id: "maintenance-support",
+    title: "Maintenance & Support",
     icons: [
-      "/skills/mysql.svg",
-      "/skills/postgresql.svg",
-      "/skills/mongodb.svg",
-      "/skills/redis.svg",
-      "/skills/sqlite.svg",
-    ],
-    shortDescription: "Reliable SQL & NoSQL databases, designed and tuned to scale.",
-    description:
-      "I design and manage reliable database solutions using SQL and NoSQL technologies like PostgreSQL, MySQL, MongoDB, and Redis. My work includes schema design, query optimization, indexing, and performance tuning to ensure data is stored efficiently and scales with application needs.",
-  },
-  {
-    id: 5,
-    title: "DevOps",
-    icons: [
-      "/skills/docker.svg",
-      "/skills/kubernetes.svg",
-      "/skills/aws.webp",
-      "/skills/github-white.webp",
+      "/skills/nodejs.svg",
+      "/skills/react.svg",
       "/skills/git.svg",
+      "/skills/nextjs.webp",
+      "/skills/react-native.svg",
     ],
-    shortDescription: "Automated builds, testing, and deployments with CI/CD.",
+    shortDescription: "Bug fixes, speed improvements and new features for existing products.",
     description:
-      "I set up practical DevOps workflows to automate builds, testing, and deployments using Docker, cloud platforms, and CI/CD pipelines. My work focuses on containerized applications, reliable deployment processes, and basic monitoring to ensure applications run smoothly and can scale as needed.",
-  },
-  {
-    id: 4,
-    title: "Product Strategy",
-    icons: [
-      "/skills/git.svg",
-      "/images/collaboration.webp",
-      "/images/problem-solving.webp",
-      "/images/analytical-skills.webp",
-      "/skills/ubuntu.webp",
-    ],
-    shortDescription:
-      "Turning product ideas into clear, buildable roadmaps.",
-    description:
-      "I help shape product direction by translating ideas into clear, actionable development plans. I work on defining core features, prioritizing requirements, and planning MVPs based on user needs and technical feasibility. My focus is on building practical roadmaps that developers can execute and users can actually use.",
+      "Already have a website or app that needs attention? I can fix bugs, improve slow pages, update old packages and add features without rebuilding everything. I'll read the existing code first, then tell you what needs fixing now and what can wait.",
   },
 ];
 

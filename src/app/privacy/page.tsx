@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   alternates: { canonical: `${baseURL}/privacy` },
 };
 
-const LAST_UPDATED = "30 September 2026";
+const LAST_UPDATED = "16 December 2026";
 
 const sections: { heading: string; icon: LucideIcon; body: React.ReactNode }[] = [
   {
@@ -46,8 +46,9 @@ const sections: { heading: string; icon: LucideIcon; body: React.ReactNode }[] =
     icon: Mail,
     body: (
       <>
-        When you send a message through the contact form, your name, email, subject and message
-        are stored and forwarded to my inbox by email (sent through Resend), so I can reply to you.
+        When you send a message through the contact form, your name, email, project type
+        and message are stored and forwarded to my inbox by email
+        (sent through Resend), so I can reply to you.
       </>
     ),
   },

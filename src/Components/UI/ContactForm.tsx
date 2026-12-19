@@ -2,20 +2,47 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Send, CheckCircle, AlertCircle } from 'lucide-react';
+import {
+  AlertCircle,
+  AppWindow,
+  Briefcase,
+  CheckCircle,
+  Globe,
+  Handshake,
+  MessageCircle,
+  Rocket,
+  Send,
+  Server,
+  Smartphone,
+  Wrench,
+  type LucideIcon,
+} from 'lucide-react';
 import { useGoogleReCaptcha } from '@/hooks/useGoogleReCaptcha';
 import SnowCap from '@/Components/seasonal/christmas/SnowCap';
 import SentCelebration from '@/Components/seasonal/christmas/SentCelebration';
 import { useChristmas } from '@/Components/seasonal/christmas/ChristmasContext';
+import FormSelect from '@/Components/UI/FormSelect';
+import { JOB_OPPORTUNITY, projectTypes } from '@/data/enquiry';
+
+const emptyForm = { name: '', email: '', projectType: '', message: '' };
+
+const projectTypeIcons: Record<(typeof projectTypes)[number], LucideIcon> = {
+  'Business Website': Globe,
+  'Web Application': AppWindow,
+  'Mobile App': Smartphone,
+  'Backend / API': Server,
+  'Play Store Release or App Fix': Rocket,
+  'Maintenance & Support': Wrench,
+  'Agency Collaboration': Handshake,
+  'Job Opportunity': Briefcase,
+  Other: MessageCircle,
+};
+const projectTypeOptions = projectTypes.map((value) => ({ value, icon: projectTypeIcons[value] }));
 
 const ContactForm = () => {
   const { executeRecaptcha } = useGoogleReCaptcha();
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    subject: '',
-    message: '',
-  });
+  const [formData, setFormData] = useState(emptyForm);
+  const isJob = formData.projectType === JOB_OPPORTUNITY;
 
   const { decor } = useChristmas();
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -55,8 +82,9 @@ const ContactForm = () => {
       setMessage("Please enter a valid email address.");
       return;
     }
-    if (!formData.subject) {
-      setMessage("Please enter a subject.");
+    if (!formData.projectType) {
+      setMessage("Please choose a project type.");
+      document.getElementById('contact-project-type')?.focus();
       return;
     }
     if (!formData.message) {
@@ -79,15 +107,12 @@ const ContactForm = () => {
       const response = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          ...formData,
-          gRecaptchaToken,
-        }),
+        body: JSON.stringify({ ...formData, gRecaptchaToken }),
       });
 
       if (response.ok) {
         setIsSuccess(true);
-        setFormData({ name: '', email: '', subject: '', message: '' });
+        setFormData(emptyForm);
       } else {
         const data = await response.json();
         setMessage(data.error || 'Failed to send message. Please try again.');
@@ -177,20 +202,19 @@ const ContactForm = () => {
               </div>
 
               <div className="space-y-2">
-                <label htmlFor="contact-subject" className="text-sm font-semibold text-zinc-400 ml-1">
-                  Subject <span className="text-red-500" aria-hidden="true">*</span>
+                <label id="contact-project-type-label" htmlFor="contact-project-type" className="text-sm font-semibold text-zinc-400 ml-1">
+                  Project type <span className="text-red-500" aria-hidden="true">*</span>
                 </label>
-                <input
-                  id="contact-subject"
-                  type="text"
-                  name="subject"
-                  value={formData.subject}
-                  onChange={handleChange}
-                  placeholder="Project Inquiry"
+                <FormSelect
+                  id="contact-project-type"
+                  value={formData.projectType}
+                  options={projectTypeOptions}
+                  onChange={(projectType) => {
+                    setFormData((prev) => ({ ...prev, projectType }));
+                    if (message) setMessage("");
+                  }}
                   disabled={isSubmitting}
                   required
-                  aria-required="true"
-                  className="xmas-snow-input w-full px-5 py-3.5 rounded-2xl bg-zinc-800/50 border border-zinc-700/50 focus:ring-2 focus:ring-(--primaryColor) focus:border-transparent outline-none transition-all placeholder:text-zinc-600"
                 />
               </div>
 
@@ -204,7 +228,11 @@ const ContactForm = () => {
                   rows={4}
                   value={formData.message}
                   onChange={handleChange}
-                  placeholder="Tell me about your project..."
+                  placeholder={
+                    isJob
+                      ? 'Tell me about the role, the team and the location.'
+                      : 'What are you trying to achieve, which features do you need, and when would you like it ready?'
+                  }
                   disabled={isSubmitting}
                   required
                   aria-required="true"

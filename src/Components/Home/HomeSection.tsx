@@ -63,7 +63,7 @@ const HomeSection = ({ id, isOpenToWork }: Readonly<{ id: string, isOpenToWork: 
             Full Stack & Mobile Developer specializing in MERN, Next.js and React Native — with 24 apps shipped to Google Play.
           </h2>
           <p className="text-sm md:text-base text-(--textColorLight) mx-auto text-wrap max-w-2xl text-center">
-            I build fast, scalable web apps with Next.js and the <span className="whitespace-nowrap">MERN stack</span> — 2+ years turning ideas into production-ready products.
+            I build web applications and mobile apps with Next.js, MERN and <span className="whitespace-nowrap">React Native</span>, turning ideas into practical products.
           </p>
         </Column>
 

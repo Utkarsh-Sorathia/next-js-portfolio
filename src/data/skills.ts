@@ -85,7 +85,7 @@ const skills: ISkillListItem[] = [
     title: "Mobile App Development",
     items: [
       {
-        title: "React Native (Android & iOS)",
+        title: "React Native",
         level: SkillLevel.Intermediate,
         icon: "/skills/react-native.svg",
       },

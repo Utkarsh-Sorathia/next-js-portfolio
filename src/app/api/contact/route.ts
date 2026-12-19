@@ -6,6 +6,7 @@ import clientPromise from "@/lib/mongodb";
 import Strings from "@/constants/strings";
 import { contactRatelimit, getClientIp, isAllowed } from "@/lib/ratelimit";
 import { verifyRecaptcha } from "@/lib/recaptcha";
+import { projectTypes } from "@/data/enquiry";
 
 import { getContactNotificationEmailHtml } from "@/emails/ContactNotificationEmail";
 
@@ -15,7 +16,7 @@ const resend = new Resend(process.env.RESEND_API_KEY);
 const contactSchema = z.object({
   name: z.string().trim().min(1).max(100),
   email: z.string().trim().toLowerCase().email().max(254),
-  subject: z.string().trim().min(1).max(200),
+  projectType: z.enum(projectTypes),
   message: z.string().trim().min(1).max(5000),
   gRecaptchaToken: z.string().optional(),
 });
@@ -38,7 +39,7 @@ export async function POST(req: Request) {
         { status: 400 }
       );
     }
-    const { name, email, subject, message, gRecaptchaToken } = parsed.data;
+    const { name, email, projectType, message, gRecaptchaToken } = parsed.data;
 
     // reCAPTCHA verification — fails closed: any verification failure blocks submission
     const recaptcha = await verifyRecaptcha(gRecaptchaToken);
@@ -53,20 +54,20 @@ export async function POST(req: Request) {
     await db.collection("contact_inquiries").insertOne({
       name,
       email,
-      subject,
+      projectType,
       message,
       createdAt: new Date(),
     });
 
     // Send notification email to the owner
     try {
-      const emailHtml = getContactNotificationEmailHtml(name, email, subject, message);
+      const emailHtml = getContactNotificationEmailHtml(name, email, projectType, message);
       await resend.emails.send({
         from: `${Strings.fullName} <${process.env.CONTACT_FROM_EMAIL || "contact@utkarshsorathia.in"}>`,
         to: process.env.PERSONAL_EMAIL || "utkarshsor03@gmail.com",
         replyTo: email,
-        // Strip newlines so a crafted subject can't inject extra headers/lines
-        subject: `[Portfolio] ${name}: ${subject}`.replace(/[\r\n]+/g, " "),
+        // Strip newlines so a crafted name can't inject extra headers/lines
+        subject: `[Portfolio] ${name}: ${projectType}`.replace(/[\r\n]+/g, " "),
         html: emailHtml,
       });
     } catch (emailError) {

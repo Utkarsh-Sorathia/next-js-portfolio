@@ -1,10 +1,10 @@
 import { escapeHtml } from "@/utils/escapeHtml";
 
-export function getContactNotificationEmailHtml(rawName: string, rawEmail: string, rawSubject: string, rawMessage: string) {
-  // All four values come from the public contact form — escape before interpolating.
+export function getContactNotificationEmailHtml(rawName: string, rawEmail: string, rawProjectType: string, rawMessage: string) {
+  // All values come from the public contact form — escape before interpolating.
   const name = escapeHtml(rawName);
   const email = escapeHtml(rawEmail);
-  const subject = escapeHtml(rawSubject);
+  const projectType = escapeHtml(rawProjectType);
   const message = escapeHtml(rawMessage);
   return `
   <table width="100%" cellpadding="0" cellspacing="0" style="background:#f4f6fb;padding:32px 0;font-family: 'Segoe UI', Arial, sans-serif;">
@@ -33,8 +33,8 @@ export function getContactNotificationEmailHtml(rawName: string, rawEmail: strin
                   <td style="padding-bottom:12px;color:#4361ee;font-size:15px;font-weight:600;text-align:right;">${email}</td>
                 </tr>
                 <tr>
-                  <td style="padding-bottom:12px;color:#94a3b8;font-size:13px;text-transform:uppercase;font-weight:700;letter-spacing:0.05em;">Subject</td>
-                  <td style="padding-bottom:12px;color:#1e293b;font-size:15px;font-weight:600;text-align:right;">${subject}</td>
+                  <td style="padding-bottom:12px;color:#94a3b8;font-size:13px;text-transform:uppercase;font-weight:700;letter-spacing:0.05em;">Project type</td>
+                  <td style="padding-bottom:12px;color:#1e293b;font-size:15px;font-weight:600;text-align:right;">${projectType}</td>
                 </tr>
               </table>
               
