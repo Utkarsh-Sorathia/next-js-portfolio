@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import { useChristmas } from './ChristmasContext';
+import ChristmasTree from './ChristmasTree';
 import Snowman from './Snowman';
 
 const W = 1600;
@@ -103,11 +104,13 @@ type Scene = ReturnType<typeof buildScene>;
 // don't only see the short trees from the middle of the wide scene.
 const DESKTOP = buildScene(W, true);
 
-// Where the snowman stands on the front hill: left of the hero text on desktop, clear of the
-// chat button on phones.
-const snowmanAt = (x: number, scale: number) => ({ x, y: Number((frontHillY(x) + 1.5).toFixed(1)), scale });
-const SNOWMAN_DESKTOP = snowmanAt(520, 1.3);
-const SNOWMAN_MOBILE = snowmanAt(175, 1);
+// Where the snowman and the Christmas tree stand on the front hill: either side of the hero text
+// on desktop, both clear of the chat button on phones.
+const onHill = (x: number, scale: number) => ({ x, y: Number((frontHillY(x) + 1.5).toFixed(1)), scale });
+const SNOWMAN_DESKTOP = onHill(520, 1.3);
+const SNOWMAN_MOBILE = onHill(175, 1);
+const TREE_DESKTOP = onHill(1080, 1.05);
+const TREE_MOBILE = onHill(325, 0.95);
 
 /** Event the moon fires to send Santa's sleigh across right away (SantaSleigh listens). */
 export const SLEIGH_EVENT = 'xmas:sleigh';
@@ -232,9 +235,11 @@ export default function HeroTreeline() {
     <div className="xmas-moon" aria-hidden="true" />
     <div ref={ref} className="xmas-treeline" aria-hidden="true">
       <SceneSvg scene={DESKTOP} className="xmas-treeline__svg xmas-treeline__svg--desktop">
+        <ChristmasTree id="xmas-tree" {...TREE_DESKTOP} />
         <Snowman id="xmas-snowman" {...SNOWMAN_DESKTOP} />
       </SceneSvg>
       <SceneSvg scene={MOBILE} className="xmas-treeline__svg xmas-treeline__svg--mobile">
+        <ChristmasTree id="xmas-tree-m" {...TREE_MOBILE} />
         <Snowman id="xmas-snowman-m" {...SNOWMAN_MOBILE} />
       </SceneSvg>
     </div>
