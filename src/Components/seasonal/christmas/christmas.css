@@ -511,6 +511,145 @@ body:has(.xmas-glow) section[id="/"] {
   box-shadow: 0 0 6px 1px var(--orn-glow);
 }
 
+/* Santa peeking over the footer garland, with a speech bubble on hover or tap. */
+.xmas-peek {
+  position: absolute;
+  right: 9%;
+  bottom: calc(100% - 3px);
+}
+
+.xmas-peek__santa {
+  display: block;
+  width: 62px;
+  height: 58px;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.xmas-peek__santa:focus-visible {
+  outline: 2px solid var(--primaryColor);
+  outline-offset: 2px;
+}
+
+.xmas-peek__santa svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.xmas-peek__bubble {
+  position: absolute;
+  right: calc(100% + 6px);
+  bottom: 24px;
+  padding: 5px 10px;
+  border-radius: 10px;
+  background: #f7f4ec;
+  color: #a3262d;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.35;
+  white-space: nowrap;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+  transform-origin: 100% 80%;
+  animation: xmas-peek-pop 0.25s ease-out;
+}
+
+.xmas-peek__bubble::after {
+  content: '';
+  position: absolute;
+  left: 100%;
+  bottom: 7px;
+  border: solid transparent;
+  border-width: 4px 0 4px 5px;
+  border-left-color: #f7f4ec;
+}
+
+@keyframes xmas-peek-pop {
+  from { transform: scale(0.6); opacity: 0; }
+}
+
+/* Two waves, then a rest. The origins are the shoulders, in each drawing's own units. */
+.xmas-peek__arm,
+.xmas-snowman__arm {
+  --wave: -16deg;
+  transform-origin: 17px -12px;
+  animation: xmas-wave 4s ease-in-out infinite;
+}
+
+.xmas-snowman__arm {
+  --wave: -22deg;
+  transform-origin: 8px -35px;
+}
+
+@keyframes xmas-wave {
+  0%, 24%, 48%, 100% { transform: rotate(0deg); }
+  12%, 36% { transform: rotate(var(--wave)); }
+}
+
+/* Christmas tree in the hero: the light groups take turns, and the star glows softly. */
+.xmas-tree__lights {
+  animation: xmas-tree-twinkle 2.4s ease-in-out infinite;
+}
+
+.xmas-tree__glow {
+  animation: xmas-tree-twinkle 3.6s ease-in-out infinite;
+}
+
+@keyframes xmas-tree-twinkle {
+  50% { opacity: 0.3; }
+}
+
+/* Short phones: a smaller tree, so the star stays below the social icons. */
+.xmas-tree {
+  transform-origin: 0 0;
+}
+
+@media (max-width: 767px) and (max-height: 780px) {
+  .xmas-tree {
+    transform: scale(0.85);
+  }
+}
+
+@media (max-width: 767px) and (max-height: 720px) {
+  .xmas-tree {
+    transform: scale(0.58);
+  }
+}
+
+/* Phones: on the left, away from the floating buttons, with room above the garland. */
+@media (max-width: 767px) {
+  div:has(> .xmas-peek) {
+    margin-top: 5rem;
+  }
+
+  .xmas-peek {
+    right: auto;
+    left: 5%;
+  }
+
+  .xmas-peek__santa {
+    width: 48px;
+    height: 45px;
+  }
+
+  /* Above his head, so it never meets the chat button's "Let's chat!" bubble. */
+  .xmas-peek__bubble {
+    right: auto;
+    left: 0;
+    bottom: calc(100% + 4px);
+    transform-origin: 20px 100%;
+  }
+
+  .xmas-peek__bubble::after {
+    left: 19px;
+    bottom: auto;
+    top: 100%;
+    border-width: 5px 4px 0;
+    border-color: #f7f4ec transparent transparent;
+  }
+}
+
 /* Snow on the newsletter email input (an <input> can't hold children, so it's a background). */
 body:has(.xmas-glow) .xmas-snow-input {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 14' preserveAspectRatio='none'%3E%3Cpath d='M0 0 H300 V5 C292 5 290 9 284 9 C278 9 277 5 268 5 C258 5 257 11 249 11 C242 11 240 6 230 6 C220 6 219 8 210 8 C201 8 200 5 190 5 C181 5 179 12 171 12 C163 12 162 6 152 6 C143 6 141 8 132 8 C124 8 122 5 112 5 C103 5 101 10 93 10 C85 10 84 6 74 6 C65 6 63 9 54 9 C46 9 45 5 36 5 C27 5 25 11 17 11 C10 11 8 6 0 6 Z' fill='%23F1F4F8' fill-opacity='0.92'/%3E%3C/svg%3E");
@@ -647,12 +786,15 @@ body:has(.xmas-snow) section[id="/"]:has(.xmas-hero-snow)::after {
   left: 50%;
   bottom: 0;
   width: 100vw;
-  height: 220px;
+  /* The scene scales up on wide screens, so there is spare room above it: without that, the
+     mask would cut the top off the Christmas tree. */
+  --scene: 220px;
+  height: calc(var(--scene) + 300px);
   transform: translateX(-50%);
   pointer-events: none;
   z-index: 0;
-  -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to top, transparent, #000 calc(var(--scene) * 0.28));
+  mask-image: linear-gradient(to top, transparent, #000 calc(var(--scene) * 0.28));
 }
 
 .xmas-treeline__svg {
@@ -660,7 +802,8 @@ body:has(.xmas-snow) section[id="/"]:has(.xmas-hero-snow)::after {
   bottom: 0;
   left: -2%;
   width: 104%;
-  height: 100%;
+  height: var(--scene);
+  overflow: visible;
 }
 
 .xmas-treeline__svg--mobile {
@@ -908,7 +1051,7 @@ body:has(.xmas-snow) section[id="/"]:has(.xmas-hero-snow)::after {
 
 @media (max-width: 767px) {
   .xmas-treeline {
-    height: 150px;
+    --scene: 150px;
   }
 
   .xmas-treeline__svg--desktop {
@@ -1611,7 +1754,12 @@ body:has(.xmas-snow) section[id="/"]:has(.xmas-hero-snow)::after {
   .xmas-cursor-flake svg,
   .xmas-heading-line,
   .xmas-gift__box,
-  .xmas-gift__card {
+  .xmas-gift__card,
+  .xmas-snowman__arm,
+  .xmas-tree__lights,
+  .xmas-tree__glow,
+  .xmas-peek__arm,
+  .xmas-peek__bubble {
     animation: none;
   }
 

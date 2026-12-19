@@ -1,6 +1,7 @@
 'use client';
 
 import { useChristmas } from './ChristmasContext';
+import FooterSanta from './FooterSanta';
 import PineStrip from './PineStrip';
 
 /** Where small baubles hang along the garland, as % of its width. */
@@ -14,7 +15,8 @@ const BAUBLES: { at: string; color: 'red' | 'gold' | 'green'; len: number; size:
 ];
 
 /**
- * Evergreen garland laid along the footer's bottom divider, with a few hanging baubles.
+ * Evergreen garland laid along the footer's bottom divider, with a few hanging baubles and
+ * Santa peeking over it.
  * The parent must be `position: relative`; the garland sits centred on its top border.
  */
 export default function FooterGarland() {
@@ -22,6 +24,9 @@ export default function FooterGarland() {
   if (!decor) return null;
 
   return (
+    <>
+    {/* Before the garland, so the pine needles cover the bottom edge of his coat. */}
+    <FooterSanta />
     <div className="xmas-garland" aria-hidden="true">
       <PineStrip id="xmas-garland-pine" />
       {BAUBLES.map((b, i) => (
@@ -36,5 +41,6 @@ export default function FooterGarland() {
         </span>
       ))}
     </div>
+    </>
   );
 }

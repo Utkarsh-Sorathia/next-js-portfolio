@@ -2,6 +2,8 @@
 
 import { useEffect, useRef } from 'react';
 import { useChristmas } from './ChristmasContext';
+import ChristmasTree from './ChristmasTree';
+import Snowman from './Snowman';
 
 const W = 1600;
 const H = 220;
@@ -102,6 +104,14 @@ type Scene = ReturnType<typeof buildScene>;
 // don't only see the short trees from the middle of the wide scene.
 const DESKTOP = buildScene(W, true);
 
+// Where the snowman and the Christmas tree stand on the front hill: either side of the hero text
+// on desktop, both clear of the chat button on phones.
+const onHill = (x: number, scale: number) => ({ x, y: Number((frontHillY(x) + 1.5).toFixed(1)), scale });
+const SNOWMAN_DESKTOP = onHill(520, 1.3);
+const SNOWMAN_MOBILE = onHill(175, 1);
+const TREE_DESKTOP = onHill(1080, 1.05);
+const TREE_MOBILE = onHill(325, 0.95);
+
 /** Event the moon fires to send Santa's sleigh across right away (SantaSleigh listens). */
 export const SLEIGH_EVENT = 'xmas:sleigh';
 
@@ -120,7 +130,7 @@ const STARS = (() => {
 })();
 const MOBILE = buildScene(620, false);
 
-function SceneSvg({ scene, className }: { scene: Scene; className: string }) {
+function SceneSvg({ scene, className, children }: { scene: Scene; className: string; children?: React.ReactNode }) {
   return (
     <svg
       className={className}
@@ -143,6 +153,7 @@ function SceneSvg({ scene, className }: { scene: Scene; className: string }) {
         <path d={scene.front.snow} fill="#eef3f9" opacity="0.85" />
         {/* Thin layer of snow resting on the front hill */}
         <path d={scene.frontEdge} fill="none" stroke="#e8eef6" strokeOpacity="0.35" strokeWidth="2.5" />
+        {children}
       </g>
     </svg>
   );
@@ -223,8 +234,14 @@ export default function HeroTreeline() {
     />
     <div className="xmas-moon" aria-hidden="true" />
     <div ref={ref} className="xmas-treeline" aria-hidden="true">
-      <SceneSvg scene={DESKTOP} className="xmas-treeline__svg xmas-treeline__svg--desktop" />
-      <SceneSvg scene={MOBILE} className="xmas-treeline__svg xmas-treeline__svg--mobile" />
+      <SceneSvg scene={DESKTOP} className="xmas-treeline__svg xmas-treeline__svg--desktop">
+        <ChristmasTree id="xmas-tree" {...TREE_DESKTOP} />
+        <Snowman id="xmas-snowman" {...SNOWMAN_DESKTOP} />
+      </SceneSvg>
+      <SceneSvg scene={MOBILE} className="xmas-treeline__svg xmas-treeline__svg--mobile">
+        <ChristmasTree id="xmas-tree-m" {...TREE_MOBILE} />
+        <Snowman id="xmas-snowman-m" {...SNOWMAN_MOBILE} />
+      </SceneSvg>
     </div>
     </>
   );
