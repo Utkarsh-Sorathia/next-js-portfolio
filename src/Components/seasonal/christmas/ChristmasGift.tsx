@@ -7,6 +7,7 @@ import { X } from 'lucide-react';
 import { useChristmas } from './ChristmasContext';
 import { SnowBurst } from './SentCelebration';
 import SnowCap from './SnowCap';
+import { useHolidayMoment } from './useHolidayMoment';
 
 /**
  * true:  the present arrives closed and the visitor taps it to reveal the note.
@@ -17,6 +18,13 @@ const TAP_TO_OPEN = true;
 const SHOW_AFTER_MS = 11_000;
 const RETRY_MS = 3_000;
 const STORAGE_KEY = 'xmas-gift-2026';
+
+/** [wish on the closed present, wish under the note] for each part of the holidays. */
+const WISHES = {
+  christmas: ['Merry Christmas!', 'Merry Christmas & Happy New Year', '🎄'],
+  holidays: ['Happy Holidays!', 'Happy Holidays & a wonderful 2027', '🎄'],
+  newyear: ['Happy New Year 2027!', 'Wishing you a wonderful 2027', '🎉'],
+} as const;
 
 const alreadySeen = () => {
   try {
@@ -74,6 +82,8 @@ function GiftBox() {
  */
 export default function ChristmasGift() {
   const { decor } = useChristmas();
+  const moment = useHolidayMoment();
+  const [teaserWish, noteWish, wishEmoji] = WISHES[moment === 'holidays' || moment === 'newyear' ? moment : 'christmas'];
   const pathname = usePathname() ?? '/';
   const [open, setOpen] = useState(false);
   const [opened, setOpened] = useState(!TAP_TO_OPEN);
@@ -184,7 +194,7 @@ export default function ChristmasGift() {
                 <div className="xmas-gift__screen xmas-gift__screen--closed" aria-hidden={opened}>
                   <h2 id="xmas-gift-teaser" className="xmas-gift__title">You&apos;ve got a present!</h2>
                   <p className="xmas-gift__wish">
-                    Merry Christmas! <span aria-hidden="true">🎄</span>
+                    {teaserWish} <span aria-hidden="true">{wishEmoji}</span>
                   </p>
                   {/* Extra tap target; keyboard and screen readers use the present itself. */}
                   <p className="xmas-gift__hint" aria-hidden="true" onClick={unwrap}>Tap to open</p>
@@ -197,7 +207,7 @@ export default function ChristmasGift() {
                   plenty of reasons to smile.
                 </p>
                 <p className="xmas-gift__wish">
-                  Merry Christmas &amp; Happy New Year <span aria-hidden="true">🎄</span>
+                  {noteWish} <span aria-hidden="true">{wishEmoji}</span>
                 </p>
                 <button type="button" className="xmas-gift__thanks" onClick={close}>
                   Thank you!

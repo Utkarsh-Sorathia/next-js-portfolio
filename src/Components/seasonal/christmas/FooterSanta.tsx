@@ -9,7 +9,9 @@ const GREEN = '#2f8a4f';
 
 /** Santa peeking over the footer garland. Says hello on hover, tap or Enter. */
 export default function FooterSanta() {
-  const newYear = useHolidayMoment() === 'newyear';
+  const moment = useHolidayMoment();
+  const [wish, emoji] =
+    moment === 'newyear' ? ['Happy New Year 2027!', '🎉'] : moment === 'holidays' ? ['Happy Holidays!', '🎄'] : ['Merry Christmas!', '🎄'];
   const [talking, setTalking] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
@@ -81,7 +83,7 @@ export default function FooterSanta() {
       <span role="status">
         {talking && (
           <span className="xmas-peek__bubble">
-            {newYear ? 'Happy New Year 2027!' : 'Merry Christmas!'} <span aria-hidden="true">{newYear ? '🎉' : '🎄'}</span>
+            {wish} <span aria-hidden="true">{emoji}</span>
           </span>
         )}
       </span>

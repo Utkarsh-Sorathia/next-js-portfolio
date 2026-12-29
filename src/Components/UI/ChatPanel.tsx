@@ -16,6 +16,7 @@ import SnowCap from '@/Components/seasonal/christmas/SnowCap';
 import ChristmasLights from '@/Components/seasonal/christmas/ChristmasLights';
 import ChatScene from '@/Components/seasonal/christmas/ChatScene';
 import { useChristmas } from '@/Components/seasonal/christmas/ChristmasContext';
+import { useHolidayMoment } from '@/Components/seasonal/christmas/useHolidayMoment';
 
 interface ChatPanelProps {
   isOpen: boolean;
@@ -25,6 +26,8 @@ interface ChatPanelProps {
 export default function ChatPanel({ isOpen, onClose }: ChatPanelProps) {
   const { executeRecaptcha } = useGoogleReCaptcha();
   const { decor } = useChristmas();
+  const moment = useHolidayMoment();
+  const chatWish = moment === 'newyear' ? 'Happy New Year 2027! 🎉' : moment === 'holidays' ? 'Ho ho ho! Happy Holidays 🎄' : 'Ho ho ho! Merry Christmas 🎅';
   const [error, setError] = useState<string | null>(null);
   const { messages, sendMessage, status } = useChat({
     // Surface server-side rejections (rate limit, blocked prompt, etc.) in the
@@ -145,7 +148,7 @@ export default function ChatPanel({ isOpen, onClose }: ChatPanelProps) {
           <div className="text-center text-zinc-500 text-sm mt-10 px-4">
             {decor ? (
               <>
-                <p className="mb-2 text-base font-semibold text-zinc-100">Ho ho ho! Merry Christmas 🎅</p>
+                <p className="mb-2 text-base font-semibold text-zinc-100">{chatWish}</p>
                 <p className="text-zinc-400">I&apos;m Utkarsh&apos;s little helper. Ask me about the projects, skills or experience!</p>
               </>
             ) : (

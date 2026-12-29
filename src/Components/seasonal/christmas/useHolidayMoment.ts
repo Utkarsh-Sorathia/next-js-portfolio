@@ -1,6 +1,7 @@
 'use client';
 
-import { useSyncExternalStore } from 'react';
+import { useContext, useSyncExternalStore } from 'react';
+import { RenderedMomentContext } from './ChristmasContext';
 import { getHolidayMoment, HOLIDAY_MOMENTS, type HolidayMoment } from './config';
 
 // Checked once a minute, so a page left open changes over at midnight too.
@@ -10,7 +11,7 @@ const subscribe = (onChange: () => void) => {
 };
 
 const read = (): HolidayMoment => {
-  // Development only: preview a date with /?xmas=eve, /?xmas=day or /?xmas=newyear
+  // Development only: preview a date with /?xmas=eve, day, holidays or newyear
   if (process.env.NODE_ENV === 'development') {
     const preview = new URLSearchParams(window.location.search).get('xmas');
     const match = HOLIDAY_MOMENTS.find((moment) => moment === preview);
@@ -19,8 +20,12 @@ const read = (): HolidayMoment => {
   return getHolidayMoment();
 };
 
-// The homepage is static and may have been built days ago, so the date is only trusted in the browser.
-const readOnServer = (): HolidayMoment => 'season';
-
-/** Which part of the holidays it is right now (Indian time). */
-export const useHolidayMoment = () => useSyncExternalStore(subscribe, read, readOnServer);
+/**
+ * Which part of the holidays it is right now (Indian time). The first render uses the moment the
+ * server rendered the page with, so hydration matches; the browser clock takes over straight after,
+ * which matters because the homepage is static and may have been built days earlier.
+ */
+export function useHolidayMoment(): HolidayMoment {
+  const rendered = useContext(RenderedMomentContext);
+  return useSyncExternalStore(subscribe, read, () => rendered);
+}

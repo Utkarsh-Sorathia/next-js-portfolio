@@ -24,7 +24,7 @@ import { getSettings } from "@/utils/getSettings";
 import { ChristmasProvider } from "@/Components/seasonal/christmas/ChristmasContext";
 import ChristmasEffects from "@/Components/seasonal/christmas/ChristmasEffects";
 import ChristmasGift from "@/Components/seasonal/christmas/ChristmasGift";
-import { resolveChristmasFlags } from "@/Components/seasonal/christmas/config";
+import { getHolidayMoment, resolveChristmasFlags } from "@/Components/seasonal/christmas/config";
 
 const baseUrl = baseURL;
 
@@ -149,11 +149,13 @@ const metadata: Metadata = {
   },
 };
 
-// While the Christmas theme is on, shared links to the site use the festive card (JPG, not
-// WebP: LinkedIn doesn't list WebP as supported for link previews). Blog pages set their own image, so they're unaffected.
+// Until New Year, shared links to the site use the festive card (JPG, not WebP: LinkedIn doesn't
+// list WebP as supported for link previews); from 1 January, the normal image is back. The homepage
+// is static, so this is decided when it's rendered: a page built before 1 January keeps the
+// Christmas card until it's rebuilt. Blog pages set their own image, so they're unaffected.
 export async function generateMetadata(): Promise<Metadata> {
   const { decor } = resolveChristmasFlags(await getSettings());
-  if (!decor) return metadata;
+  if (!decor || getHolidayMoment() === 'newyear') return metadata;
 
   const image = `${baseUrl}/og-christmas.jpg`;
   return {
@@ -192,7 +194,7 @@ export default async function RootLayout({
 
       </head>
       <body className="flex flex-col min-h-screen antialiased" suppressHydrationWarning>
-        <ChristmasProvider flags={christmas}>
+        <ChristmasProvider flags={christmas} moment={getHolidayMoment()}>
         <KBarWrapper>
           <ChristmasEffects />
           <ChristmasGift />
