@@ -37,7 +37,8 @@ const CHRISTMAS_EVE_START = Date.parse('2026-12-24T00:00:00+05:30');
 const CHRISTMAS_DAY_START = Date.parse('2026-12-25T00:00:00+05:30');
 const CHRISTMAS_DAY_END = Date.parse('2026-12-26T00:00:00+05:30');
 
-export const HOLIDAY_MOMENTS = ['season', 'eve', 'day', 'newyear'] as const;
+/** season: before Christmas Eve. holidays: 26-31 December. newyear: 1 January to the cutoff. */
+export const HOLIDAY_MOMENTS = ['season', 'eve', 'day', 'holidays', 'newyear'] as const;
 export type HolidayMoment = (typeof HOLIDAY_MOMENTS)[number];
 
 /** Which part of the holidays `now` falls in, so wording can change by itself (IST). */
@@ -45,6 +46,7 @@ export function getHolidayMoment(now = Date.now()): HolidayMoment {
   if (now >= NEW_YEAR_START) return 'newyear';
   if (now >= CHRISTMAS_EVE_START && now < CHRISTMAS_DAY_START) return 'eve';
   if (now >= CHRISTMAS_DAY_START && now < CHRISTMAS_DAY_END) return 'day';
+  if (now >= CHRISTMAS_DAY_END) return 'holidays';
   return 'season';
 }
 

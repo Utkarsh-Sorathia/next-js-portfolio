@@ -24,7 +24,7 @@ import { getAllBlogPosts } from '@/lib/sanity';
 
 import clientPromise from '@/lib/mongodb';
 import { getSettings } from '@/utils/getSettings';
-import { NEW_YEAR_START, resolveChristmasFlags } from '@/Components/seasonal/christmas/config';
+import { getHolidayMoment, resolveChristmasFlags } from '@/Components/seasonal/christmas/config';
 
 /**
  * Seasonal note for the system prompt, so festive greetings ("Hi Santa", "Merry Christmas")
@@ -33,9 +33,13 @@ import { NEW_YEAR_START, resolveChristmasFlags } from '@/Components/seasonal/chr
  */
 async function holidayNote(now = Date.now()): Promise<string> {
   if (!resolveChristmasFlags(await getSettings(), now).greeting) return '';
-  const season = now >= NEW_YEAR_START
-    ? 'It is the New Year period (early January 2027). The festive greeting to use is "Happy New Year 2027".'
-    : 'It is the Christmas season (December 2026). The festive greeting to use is "Merry Christmas".';
+  const moment = getHolidayMoment(now);
+  const season =
+    moment === 'newyear'
+      ? 'It is the New Year period (early January 2027). The festive greeting to use is "Happy New Year 2027".'
+      : moment === 'holidays'
+        ? 'Christmas has just passed and it is the holiday week before the New Year (late December 2026). The festive greeting to use is "Happy Holidays", and a "Happy New Year" wish is also welcome.'
+        : 'It is the Christmas season (December 2026). The festive greeting to use is "Merry Christmas".';
   return `
 --- HOLIDAY SEASON ---
 ${season} The website currently has a festive theme.

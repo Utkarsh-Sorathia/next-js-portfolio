@@ -7,6 +7,7 @@ import { useGoogleReCaptcha } from '@/hooks/useGoogleReCaptcha';
 import SnowCap from '@/Components/seasonal/christmas/SnowCap';
 import SentCelebration from '@/Components/seasonal/christmas/SentCelebration';
 import { useChristmas } from '@/Components/seasonal/christmas/ChristmasContext';
+import { useHolidayMoment } from '@/Components/seasonal/christmas/useHolidayMoment';
 
 const ContactForm = () => {
   const { executeRecaptcha } = useGoogleReCaptcha();
@@ -18,6 +19,9 @@ const ContactForm = () => {
   });
 
   const { decor } = useChristmas();
+  const moment = useHolidayMoment();
+  const sentWish =
+    moment === 'newyear' ? 'Happy New Year 2027!\u00a0🎉' : moment === 'holidays' ? 'Happy Holidays!\u00a0🎄' : 'Merry Christmas!\u00a0🎅';
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const [message, setMessage] = useState("");
@@ -123,7 +127,7 @@ const ContactForm = () => {
             <h3 className="text-2xl font-bold mb-2 text-zinc-100">Message Sent!</h3>
             <p className="text-zinc-400 mb-8">
               {decor
-                ? "It's on Santa's sleigh and heading my way. Thank you for reaching out, I'll get back to you as soon as possible. Merry Christmas!\u00a0🎅"
+                ? `It's on Santa's sleigh and heading my way. Thank you for reaching out, I'll get back to you as soon as possible. ${sentWish}`
                 : "Thank you for reaching out. I'll get back to you as soon as possible."}
             </p>
             <button
