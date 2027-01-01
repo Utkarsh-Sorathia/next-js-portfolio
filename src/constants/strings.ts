@@ -19,7 +19,7 @@ class Strings {
   static instagramLink = "https://www.instagram.com/utkarsh__sorathia";
   static instagramUsername = "utkarsh__sorathia";
 
-  static twitter = "Twitter";
+  static twitter = "X (Twitter)";
   static twitterIcon = "bi bi-twitter-x";
   static twitterLink = "https://x.com/utkarshsor03?t=fWrMF32Y7DivN7FJJMITYw&s=08";
   static twitterUsername = "utkarshsor03";

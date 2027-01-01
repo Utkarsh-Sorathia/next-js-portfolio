@@ -99,7 +99,7 @@ const Education = ({ data }: { data: TimelineEntry[] }) => {
                             {item.endDate}
                           </span>
                           <span className="flex items-center gap-1 font-semibold text-[var(--textColor)] border-l border-[var(--textColor50)] pl-4">
-                            CGPA: {item.cgpa}
+                            {item.cgpa.endsWith('%') ? 'Percentage' : 'CGPA'}: {item.cgpa}
                           </span>
                         </div>
                       </div>

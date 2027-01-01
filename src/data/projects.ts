@@ -20,7 +20,7 @@ const projects: IProjectItem[] = [
       "AdMob",
     ],
     about:
-      "One of 24 apps I've shipped to Google Play, covering the full release pipeline — EAS builds, app signing, store listings and staged rollout.",
+      "One of many apps I've shipped to Google Play and the App Store, covering the full release pipeline — EAS builds, app signing, store listings and staged rollout.",
   },
   {
     id: "Bluff Cheat Card Game",
@@ -78,14 +78,14 @@ const projects: IProjectItem[] = [
     id: "Next.js Portfolio Website",
     title: "Next.js Portfolio Website",
     description:
-      "A modern portfolio built with Next.js 15, featuring a blog system with Sanity CMS, email subscriptions, and a dark-themed responsive design. Showcases projects, skills, and experience with smooth animations.",
+      "A modern portfolio built with Next.js 16, featuring a blog system with Sanity CMS, email subscriptions, and a dark-themed responsive design. Showcases projects, skills, and experience with smooth animations.",
     icon: "/skills/nextjs.webp",
     repoType: RepoType.Public,
     projectType: ProjectType.Personal,
     githubUrl: "https://github.com/Utkarsh-Sorathia/next-js-portfolio",
     url: "https://utkarshsorathia.in/",
     isCurrent: true,
-    tags: ["Next.js", "GROQ AI", "Tailwind CSS", "Sanity CMS", "MongoDB", "Resend"],
+    tags: ["Next.js", "Groq AI", "Tailwind CSS", "Sanity CMS", "MongoDB", "Resend"],
   },
   {
     id: "Kachnar Nursery and Farm",

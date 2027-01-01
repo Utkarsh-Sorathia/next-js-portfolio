@@ -154,7 +154,7 @@ export default function ChatPanel({ isOpen, onClose }: ChatPanelProps) {
             ) : (
               <>
                 <p className="mb-2">👋 Hi there!</p>
-                <p>Hi! I'm your virtual assistant. Ask me about Utkarsh's projects, skills, or experience!</p>
+                <p>I'm your virtual assistant. Ask me about Utkarsh's projects, skills, or experience!</p>
               </>
             )}
             <div className={`mt-4 flex flex-wrap gap-2 justify-center ${decor ? 'xmas-chat-chips' : ''}`}>
