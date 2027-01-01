@@ -17,11 +17,11 @@ const educations: TimelineEntry[] = [
     degree: "Higher Secondary Certificate (12th)",
     educations: [
       {
-        institute: "Jeevanbharti Pravrutti Vidhalaya",
+        institute: "Jeevanbharti Pravrutti Vidyalaya",
         startDate: "2019",
         endDate: "Mar 2020",
         location: "Surat, Gujarat, India",
-        cgpa: "77 %",
+        cgpa: "77%",
       },
     ],
   },
@@ -29,11 +29,11 @@ const educations: TimelineEntry[] = [
     degree: "Secondary School Certificate (10th)",
     educations: [
       {
-        institute: "Jeevanbharti Pravrutti Vidhalaya",
+        institute: "Jeevanbharti Pravrutti Vidyalaya",
         startDate: "2017",
         endDate: "Mar 2018",
         location: "Surat, Gujarat, India",
-        cgpa: "84.33 %",
+        cgpa: "84.33%",
       },
     ],
   },
